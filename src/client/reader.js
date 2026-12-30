@@ -11,6 +11,7 @@
     theme: 'cyber_ai_theme',
     fontSize: 'cyber_ai_font_size',
     fontFamily: 'cyber_ai_font_family',
+    peMode: 'cyber_ai_pe_mode',
     navMode: 'cyber_ai_nav_mode',
     completed: 'cyber_ai_completed',
     bookmarks: 'cyber_ai_bookmarks',
@@ -24,7 +25,7 @@
     try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
   }
 
-  /* ---------- Theme & Typography ---------- */
+  /* ---------- Theme, Typography & Plain-English Focus Mode ---------- */
   function setTheme(theme) {
     document.documentElement.setAttribute('data-theme', theme);
     try { localStorage.setItem(STORAGE.theme, theme); } catch {}
@@ -48,10 +49,21 @@
       btn.classList.toggle('is-active', btn.dataset.fontFamilyBtn === fam);
     });
   }
+  function setPeMode(mode) {
+    const safe = mode === 'focus' ? 'focus' : 'standard';
+    document.documentElement.setAttribute('data-pe-mode', safe);
+    try { localStorage.setItem(STORAGE.peMode, safe); } catch {}
+    document.querySelectorAll('[data-pe-btn]').forEach((btn) => {
+      const active = btn.dataset.peBtn === safe;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+  }
 
   setTheme(document.documentElement.getAttribute('data-theme') || 'light');
   setFontSize(document.documentElement.getAttribute('data-font-size') || 'md');
   setFontFamily(document.documentElement.getAttribute('data-font-family') || 'serif');
+  setPeMode(document.documentElement.getAttribute('data-pe-mode') || 'standard');
 
   document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
     btn.addEventListener('click', () => setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
@@ -62,6 +74,19 @@
   document.querySelectorAll('[data-font-family-btn]').forEach((btn) => {
     btn.addEventListener('click', () => setFontFamily(btn.dataset.fontFamilyBtn));
   });
+  document.querySelectorAll('[data-pe-btn]').forEach((btn) => {
+    btn.addEventListener('click', () => setPeMode(btn.dataset.peBtn));
+  });
+
+  const readerBody = document.querySelector('.reader-body');
+  if (readerBody) {
+    readerBody.addEventListener('click', (e) => {
+      if (document.documentElement.getAttribute('data-pe-mode') !== 'focus') return;
+      if (e.target.closest('a, button, .callout-plain')) return;
+      const target = e.target.closest('p, li');
+      if (target) target.classList.toggle('pe-revealed');
+    });
+  }
 
   /* ---------- Sidebar Navigation & Mobile Drawer ---------- */
   const navPanels = {
@@ -276,6 +301,17 @@
         }
       });
     }
+  });
+
+  /* ---------- Collapsible Callouts (In Plain English & Updates) ---------- */
+  document.querySelectorAll('[data-callout-toggle]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const box = btn.closest('.callout');
+      if (!box) return;
+      const collapsed = box.classList.toggle('is-collapsed');
+      btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+      btn.textContent = collapsed ? 'Show' : 'Hide';
+    });
   });
 
   /* ---------- Full-Text Search ---------- */

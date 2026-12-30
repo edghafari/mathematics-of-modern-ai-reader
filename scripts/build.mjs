@@ -59,29 +59,72 @@ function fileHash(p) {
   return crypto.createHash('md5').update(fs.readFileSync(p)).digest('hex').slice(0, 8);
 }
 
-function renderBlocks(blocks, imgPrefix) {
-  return blocks
-    .map((b) => {
-      if (b.type === 'h2') return `<h2 id="${escapeHtml(b.id)}">${escapeHtml(b.text)}</h2>`;
-      if (b.type === 'p') return `<p>${b.html}</p>`;
-      if (b.type === 'figure') {
-        return `<figure class="reader-figure">
+function buildPlainEnglishBox(slug, secId, secTitle, text, isPrint = false) {
+  if (!text) return '';
+  const cleanTitle = String(secTitle || '').replace(/^Module\s+\d+\s+/i, '').trim() || 'Section Overview';
+  const boxId = `plain-${slug}-${secId}`;
+  const titleId = `${boxId}-title`;
+  const bodyId = `${boxId}-body`;
+  const toggleBtn = isPrint
+    ? ''
+    : `\n    <button type="button" class="callout-toggle" data-callout-toggle aria-expanded="true" aria-controls="${escapeHtml(bodyId)}">Hide</button>`;
+  return `<aside class="callout callout-plain" id="${escapeHtml(boxId)}" aria-labelledby="${escapeHtml(titleId)}">
+  <div class="callout-header">
+    <span class="callout-badge">Plain English</span>
+    <span class="callout-title" id="${escapeHtml(titleId)}">In Plain English: ${escapeHtml(cleanTitle)}</span>${toggleBtn}
+  </div>
+  <div class="callout-body" id="${escapeHtml(bodyId)}">
+    <p>${escapeHtml(text)}</p>
+  </div>
+</aside>`;
+}
+
+function renderBlocks(blocks, imgPrefix, { slug = '', plainMap = null, unitTitle = '', isPrint = false } = {}) {
+  const out = [];
+  let currentSec = null;
+  let emittedCurrent = false;
+  let sawH2 = false;
+  let emittedUnit = false;
+
+  const flushPlain = () => {
+    if (!plainMap) return;
+    if (currentSec && !emittedCurrent) {
+      const text = plainMap[currentSec.id];
+      if (text) out.push(buildPlainEnglishBox(slug, currentSec.id, currentSec.title, text, isPrint));
+      emittedCurrent = true;
+    } else if (!sawH2 && !emittedUnit && plainMap.__unit__) {
+      out.push(buildPlainEnglishBox(slug, 'overview', unitTitle || 'Overview', plainMap.__unit__, isPrint));
+      emittedUnit = true;
+    }
+  };
+
+  for (const b of blocks) {
+    if (b.type === 'h2') {
+      flushPlain();
+      sawH2 = true;
+      currentSec = { id: b.id, title: b.text };
+      emittedCurrent = false;
+      out.push(`<h2 id="${escapeHtml(b.id)}">${escapeHtml(b.text)}</h2>`);
+    } else if (b.type === 'p') {
+      out.push(`<p>${b.html}</p>`);
+    } else if (b.type === 'figure') {
+      out.push(`<figure class="reader-figure">
   <img src="${imgPrefix}${escapeHtml(b.src)}" alt="${escapeHtml(b.caption || 'Course figure')}" loading="lazy">
   ${b.caption ? `<figcaption>${escapeHtml(b.caption)}</figcaption>` : ''}
-</figure>`;
-      }
-      if (b.type === 'callout') {
-        return `<section class="callout callout-update" id="${escapeHtml(b.id)}">
+</figure>`);
+    } else if (b.type === 'callout') {
+      flushPlain();
+      out.push(`<section class="callout callout-update" id="${escapeHtml(b.id)}">
   <div class="callout-header">
     <span class="callout-badge">Dec 2026</span>
     <span class="callout-title">${escapeHtml(b.title)}</span>
   </div>
   <div class="callout-body">${b.html}</div>
-</section>`;
-      }
-      return '';
-    })
-    .join('\n');
+</section>`);
+    }
+  }
+  flushPlain();
+  return out.join('\n');
 }
 
 function buildSidebar(course, activeSlug, rootPrefix) {
@@ -254,6 +297,13 @@ function buildModals() {
         </div>
       </div>
       <div class="pref-row">
+        <div><span class="pref-label">Plain-English Mode</span><span class="pref-sub">Focus dims formal prose so In Plain English boxes stand out</span></div>
+        <div style="display:flex;gap:4px">
+          <button type="button" class="icon-btn" data-pe-btn="standard" aria-pressed="true">Standard</button>
+          <button type="button" class="icon-btn" data-pe-btn="focus" aria-pressed="false">Focus</button>
+        </div>
+      </div>
+      <div class="pref-row">
         <div><span class="pref-label">Keyboard Shortcuts</span><span class="pref-sub"><kbd class="kbd-hint">⌘K</kbd> or <kbd class="kbd-hint">/</kbd> search · <kbd class="kbd-hint">Esc</kbd> close modal</span></div>
       </div>
     </div>
@@ -299,6 +349,7 @@ function buildShell({ title, description, rootPrefix, bodyAttrs, shellClass = ''
         document.documentElement.setAttribute('data-theme', t || 'light');
         document.documentElement.setAttribute('data-font-size', localStorage.getItem('cyber_ai_font_size') || 'md');
         document.documentElement.setAttribute('data-font-family', localStorage.getItem('cyber_ai_font_family') || 'serif');
+        document.documentElement.setAttribute('data-pe-mode', localStorage.getItem('cyber_ai_pe_mode') || 'standard');
       } catch(e){}
     })();
   </script>
@@ -323,7 +374,7 @@ function buildShell({ title, description, rootPrefix, bodyAttrs, shellClass = ''
 </html>`;
 }
 
-function buildHomePage(course, assetHashes) {
+function buildHomePage(course, assetHashes, totalPlainBoxes) {
   const chMap = new Map(course.chapters.map((c) => [c.slug, c]));
   const totalWords = course.chapters.reduce((s, c) => s + c.wordCount, 0);
   const totalFigs = course.chapters.reduce((s, c) => s + c.figureCount, 0);
@@ -373,7 +424,7 @@ function buildHomePage(course, assetHashes) {
       <div class="book-hero-kicker">A 14-Module Graduate Course · Revised Edition · December 2026</div>
       <h1 class="book-hero-title">${escapeHtml(course.title)}</h1>
       <p class="book-hero-author">${escapeHtml(course.author)}</p>
-      <p class="book-hero-desc">${escapeHtml(course.subtitle)}. Complete interactive edition with KaTeX mathematical typesetting, 14 chapter video overviews, 15 modern Nano Banana editorial infographics, December 2026 frontier updates (mHC, MLA, NVFP4, Muon, MeanFlow, GRPO/RLVR), one-click full PDF download, and custom module PDF creation.</p>
+      <p class="book-hero-desc">${escapeHtml(course.subtitle)}. Complete interactive edition with KaTeX mathematical typesetting, 14 chapter video overviews, ${totalPlainBoxes} In Plain English section guides, 15 modern Nano Banana editorial infographics, December 2026 frontier updates (mHC, MLA, NVFP4, Muon, MeanFlow, GRPO/RLVR), one-click full PDF download, and custom module PDF creation.</p>
       <div class="hero-actions">
         <a class="btn-primary" href="./chapters/mod01.html">Start Module 1 →</a>
         <a class="btn-ghost-light" href="${YOUTUBE_PLAYLIST_URL}" target="_blank" rel="noopener noreferrer">▶ Video Playlist (14)</a>
@@ -387,7 +438,7 @@ function buildHomePage(course, assetHashes) {
   <section class="home-stats-strip" aria-label="Course overview statistics">
     <div class="stat-tile"><div class="stat-tile-num">14 + Cap.</div><div class="stat-tile-label">Modules &amp; Capstone</div></div>
     <div class="stat-tile"><div class="stat-tile-num">14 Videos</div><div class="stat-tile-label">Module Video Overviews</div></div>
-    <div class="stat-tile"><div class="stat-tile-num">4 Parts</div><div class="stat-tile-label">Linear Algebra to RL &amp; Eval</div></div>
+    <div class="stat-tile"><div class="stat-tile-num">${totalPlainBoxes}</div><div class="stat-tile-label">In Plain English Guides</div></div>
     <div class="stat-tile"><div class="stat-tile-num">${totalFigs}</div><div class="stat-tile-label">Nano Banana Infographics</div></div>
     <div class="stat-tile"><div class="stat-tile-num">13</div><div class="stat-tile-label">Dec 2026 Math Updates</div></div>
     <div class="stat-tile"><div class="stat-tile-num">${Math.round(totalWords / 1000)}K</div><div class="stat-tile-label">Words of Graduate Math</div></div>
@@ -411,7 +462,7 @@ function buildHomePage(course, assetHashes) {
 
   return buildShell({
     title: `${course.title} — Interactive Graduate Course Reader`,
-    description: `${course.title} by ${course.author} — 14 modules, 14 chapter video overviews, 15 Nano Banana infographics, KaTeX math, full PDF download and custom PDF creation.`,
+    description: `${course.title} by ${course.author} — 14 modules, 14 chapter video overviews, ${totalPlainBoxes} In Plain English guides, 15 Nano Banana infographics, KaTeX math, full PDF download and custom PDF creation.`,
     rootPrefix: './',
     bodyAttrs: 'data-chapter="home" data-chapter-title="Course Overview"',
     shellClass: 'is-home',
@@ -457,7 +508,7 @@ function buildChapterVideoCard(ch, video) {
 </section>`;
 }
 
-function buildModulePage(course, ch, index, assetHashes) {
+function buildModulePage(course, ch, index, assetHashes, plainMap) {
   const prev = index > 0 ? course.chapters[index - 1] : null;
   const next = index < course.chapters.length - 1 ? course.chapters[index + 1] : null;
   const pt = course.parts.find((p) => p.id === ch.partId);
@@ -481,7 +532,11 @@ function buildModulePage(course, ch, index, assetHashes) {
       </aside>`
     : '';
 
-  const bodyHtml = renderBlocks(ch.blocks, '../assets/figures/');
+  const bodyHtml = renderBlocks(ch.blocks, '../assets/figures/', {
+    slug: ch.slug,
+    plainMap,
+    unitTitle: ch.title,
+  });
   const videoCardHtml = buildChapterVideoCard(ch, video);
 
   const pagerHtml = `<nav class="chapter-pager" aria-label="Module navigation">
@@ -637,7 +692,7 @@ function buildPdfBuilderPage(course, assetHashes) {
   });
 }
 
-function buildPrintBookHtml(course) {
+function buildPrintBookHtml(course, plainEnglish) {
   const tocItems = course.chapters
     .map((c) => `<li data-toc-slug="${c.slug}"><span>${escapeHtml(c.label)}</span> — ${escapeHtml(c.title)}</li>`)
     .join('\n');
@@ -649,7 +704,12 @@ function buildPrintBookHtml(course) {
       return `<section class="print-chapter" data-print-slug="${c.slug}">
         <div class="print-kicker">${escapeHtml(kicker)}</div>
         <h1 class="print-ch-title">${escapeHtml(c.title)}</h1>
-        ${renderBlocks(c.blocks, './assets/figures/')}
+        ${renderBlocks(c.blocks, './assets/figures/', {
+          slug: c.slug,
+          plainMap: plainEnglish[c.slug] || null,
+          unitTitle: c.title,
+          isPrint: true,
+        })}
       </section>`;
     })
     .join('\n');
@@ -682,6 +742,9 @@ function buildPrintBookHtml(course) {
     .reader-figure img { max-width: 100%; max-height: 3.9in; height: auto; border: 1px solid #E2E8F0; border-radius: 4pt; }
     .reader-figure figcaption { font-family: 'Liberation Sans', sans-serif; font-size: 8.5pt; color: #475569; margin-top: 5pt; text-align: left; }
     .callout-update { background: #F0FDFA; border: 1px solid #99F6E4; border-left: 3.5pt solid #0F766E; border-radius: 4pt; padding: 10pt 12pt; margin: 12pt 0; break-inside: avoid; }
+    .callout-plain { background: #EEF6F7; border: 1px solid #A7D7DE; border-left: 3.5pt solid #0B5D6B; border-radius: 4pt; padding: 9pt 12pt; margin: 10pt 0 13pt; break-inside: avoid; }
+    .callout-plain .callout-badge { background: #0B5D6B; }
+    .callout-plain p:last-child { margin-bottom: 0; }
     .callout-header { font-family: 'Liberation Sans', sans-serif; font-weight: 700; font-size: 9.5pt; color: #0B2545; margin-bottom: 6pt; }
     .callout-badge { background: #0F766E; color: #FFF; padding: 1.5pt 6pt; border-radius: 8pt; font-size: 7.5pt; margin-right: 6pt; text-transform: uppercase; }
     .reader-table { width: 100%; border-collapse: collapse; margin: 8pt 0; font-family: 'Liberation Sans', sans-serif; font-size: 8pt; break-inside: avoid; }
@@ -722,6 +785,8 @@ function buildPrintBookHtml(course) {
 // MAIN BUILD
 // ============================================================================
 const course = JSON.parse(fs.readFileSync(path.join(SRC, 'data', 'course.json'), 'utf8'));
+const plainEnglish = JSON.parse(fs.readFileSync(path.join(SRC, 'data', 'plain-english.json'), 'utf8'));
+const totalPlainBoxes = Object.values(plainEnglish).reduce((sum, map) => sum + Object.keys(map).length, 0);
 
 fs.rmSync(DIST, { recursive: true, force: true });
 fs.mkdirSync(path.join(DIST, 'chapters'), { recursive: true });
@@ -733,9 +798,12 @@ fs.copyFileSync(path.join(SRC, 'client', 'reader.js'), path.join(DIST, 'assets',
 
 const searchIndex = [];
 for (const ch of course.chapters) {
+  const chPlain = plainEnglish[ch.slug] || {};
   let curSec = { id: '', title: ch.title };
   let buf = [];
   const flush = () => {
+    const peText = curSec.id ? chPlain[curSec.id] : chPlain.__unit__;
+    if (peText) buf.push(peText);
     const joined = buf.join(' ').replace(/\s+/g, ' ').trim();
     if (!joined) return;
     searchIndex.push({
@@ -765,13 +833,16 @@ const assetHashes = {
   idx: fileHash(searchIdxPath),
 };
 
-fs.writeFileSync(path.join(DIST, 'index.html'), buildHomePage(course, assetHashes));
+fs.writeFileSync(path.join(DIST, 'index.html'), buildHomePage(course, assetHashes, totalPlainBoxes));
 fs.writeFileSync(path.join(DIST, 'pdf-builder.html'), buildPdfBuilderPage(course, assetHashes));
-fs.writeFileSync(path.join(DIST, 'print-book.html'), buildPrintBookHtml(course));
+fs.writeFileSync(path.join(DIST, 'print-book.html'), buildPrintBookHtml(course, plainEnglish));
 fs.writeFileSync(path.join(DIST, '.nojekyll'), '');
 
 course.chapters.forEach((ch, idx) => {
-  fs.writeFileSync(path.join(DIST, 'chapters', `${ch.slug}.html`), buildModulePage(course, ch, idx, assetHashes));
+  fs.writeFileSync(
+    path.join(DIST, 'chapters', `${ch.slug}.html`),
+    buildModulePage(course, ch, idx, assetHashes, plainEnglish[ch.slug] || null)
+  );
 });
 
-console.log(`Built ${course.chapters.length} units + index.html + pdf-builder.html + print-book.html (${searchIndex.length} searchable sections).`);
+console.log(`Built ${course.chapters.length} units + ${totalPlainBoxes} In Plain English boxes + index.html + pdf-builder.html + print-book.html (${searchIndex.length} searchable sections).`);
