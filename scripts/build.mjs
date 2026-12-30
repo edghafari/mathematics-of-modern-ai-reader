@@ -10,6 +10,26 @@ const DIST = path.join(ROOT, 'dist');
 
 const PDF_FILENAME = 'The_Mathematics_of_Modern_AI_2026_Revised.pdf';
 const COVER_FILENAME = 'cover.jpg';
+const VIDEO_COVER_FILENAME = 'math-ai-video-cover.jpg';
+const YOUTUBE_PLAYLIST_ID = 'PLQQE702OTj98';
+const YOUTUBE_PLAYLIST_URL = `https://www.youtube.com/playlist?list=${YOUTUBE_PLAYLIST_ID}`;
+
+const CHAPTER_VIDEOS = {
+  mod01: { id: 'R4drxhK7-cw', index: 14, duration: '7:37', title: 'The Geometry of Meaning' },
+  mod02: { id: 'YDtXPBPRrWw', index: 13, duration: '7:41', title: 'The Linear Algebra of LoRA' },
+  mod03: { id: 'GhQnSEL9Nzc', index: 12, duration: '1:17', title: 'How Eigenvalues Control Deep AI' },
+  mod04: { id: 'T3blcgNtKfI', index: 11, duration: '1:07', title: 'How Singular Value Decomposition Compresses AI' },
+  mod05: { id: 'vZQSt_7Xa10', index: 10, duration: '1:18', title: 'How AI Reads Million Word Books' },
+  mod06: { id: 'QdaQLGBUxAk', index: 9, duration: '1:12', title: 'How Softmax Temperature Controls AI Creativity' },
+  mod07: { id: '2xImjspBsNc', index: 8, duration: '1:11', title: 'How Backpropagation Assigns Blame' },
+  mod08: { id: 'OJNpcQMrDa8', index: 7, duration: '1:11', title: 'How AI Escapes the Narrow Valley' },
+  mod09: { id: '_aTn2vQcbi8', index: 6, duration: '1:26', title: 'How AI Decides What to Say Next' },
+  mod10: { id: 'WsgEFfSZSF0', index: 5, duration: '1:29', title: 'How KL Divergence Forces AI to Choose' },
+  mod11: { id: 'guZmvFXsZlM', index: 4, duration: '1:17', title: 'How the KV Cache Limits AI Memory' },
+  mod12: { id: 'AJWcKF9VZyI', index: 3, duration: '1:16', title: 'How Flow Matching Turns Noise Into Images' },
+  mod13: { id: '49N_k_0PD2o', index: 2, duration: '1:21', title: 'How GRPO Teaches AI to Reason' },
+  mod14: { id: 'gGzvtbERUsM', index: 1, duration: '1:14', title: 'How to Audit an AI Report' },
+};
 
 const KATEX_HEAD = `
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" crossorigin="anonymous">
@@ -333,11 +353,15 @@ function buildHomePage(course, assetHashes) {
     .map((c) => {
       const pt = course.parts.find((p) => p.id === c.partId);
       const partLbl = pt ? `Part ${pt.num}` : 'Capstone / Ref';
+      const video = CHAPTER_VIDEOS[c.slug];
+      const videoLinkHtml = video
+        ? `<br><a class="toc-video-link" href="./chapters/${c.slug}.html#chapter-video" title="Watch Module ${c.chapNum} video: ${escapeHtml(video.title)}">▶ ${escapeHtml(video.duration)} video</a>`
+        : '';
       return `<tr>
         <td><strong>${escapeHtml(c.label)}</strong></td>
         <td><a class="toc-chapter-link" href="./chapters/${c.slug}.html">${escapeHtml(c.title)}</a></td>
         <td style="white-space:nowrap">${escapeHtml(partLbl)}</td>
-        <td style="white-space:nowrap;font-family:var(--font-mono);font-size:0.8rem">${c.readingMinutes} min · ${c.figureCount} fig</td>
+        <td style="white-space:nowrap;font-family:var(--font-mono);font-size:0.8rem">${c.readingMinutes} min · ${c.figureCount} fig${videoLinkHtml}</td>
       </tr>`;
     })
     .join('\n');
@@ -349,9 +373,10 @@ function buildHomePage(course, assetHashes) {
       <div class="book-hero-kicker">A 14-Module Graduate Course · Revised Edition · December 2026</div>
       <h1 class="book-hero-title">${escapeHtml(course.title)}</h1>
       <p class="book-hero-author">${escapeHtml(course.author)}</p>
-      <p class="book-hero-desc">${escapeHtml(course.subtitle)}. Complete interactive edition with KaTeX mathematical typesetting, 15 modern Nano Banana editorial infographics, December 2026 frontier updates (mHC, MLA, NVFP4, Muon, MeanFlow, GRPO/RLVR), one-click full PDF download, and custom module PDF creation.</p>
+      <p class="book-hero-desc">${escapeHtml(course.subtitle)}. Complete interactive edition with KaTeX mathematical typesetting, 14 chapter video overviews, 15 modern Nano Banana editorial infographics, December 2026 frontier updates (mHC, MLA, NVFP4, Muon, MeanFlow, GRPO/RLVR), one-click full PDF download, and custom module PDF creation.</p>
       <div class="hero-actions">
         <a class="btn-primary" href="./chapters/mod01.html">Start Module 1 →</a>
+        <a class="btn-ghost-light" href="${YOUTUBE_PLAYLIST_URL}" target="_blank" rel="noopener noreferrer">▶ Video Playlist (14)</a>
         <a class="btn-ghost-light" href="./assets/${PDF_FILENAME}" download>↓ Download Full Book PDF</a>
         <a class="btn-ghost-light" href="./pdf-builder.html">⎙ Create Custom PDF</a>
         <button type="button" class="btn-ghost-light" data-open-search>⌕ Search Course (⌘K)</button>
@@ -361,6 +386,7 @@ function buildHomePage(course, assetHashes) {
 
   <section class="home-stats-strip" aria-label="Course overview statistics">
     <div class="stat-tile"><div class="stat-tile-num">14 + Cap.</div><div class="stat-tile-label">Modules &amp; Capstone</div></div>
+    <div class="stat-tile"><div class="stat-tile-num">14 Videos</div><div class="stat-tile-label">Module Video Overviews</div></div>
     <div class="stat-tile"><div class="stat-tile-num">4 Parts</div><div class="stat-tile-label">Linear Algebra to RL &amp; Eval</div></div>
     <div class="stat-tile"><div class="stat-tile-num">${totalFigs}</div><div class="stat-tile-label">Nano Banana Infographics</div></div>
     <div class="stat-tile"><div class="stat-tile-num">13</div><div class="stat-tile-label">Dec 2026 Math Updates</div></div>
@@ -385,7 +411,7 @@ function buildHomePage(course, assetHashes) {
 
   return buildShell({
     title: `${course.title} — Interactive Graduate Course Reader`,
-    description: `${course.title} by ${course.author} — 14 modules, 15 Nano Banana infographics, KaTeX math, full PDF download and custom PDF creation.`,
+    description: `${course.title} by ${course.author} — 14 modules, 14 chapter video overviews, 15 Nano Banana infographics, KaTeX math, full PDF download and custom PDF creation.`,
     rootPrefix: './',
     bodyAttrs: 'data-chapter="home" data-chapter-title="Course Overview"',
     shellClass: 'is-home',
@@ -397,15 +423,56 @@ function buildHomePage(course, assetHashes) {
   });
 }
 
+function buildChapterVideoCard(ch, video) {
+  if (!video) return '';
+  const watchUrl = `https://www.youtube.com/watch?v=${video.id}&list=${YOUTUBE_PLAYLIST_ID}&index=${video.index}`;
+  const fullTitle = `Module ${ch.chapNum}: ${video.title}`;
+  return `<section class="chapter-video-card no-print" id="chapter-video" aria-labelledby="chapter-video-title-${ch.slug}">
+  <div class="chapter-video-header">
+    <div class="chapter-video-header-main">
+      <span class="chapter-video-badge">Module Video</span>
+      <span class="chapter-video-title" id="chapter-video-title-${ch.slug}">${escapeHtml(video.title)}</span>
+      <span class="chapter-video-duration">${escapeHtml(video.duration)}</span>
+    </div>
+    <div class="chapter-video-header-actions">
+      <a class="chapter-video-ext" href="${escapeHtml(watchUrl)}" target="_blank" rel="noopener noreferrer" aria-label="YouTube — Open ${escapeHtml(fullTitle)} in a new tab" title="Open in YouTube">YouTube ↗</a>
+      <button type="button" class="chapter-video-toggle" data-video-toggle aria-expanded="true" aria-controls="chapter-video-body-${ch.slug}">Hide</button>
+    </div>
+  </div>
+  <div class="chapter-video-body" id="chapter-video-body-${ch.slug}">
+    <div class="chapter-video-stage" data-video-embed data-video-id="${video.id}" data-video-list="${YOUTUBE_PLAYLIST_ID}" data-video-title="${escapeHtml(fullTitle)}">
+      <button type="button" class="chapter-video-poster" data-video-play aria-label="Play ${escapeHtml(fullTitle)} (${escapeHtml(video.duration)})">
+        <img class="chapter-video-cover" src="../assets/${VIDEO_COVER_FILENAME}" width="1344" height="756" alt="">
+        <span class="chapter-video-scrim" aria-hidden="true"></span>
+        <span class="chapter-video-play-btn" aria-hidden="true">
+          <span class="chapter-video-play-circle">▶</span>
+          <span class="chapter-video-play-meta">
+            <span class="chapter-video-play-label">Play Module ${ch.chapNum} Video</span>
+            <span class="chapter-video-play-sub">${escapeHtml(video.duration)} · Embedded Player</span>
+          </span>
+        </span>
+      </button>
+    </div>
+  </div>
+</section>`;
+}
+
 function buildModulePage(course, ch, index, assetHashes) {
   const prev = index > 0 ? course.chapters[index - 1] : null;
   const next = index < course.chapters.length - 1 ? course.chapters[index + 1] : null;
   const pt = course.parts.find((p) => p.id === ch.partId);
   const kicker = pt ? `Part ${pt.num} · ${pt.title} · ${ch.label}` : ch.label;
+  const video = CHAPTER_VIDEOS[ch.slug] || null;
 
-  const tocLinks = ch.sections
-    .map((s) => `<li><a class="toc-link" href="#${escapeHtml(s.id)}">${escapeHtml(s.title)}</a></li>`)
-    .join('\n');
+  const tocVideoItem = video
+    ? `<li><a class="toc-link toc-link-video" href="#chapter-video">▶ Module Video (${escapeHtml(video.duration)})</a></li>\n`
+    : '';
+
+  const tocLinks =
+    tocVideoItem +
+    ch.sections
+      .map((s) => `<li><a class="toc-link" href="#${escapeHtml(s.id)}">${escapeHtml(s.title)}</a></li>`)
+      .join('\n');
 
   const tocHtml = tocLinks
     ? `<aside class="toc-rail" aria-label="On this page">
@@ -415,6 +482,7 @@ function buildModulePage(course, ch, index, assetHashes) {
     : '';
 
   const bodyHtml = renderBlocks(ch.blocks, '../assets/figures/');
+  const videoCardHtml = buildChapterVideoCard(ch, video);
 
   const pagerHtml = `<nav class="chapter-pager" aria-label="Module navigation">
     ${prev ? `<a class="pager-card" href="./${prev.slug}.html"><span class="pager-dir">← Previous</span><span class="pager-title">${escapeHtml(prev.label)}: ${escapeHtml(prev.title)}</span></a>` : '<span></span>'}
@@ -439,6 +507,7 @@ function buildModulePage(course, ch, index, assetHashes) {
         <a class="icon-btn" href="../assets/${PDF_FILENAME}" download>↓ Full Book PDF</a>
       </div>
     </header>
+    ${videoCardHtml}
     <div class="reader-body">${bodyHtml}</div>
     ${pagerHtml}
   </article>`;

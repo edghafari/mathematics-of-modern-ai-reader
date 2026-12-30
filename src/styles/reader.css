@@ -691,7 +691,7 @@ button {
 
 /* ---------- Chapter Video Overview Player ---------- */
 .chapter-video-card {
-  margin: 0 0 30px;
+  margin: 24px 0 30px;
   border-radius: var(--radius-md);
   border: 1px solid var(--border-strong);
   background: var(--bg-surface);
@@ -762,13 +762,16 @@ button {
 
 .chapter-video-ext,
 .chapter-video-toggle {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
   border: 1px solid rgba(255, 255, 255, 0.28);
   background: rgba(255, 255, 255, 0.1);
   color: #FFFFFF !important;
   font-family: var(--font-sans);
   font-size: 0.72rem;
   font-weight: 600;
-  padding: 3px 9px;
+  padding: 4px 10px;
   border-radius: 4px;
   text-decoration: none;
   white-space: nowrap;
@@ -856,6 +859,22 @@ button {
   transform: translate(-50%, -50%) scale(1.045);
   background: rgba(3, 60, 90, 0.96);
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.56);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chapter-video-cover,
+  .chapter-video-scrim,
+  .chapter-video-play-btn {
+    transition: none;
+  }
+  .chapter-video-poster:hover .chapter-video-cover,
+  .chapter-video-poster:focus-visible .chapter-video-cover {
+    transform: none;
+  }
+  .chapter-video-poster:hover .chapter-video-play-btn,
+  .chapter-video-poster:focus-visible .chapter-video-play-btn {
+    transform: translate(-50%, -50%);
+  }
 }
 
 .chapter-video-play-circle {
