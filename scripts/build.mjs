@@ -108,8 +108,9 @@ function renderBlocks(blocks, imgPrefix, { slug = '', plainMap = null, unitTitle
     } else if (b.type === 'p') {
       out.push(`<p>${b.html}</p>`);
     } else if (b.type === 'figure') {
+      const lazyAttr = isPrint ? '' : ' loading="lazy"';
       out.push(`<figure class="reader-figure">
-  <img src="${imgPrefix}${escapeHtml(b.src)}" alt="${escapeHtml(b.caption || 'Course figure')}" loading="lazy">
+  <img src="${imgPrefix}${escapeHtml(b.src)}" alt="${escapeHtml(b.caption || 'Course figure')}"${lazyAttr}>
   ${b.caption ? `<figcaption>${escapeHtml(b.caption)}</figcaption>` : ''}
 </figure>`);
     } else if (b.type === 'callout') {
@@ -544,6 +545,10 @@ function buildModulePage(course, ch, index, assetHashes, plainMap) {
     ${next ? `<a class="pager-card pager-next" href="./${next.slug}.html"><span class="pager-dir">Next →</span><span class="pager-title">${escapeHtml(next.label)}: ${escapeHtml(next.title)}</span></a>` : '<span></span>'}
   </nav>`;
 
+  const printVideoHtml = video
+    ? `<div class="print-only-video-link"><strong>▶ Module ${ch.chapNum} Video (${escapeHtml(video.duration)}):</strong> ${escapeHtml(video.title)} — <a href="${escapeHtml(`https://www.youtube.com/watch?v=${video.id}&list=${YOUTUBE_PLAYLIST_ID}&index=${video.index}`)}">https://youtu.be/${escapeHtml(video.id)}</a></div>`
+    : '';
+
   const mainHtml = `<article class="chapter-article">
     <header class="chapter-hero">
       <div class="chapter-kicker">${escapeHtml(kicker)}</div>
@@ -563,6 +568,7 @@ function buildModulePage(course, ch, index, assetHashes, plainMap) {
       </div>
     </header>
     ${videoCardHtml}
+    ${printVideoHtml}
     <div class="reader-body">${bodyHtml}</div>
     ${pagerHtml}
   </article>`;
@@ -614,7 +620,7 @@ function buildPdfBuilderPage(course, assetHashes) {
     <div class="home-section-head">
       <h1 class="home-section-title" style="font-size:1.8rem">Create &amp; Download Custom PDF</h1>
     </div>
-    <p style="color:var(--ink-secondary);max-width:72ch;margin-bottom:18px">Download the pre-built complete course PDF (with Cover Page, KaTeX equations, and all 15 Nano Banana infographics) in one click, or select any subset of modules below to generate a custom print-ready PDF directly in your browser.</p>
+    <p style="color:var(--ink-secondary);max-width:72ch;margin-bottom:18px">Download the pre-built complete course PDF (with Cover Page, clickable YouTube links for all 14 module videos, 107 In Plain English guides, KaTeX equations, and all 15 Nano Banana infographics) in one click, or select any subset of modules below to generate a custom print-ready PDF directly in your browser.</p>
 
     <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px" class="no-print">
       <a class="btn-primary" href="./assets/${PDF_FILENAME}" download>↓ Download Pre-Built Full Course PDF</a>
@@ -694,16 +700,38 @@ function buildPdfBuilderPage(course, assetHashes) {
 
 function buildPrintBookHtml(course, plainEnglish) {
   const tocItems = course.chapters
-    .map((c) => `<li data-toc-slug="${c.slug}"><span>${escapeHtml(c.label)}</span> — ${escapeHtml(c.title)}</li>`)
+    .map((c) => {
+      const video = CHAPTER_VIDEOS[c.slug];
+      const videoLink = video
+        ? ` <a class="print-toc-video" href="${escapeHtml(`https://www.youtube.com/watch?v=${video.id}&list=${YOUTUBE_PLAYLIST_ID}&index=${video.index}`)}">▶ Video (${escapeHtml(video.duration)})</a>`
+        : '';
+      return `<li data-toc-slug="${c.slug}"><span>${escapeHtml(c.label)}</span> — ${escapeHtml(c.title)}${videoLink}</li>`;
+    })
     .join('\n');
 
   const chaptersHtml = course.chapters
     .map((c) => {
       const pt = course.parts.find((p) => p.id === c.partId);
       const kicker = pt ? `Part ${pt.num} · ${pt.title} · ${c.label}` : c.label;
+      const video = CHAPTER_VIDEOS[c.slug];
+      const watchUrl = video
+        ? `https://www.youtube.com/watch?v=${video.id}&list=${YOUTUBE_PLAYLIST_ID}&index=${video.index}`
+        : '';
+      const shortUrl = video ? `https://youtu.be/${video.id}` : '';
+      const videoBanner = video
+        ? `<div class="print-video-banner">
+            <div class="print-video-top">
+              <span class="print-video-badge">▶ Module Video</span>
+              <span class="print-video-title">${escapeHtml(video.title)}</span>
+              <span class="print-video-dur">${escapeHtml(video.duration)}</span>
+            </div>
+            <div class="print-video-link-row">Watch on YouTube: <a href="${escapeHtml(watchUrl)}">${escapeHtml(shortUrl)}</a></div>
+          </div>`
+        : '';
       return `<section class="print-chapter" data-print-slug="${c.slug}">
         <div class="print-kicker">${escapeHtml(kicker)}</div>
         <h1 class="print-ch-title">${escapeHtml(c.title)}</h1>
+        ${videoBanner}
         ${renderBlocks(c.blocks, './assets/figures/', {
           slug: c.slug,
           plainMap: plainEnglish[c.slug] || null,
@@ -725,17 +753,28 @@ function buildPrintBookHtml(course, plainEnglish) {
     @page cover { margin: 0; }
     * { box-sizing: border-box; }
     body { margin: 0; font-family: Georgia, 'Liberation Serif', serif; color: #0F172A; font-size: 10pt; line-height: 1.56; background: #FFFFFF; }
+    a { color: #0B5D6B; text-decoration: underline; }
     .print-toolbar { position: sticky; top: 0; z-index: 99; background: #0B2545; color: #FFF; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; font-family: 'Liberation Sans', sans-serif; font-size: 14px; }
     .print-toolbar button { background: #14B8A6; color: #0B2545; border: none; border-radius: 6px; padding: 8px 18px; font-weight: 700; cursor: pointer; font-size: 14px; }
     .cover-page { page: cover; break-after: page; page-break-after: always; width: 100%; height: 100vh; background: #071324; }
     .cover-page img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .toc-page { break-after: page; page-break-after: always; padding: 12pt 0; }
-    .toc-page h1 { font-family: 'Liberation Sans', sans-serif; color: #0B2545; border-bottom: 2px solid #0F766E; padding-bottom: 6pt; margin-bottom: 14pt; }
+    .toc-page h1 { font-family: 'Liberation Sans', sans-serif; color: #0B2545; border-bottom: 2px solid #0F766E; padding-bottom: 6pt; margin-bottom: 12pt; }
+    .print-playlist-banner { background: #F1F5F9; border: 1px solid #CBD5E1; border-left: 3.5pt solid #0B2545; border-radius: 4pt; padding: 8pt 11pt; margin: 0 0 12pt 0; font-family: 'Liberation Sans', sans-serif; font-size: 8.8pt; color: #0F172A; }
+    .print-playlist-banner strong { color: #0B2545; }
     .toc-page ul { list-style: none; padding: 0; margin: 0; font-size: 10pt; line-height: 1.85; }
     .toc-page li span { font-weight: 700; color: #0B2545; }
+    .print-toc-video { font-family: 'Liberation Sans', sans-serif; font-size: 8pt; font-weight: 600; color: #0B5D6B; margin-left: 6pt; text-decoration: none; white-space: nowrap; }
     .print-chapter { break-before: page; page-break-before: always; }
     .print-kicker { font-family: 'Liberation Sans', sans-serif; font-size: 8.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #0F766E; margin-bottom: 4pt; }
-    .print-ch-title { font-family: 'Liberation Sans', sans-serif; font-size: 19pt; color: #0B2545; margin: 0 0 12pt 0; padding-bottom: 6pt; border-bottom: 1.5px solid #CBD5E1; }
+    .print-ch-title { font-family: 'Liberation Sans', sans-serif; font-size: 19pt; color: #0B2545; margin: 0 0 10pt 0; padding-bottom: 6pt; border-bottom: 1.5px solid #CBD5E1; }
+    .print-video-banner { background: #F8FAFC; border: 1px solid #CBD5E1; border-left: 3.5pt solid #0B2545; border-radius: 4pt; padding: 7.5pt 11pt; margin: 0 0 12pt 0; font-family: 'Liberation Sans', sans-serif; break-inside: avoid; }
+    .print-video-top { display: flex; align-items: center; gap: 7pt; flex-wrap: wrap; margin-bottom: 3pt; }
+    .print-video-badge { background: #0B2545; color: #FFFFFF; font-size: 7pt; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; padding: 1.5pt 6pt; border-radius: 3pt; }
+    .print-video-title { font-size: 9.2pt; font-weight: 700; color: #0B2545; }
+    .print-video-dur { font-size: 8pt; color: #475569; font-weight: 600; }
+    .print-video-link-row { font-size: 8.4pt; color: #334155; }
+    .print-video-link-row a { color: #0B5D6B; font-weight: 600; }
     h2 { font-family: 'Liberation Sans', sans-serif; font-size: 12.5pt; color: #0B2545; margin: 14pt 0 5pt 0; break-after: avoid; }
     p { margin: 0 0 7.5pt 0; text-align: justify; }
     .reader-figure { margin: 12pt 0 14pt 0; text-align: center; break-inside: avoid; page-break-inside: avoid; }
@@ -759,7 +798,11 @@ function buildPrintBookHtml(course, plainEnglish) {
     <button type="button" onclick="window.print()">⎙ Save as PDF / Print</button>
   </div>
   <section class="cover-page" id="print-cover"><img src="./assets/${COVER_FILENAME}" alt="Book Cover"></section>
-  <section class="toc-page" id="print-toc"><h1>Course Contents</h1><ul>${tocItems}</ul></section>
+  <section class="toc-page" id="print-toc">
+    <h1>Course Contents</h1>
+    <div class="print-playlist-banner"><strong>▶ Video Companion (14 Module Overviews):</strong> <a href="${escapeHtml(YOUTUBE_PLAYLIST_URL)}">${escapeHtml(YOUTUBE_PLAYLIST_URL)}</a></div>
+    <ul>${tocItems}</ul>
+  </section>
   ${chaptersHtml}
   <script>
     (function(){

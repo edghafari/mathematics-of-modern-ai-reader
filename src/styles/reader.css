@@ -2301,13 +2301,31 @@ em {
   .hero-actions { justify-content: center; }
 }
 
+.print-only-video-link {
+  display: none;
+}
+
 /* ---------- Clean Print / Save-as-PDF Stylesheet ---------- */
 @media print {
   @page { size: letter; margin: 0.75in 0.8in; }
   body { background: #FFFFFF !important; color: #0F172A !important; }
   .site-header, .sidebar, .sidebar-scrim, .toc-rail, .read-progress-track,
   .chapter-actions, .chapter-pager, .site-footer, .modal-backdrop, .lightbox-backdrop,
-  .no-print { display: none !important; }
+  .callout-toggle, .no-print { display: none !important; }
+  .print-only-video-link {
+    display: block !important;
+    margin: 10pt 0 14pt !important;
+    padding: 7pt 10pt !important;
+    background: #F8FAFC !important;
+    border: 1px solid #CBD5E1 !important;
+    border-left: 3pt solid #0B2545 !important;
+    border-radius: 4pt !important;
+    font-family: var(--font-sans) !important;
+    font-size: 9pt !important;
+    color: #0F172A !important;
+    break-inside: avoid !important;
+  }
+  .print-only-video-link a { color: #0B5D6B !important; text-decoration: underline !important; }
   .app-shell, .main-content, .chapter-article {
     display: block !important;
     max-width: 100% !important;
@@ -2316,6 +2334,7 @@ em {
     width: 100% !important;
   }
   .reader-body { font-size: 10.5pt !important; line-height: 1.55 !important; color: #0F172A !important; }
+  .callout-plain { break-inside: avoid !important; page-break-inside: avoid !important; }
   .reader-figure { break-inside: avoid; page-break-inside: avoid; margin: 14pt 0 !important; }
   .reader-figure img { max-height: 4.5in !important; width: auto !important; max-width: 100% !important; margin: 0 auto !important; display: block !important; }
   h2, h3 { break-after: avoid; page-break-after: avoid; }
