@@ -1,0 +1,11 @@
+{
+  "name": "mathematics-of-modern-ai-reader",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The Mathematics of Modern AI — A 14-Module Graduate Course Interactive Reader with KaTeX Math, 15 Nano Banana Figures & Full/Custom PDF Creation (Dr. Edward H. Ghafari)",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "serve": "python3 -m http.server 4173 --directory dist"
+  }
+}
