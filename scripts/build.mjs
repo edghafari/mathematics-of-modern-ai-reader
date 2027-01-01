@@ -1074,7 +1074,7 @@ function buildFlashcardsPage(course, assetHashes, cardCount) {
   <section class="home-section">
     <div class="home-section-head">
       <h1 class="home-section-title" style="font-size:1.8rem">▤ KaTeX Spaced-Repetition Flashcard Studio (${cardCount} Cards)</h1>
-      <span class="quiz-score-pill" id="fc-mastered-stat">0 / ${cardCount} mastered</span>
+      <span class="quiz-score-pill" id="fc-mastered-stat" style="background:var(--navy);color:#fff;border-color:var(--navy)">0 / ${cardCount} mastered</span>
     </div>
     <p class="home-section-sub">Master all 40 Core Formulas, 35 Frontier 2026–2027 Mechanisms, and 25 Common Engineering Pitfalls with live KaTeX rendering. Press <kbd class="kbd-hint">Space</kbd> to flip and <kbd class="kbd-hint">←</kbd>/<kbd class="kbd-hint">→</kbd> to navigate.</p>
     <div class="sim-tabs" role="tablist" aria-label="Flashcard deck filters">
@@ -1101,7 +1101,7 @@ function buildFlashcardsPage(course, assetHashes, cardCount) {
           <button type="button" class="icon-btn" id="fc-shuffle">⇄ Shuffle</button>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button type="button" class="quiz-reset-btn" id="fc-again">Review Again</button>
+          <button type="button" class="icon-btn" id="fc-again">Review Again</button>
           <button type="button" class="btn-primary" id="fc-know" style="padding:6px 14px;font-size:0.84rem">✓ Mark Mastered</button>
           <button type="button" class="icon-btn" id="fc-reset">Reset</button>
         </div>
