@@ -341,7 +341,7 @@ function buildSidebar(course, activeSlug, rootPrefix) {
   </a>
   <a class="nav-item-link${activeSlug === 'visualizers' ? ' is-current' : ''}" href="${rootPrefix}visualizers.html">
     <span class="nav-item-num">∑</span>
-    <span class="nav-item-title">AI-Math Visualizers (5)</span>
+    <span class="nav-item-title">AI-Math Visualizers (14)</span>
   </a>
   <a class="nav-item-link${activeSlug === 'auditor' ? ' is-current' : ''}" href="${rootPrefix}auditor.html">
     <span class="nav-item-num">⛨</span>
@@ -647,8 +647,8 @@ function buildHomePage(course, assetHashes, totalPlainBoxes) {
     <div class="tools-launch-grid">
       <a class="tool-launch-card" href="./visualizers.html">
         <span class="tool-launch-kicker">∑ Live Interactive Plots</span>
-        <strong>AI-Math Visualizer Studio (5 Labs)</strong>
-        <span>Interactive sliders &amp; live SVGs for High-Dim Cosine, Softmax Temperature/Top-p, KV-Cache/LoRA, Forward vs. Reverse KL, and Paired Eval CIs.</span>
+        <strong>AI-Math Visualizer Studio (14 Labs)</strong>
+        <span>Interactive sliders &amp; live SVGs for every single module (Mod. 1–14) — also embedded live inside each module page.</span>
       </a>
       <a class="tool-launch-card" href="./auditor.html">
         <span class="tool-launch-kicker">⛨ Capstone Workspace</span>
@@ -829,13 +829,16 @@ function buildModulePage(course, ch, index, assetHashes, plainMap, answerKey) {
   const video = CHAPTER_VIDEOS[ch.slug] || null;
   const lab = CHAPTER_LABS[ch.slug] || null;
 
+  const hasViz = /^mod\d{2}$/.test(ch.slug);
   const tocVideoItem = video ? `<li><a class="toc-link toc-link-video" href="#chapter-video">▶ Module Video (${escapeHtml(video.duration)})</a></li>\n` : '';
   const tocLabItem = lab ? `<li><a class="toc-link toc-link-lab" href="#chapter-lab">⌘ Colab Lab ${String(lab.num).padStart(2, '0')}</a></li>\n` : '';
+  const tocVizItem = hasViz ? `<li><a class="toc-link toc-link-viz" href="#chapter-visualizer">∑ Interactive Visualizer</a></li>\n` : '';
   const tocQuizItem = answerKey ? `\n<li><a class="toc-link toc-link-quiz" href="#chapter-quiz">✓ Self-Check Quiz (5)</a></li>` : '';
 
   const tocLinks =
     tocVideoItem +
     tocLabItem +
+    tocVizItem +
     ch.sections
       .filter((s) => !/check your understanding/i.test(s.title))
       .map((s) => `<li><a class="toc-link" href="#${escapeHtml(s.id)}">${escapeHtml(s.title)}</a></li>`)
@@ -853,6 +856,22 @@ function buildModulePage(course, ch, index, assetHashes, plainMap, answerKey) {
   });
   const videoCardHtml = buildChapterVideoCard(ch, video);
   const labCardHtml = buildChapterLabCard(ch, lab);
+  const vizCardHtml = hasViz
+    ? `<section class="chapter-viz-card no-print" id="chapter-visualizer" data-chapter-viz="${ch.slug}" aria-label="Interactive module visualizer">
+  <div class="chapter-viz-header">
+    <div class="chapter-viz-header-main">
+      <span class="chapter-viz-badge">∑ Interactive Visualizer</span>
+      <span class="chapter-viz-title">Loading interactive lab…</span>
+    </div>
+    <div class="chapter-viz-actions">
+      <a class="chapter-viz-studio-btn" href="../visualizers.html">All 14 Labs ↗</a>
+      <button type="button" class="chapter-viz-toggle-btn" data-viz-toggle aria-expanded="true">Hide</button>
+    </div>
+  </div>
+  <p class="chapter-viz-sub"></p>
+  <div class="chapter-viz-body"></div>
+</section>`
+    : '';
   const printVideoHtml = video
     ? `<div class="print-only-video-link"><strong>▶ Module ${ch.chapNum} Video (${escapeHtml(video.duration)}):</strong> ${escapeHtml(video.title)} — <a href="${escapeHtml(`https://www.youtube.com/watch?v=${video.id}&list=${YOUTUBE_PLAYLIST_ID}&index=${video.index}`)}">https://youtu.be/${escapeHtml(video.id)}</a></div>`
     : '';
@@ -876,12 +895,14 @@ function buildModulePage(course, ch, index, assetHashes, plainMap, answerKey) {
       <div class="chapter-actions no-print">
         <button type="button" class="icon-btn" data-complete-toggle>Mark module complete</button>
         <button type="button" class="icon-btn" data-bookmark-toggle>☆ Bookmark module</button>
+        ${hasViz ? '<a class="icon-btn" href="#chapter-visualizer">∑ Visualizer</a>' : ''}
         <button type="button" class="icon-btn" data-print-pdf title="Save or print just this module as a clean PDF">⎙ Save Module PDF</button>
         <a class="icon-btn" href="../assets/${PDF_FILENAME}" download>↓ Full Book PDF</a>
       </div>
     </header>
     ${videoCardHtml}
     ${labCardHtml}
+    ${vizCardHtml}
     ${printVideoHtml}
     <div class="reader-body">${bodyHtml}</div>
     ${pagerHtml}
@@ -898,70 +919,37 @@ function buildModulePage(course, ch, index, assetHashes, plainMap, answerKey) {
     tocHtml,
     assetHashes,
     totalChapters: course.chapters.length,
+    extraScripts: hasViz ? [`../assets/visualizers.js?v=${assetHashes.viz}`] : [],
   });
 }
 
 function buildVisualizersPage(course, assetHashes) {
-  const mainHtml = `<div class="home-container" id="math-visualizers">
+  const mainHtml = `<div class="home-container" id="viz-studio">
   <section class="home-section">
-    <div class="home-section-head"><h1 class="home-section-title" style="font-size:1.8rem">∑ Interactive AI-Math Visualizer Studio (5 Live Labs)</h1></div>
-    <p class="home-section-sub">Explore the core equations of modern AI interactively — directly supporting Modules 1, 2, 6, 9, 10, 11 &amp; 14 and your GWID Homework Pack.</p>
-    <div class="calc-grid">
-      <section class="calc-card">
-        <h2>1. High-Dimensional Cosine Concentration (Mod. 1)</h2>
-        <div class="calc-field"><div class="calc-field-top"><span>Embedding Dimension (d)</span><span id="viz-dim-val">d = 512</span></div><input type="range" id="viz-dim" min="3" max="4096" step="1" value="512"></div>
-        <svg id="viz-cos-svg" viewBox="0 0 300 120" style="width:100%;height:auto;color:var(--ink-primary)" aria-label="High-dimensional cosine distribution"></svg>
-        <div class="calc-result-banner" id="viz-cos-out"></div>
-      </section>
-      <section class="calc-card">
-        <h2>2. Softmax Temperature &amp; Top-p Nucleus (Mod. 6 &amp; 9)</h2>
-        <div class="calc-field"><div class="calc-field-top"><span>Temperature (T)</span><span id="viz-temp-val">T = 1.00</span></div><input type="range" id="viz-temp" min="0.1" max="3.0" step="0.05" value="1.0"></div>
-        <div class="calc-field"><div class="calc-field-top"><span>Nucleus Budget (Top-p)</span><span id="viz-topp-val">p = 0.85</span></div><input type="range" id="viz-topp" min="0.50" max="1.00" step="0.01" value="0.85"></div>
-        <div id="viz-softmax-bars" style="margin:8px 0"></div>
-        <div class="calc-result-banner" id="viz-softmax-out"></div>
-      </section>
-      <section class="calc-card">
-        <h2>3. Transformer KV Cache &amp; LoRA Memory (Mod. 2 &amp; 11)</h2>
-        <div class="calc-field"><div class="calc-field-top"><span>Layers (L)</span><span id="viz-kv-layers-val">64 layers</span></div><input type="range" id="viz-kv-layers" min="12" max="128" step="4" value="64"></div>
-        <div class="calc-field"><div class="calc-field-top"><span>KV Heads (GQA)</span><span id="viz-kv-heads-val">8 KV heads</span></div><input type="range" id="viz-kv-heads" min="1" max="64" step="1" value="8"></div>
-        <div class="calc-field"><div class="calc-field-top"><span>Context Length (N)</span><span id="viz-kv-ctx-val">64K tokens</span></div><input type="range" id="viz-kv-ctx" min="4" max="256" step="4" value="64"></div>
-        <div class="calc-field"><div class="calc-field-top"><span>KV Precision</span></div>
-          <select id="viz-kv-bytes"><option value="2" selected>BF16 / FP16 (2 bytes)</option><option value="1">FP8 (1 byte)</option><option value="0.5">INT4 / NVFP4 (0.5 bytes)</option></select>
-        </div>
-        <div class="calc-field"><div class="calc-field-top"><span>LoRA Rank (r)</span><span id="viz-lora-r-val">rank r = 16</span></div><input type="range" id="viz-lora-r" min="4" max="256" step="4" value="16"></div>
-        <div class="calc-result-banner" id="viz-kv-out"></div>
-      </section>
-      <section class="calc-card">
-        <h2>4. Forward vs. Reverse KL Divergence (Mod. 10)</h2>
-        <div class="calc-field"><div class="calc-field-top"><span>Bimodal Target Separation</span><span id="viz-kl-sep-val">Δ = 3.2</span></div><input type="range" id="viz-kl-sep" min="1.0" max="5.0" step="0.2" value="3.2"></div>
-        <div class="calc-field"><div class="calc-field-top"><span>Student Fitting Objective</span></div>
-          <select id="viz-kl-mode"><option value="forward" selected>Forward KL(p‖q) — Mode-Covering (MLE)</option><option value="reverse">Reverse KL(q‖p) — Mode-Seeking (RL / Distill)</option></select>
-        </div>
-        <svg id="viz-kl-svg" viewBox="0 0 300 115" style="width:100%;height:auto;color:var(--ink-primary)" aria-label="KL Divergence comparison"></svg>
-        <div class="calc-result-banner" id="viz-kl-out"></div>
-      </section>
-      <section class="calc-card">
-        <h2>5. Paired Benchmark Significance &amp; CI (Mod. 14)</h2>
-        <div class="calc-field"><div class="calc-field-top"><span>Claimed Model A−B Gap</span><span id="viz-ev-gap-val">+2.0 pts</span></div><input type="range" id="viz-ev-gap" min="0.2" max="6.0" step="0.1" value="2.0"></div>
-        <div class="calc-field"><div class="calc-field-top"><span>Paired Questions (n)</span><span id="viz-ev-n-val">n = 500</span></div><input type="range" id="viz-ev-n" min="50" max="2000" step="25" value="500"></div>
-        <div class="calc-field"><div class="calc-field-top"><span>Item Disagreement Rate</span><span id="viz-ev-dis-val">8%</span></div><input type="range" id="viz-ev-dis" min="2" max="25" step="1" value="8"></div>
-        <div class="calc-result-banner" id="viz-ev-out"></div>
-      </section>
+    <div class="home-section-head"><h1 class="home-section-title" style="font-size:1.8rem">∑ Interactive AI-Math Visualizer Studio (14 Live SVG Labs)</h1></div>
+    <p class="home-section-sub">Explore the core equations of modern AI interactively across all 14 modules — every lab below is also embedded directly inside its corresponding module chapter.</p>
+    <div class="sim-tabs" role="tablist" aria-label="Filter visualizers by course part" style="margin-bottom:16px">
+      <button type="button" class="sim-tab is-active" data-viz-filter="all">All 14 Modules</button>
+      <button type="button" class="sim-tab" data-viz-filter="part1">Part I · Linear Algebra &amp; Graphs (5)</button>
+      <button type="button" class="sim-tab" data-viz-filter="part2">Part II · Calculus &amp; Optimization (3)</button>
+      <button type="button" class="sim-tab" data-viz-filter="part3">Part III · Probability &amp; Info (2)</button>
+      <button type="button" class="sim-tab" data-viz-filter="part4">Part IV · Architectures &amp; Eval (4)</button>
     </div>
+    <div class="calc-grid" id="viz-studio-grid"></div>
   </section>
 </div>`;
   return buildShell({
-    title: `AI-Math Visualizer Studio — ${course.title}`,
-    description: 'Interactive in-browser visualizations for High-Dimensional Cosine, Softmax Temperature/Top-p, KV-Cache/LoRA, KL Divergence, and Paired Benchmark CIs.',
+    title: `AI-Math Visualizer Studio (14 Labs) — ${course.title}`,
+    description: 'Interactive in-browser SVG visualizations for all 14 modules of The Mathematics of Modern AI: Cosine, LoRA, mHC, SVD, Graphs, Softmax, Backprop, Muon, Bayes, KL, KV-Cache, Flow Matching, GRPO, and Paired CIs.',
     rootPrefix: './',
     bodyAttrs: 'data-chapter="visualizers" data-chapter-title="AI-Math Visualizers"',
     shellClass: 'is-home',
-    crumbLabel: 'AI-Math Visualizers',
+    crumbLabel: 'AI-Math Visualizers (14)',
     sidebarHtml: buildSidebar(course, 'visualizers', './'),
     mainHtml,
     assetHashes,
     totalChapters: course.chapters.length,
-    extraScripts: [`./assets/tools.js?v=${assetHashes.tools}`],
+    extraScripts: [`./assets/visualizers.js?v=${assetHashes.viz}`],
   });
 }
 
@@ -1401,6 +1389,7 @@ copyDirSync(path.join(SRC, 'assets'), path.join(DIST, 'assets'));
 fs.copyFileSync(path.join(SRC, 'styles', 'reader.css'), path.join(DIST, 'assets', 'reader.css'));
 fs.copyFileSync(path.join(SRC, 'client', 'reader.js'), path.join(DIST, 'assets', 'reader.js'));
 fs.copyFileSync(path.join(SRC, 'client', 'tools.js'), path.join(DIST, 'assets', 'tools.js'));
+fs.copyFileSync(path.join(SRC, 'client', 'visualizers.js'), path.join(DIST, 'assets', 'visualizers.js'));
 
 if (fs.existsSync(PWA_DIR)) {
   fs.copyFileSync(path.join(PWA_DIR, 'manifest.webmanifest'), path.join(DIST, 'manifest.webmanifest'));
@@ -1475,6 +1464,7 @@ const assetHashes = {
   css: fileHash(path.join(DIST, 'assets', 'reader.css')),
   js: fileHash(path.join(DIST, 'assets', 'reader.js')),
   tools: fileHash(path.join(DIST, 'assets', 'tools.js')),
+  viz: fileHash(path.join(DIST, 'assets', 'visualizers.js')),
   idx: fileHash(searchIdxPath),
   exam: fileHash(examBankPath),
   fc: fileHash(flashcardsPath),

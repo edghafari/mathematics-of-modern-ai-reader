@@ -1,5 +1,5 @@
 /* Offline-Capable Service Worker for The Mathematics of Modern AI */
-const CACHE_NAME = 'math-ai-reader-v2027-01';
+const CACHE_NAME = 'math-ai-reader-v2027-02';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -12,6 +12,7 @@ const CORE_ASSETS = [
   './assets/reader.css',
   './assets/reader.js',
   './assets/tools.js',
+  './assets/visualizers.js',
   './assets/search-index.js',
   './assets/exam-bank.js',
   './assets/flashcards-data.js',
