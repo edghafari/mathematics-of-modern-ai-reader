@@ -1,0 +1,29 @@
+name: CI Quality, Privacy & 14-Lab Verification Gate
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+      - name: Setup Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python lab dependencies
+        run: python3 -m pip install --quiet numpy scipy matplotlib
+      - name: Build static course reader
+        run: npm run build
+      - name: Run privacy, schema, link-integrity & 14-notebook verification gate
+        run: python3 scripts/verify_ci.py

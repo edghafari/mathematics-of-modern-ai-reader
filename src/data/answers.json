@@ -1,0 +1,212 @@
+{
+  "mod01": {
+    "mcqs": [
+      { "answer": "A", "expl": "Zero cosine means the angle is $90^\\circ$ (perpendicular/orthogonal). Opposite vectors have cosine $-1$." },
+      { "answer": "B", "expl": "Scaling every entry by $2$ doubles the dot product, whereas cosine similarity divides out vector length and stays unchanged." },
+      { "answer": "C", "expl": "Gram–Schmidt subtracts each vector’s projection onto all previously orthogonalized basis vectors." },
+      { "answer": "D", "expl": "In $d=4{,}096$ dimensions, the sum of random signed products grows as $O(\\sqrt{d})$ while the norm product grows as $O(d)$, so cosine shrinks as $O(1/\\sqrt{d})$." },
+      { "answer": "A", "expl": "Fixed-dimension single-vector embeddings face a geometric representational limit on which top-$k$ document subsets can be linearly retrieved." }
+    ],
+    "shortAnswers": [
+      "1. Dot product $1\\cdot 2 + 2\\cdot 1 + 2\\cdot 0 = 4$; lengths $\\sqrt{1+4+4}=3$ and $\\sqrt{4+1}=\\sqrt{5}$; cosine $= 4/(3\\sqrt{5}) \\approx 0.596$.",
+      "2. Keep raw dot products when vector norm encodes meaningful signal such as item popularity, confidence, or document importance.",
+      "3. Projection onto $(1,0)$ is $(3,0)$; the orthogonal remainder is $(0,4)$, with $(3,0)\\cdot(0,4)=0$.",
+      "4. High-dimensional spaces pack exponentially many nearly orthogonal directions, letting networks store far more concepts than dimensions at the cost of small cross-talk interference."
+    ]
+  },
+  "mod02": {
+    "mcqs": [
+      { "answer": "B", "expl": "Because matrix multiplication is associative, $W_2(W_1 x) = (W_2 W_1)x$ collapses into a single linear map without a nonlinearity between them." },
+      { "answer": "D", "expl": "A singular matrix ($\\det = 0$) collapses at least one direction onto zero, destroying volume so the transformation cannot be inverted." },
+      { "answer": "C", "expl": "A large condition number $\\kappa(A) = \\sigma_{\\max}/\\sigma_{\\min}$ bounds how strongly small input or floating-point perturbations get amplified in the solution." },
+      { "answer": "C", "expl": "A $100 \\times 300$ matrix maps input vectors in $\\mathbb{R}^{300}$ to output vectors in $\\mathbb{R}^{100}$." },
+      { "answer": "C", "expl": "LoRA restricts the weight update $\\Delta W = BA$ to rank $\\le r$; the merged weight $W + BA$ still retains full rank." }
+    ],
+    "shortAnswers": [
+      "1. LoRA parameters: $8\\times 1000 + 8\\times 2000 = 24{,}000$, which is $1.2\\%$ of the $2{,}000{,}000$ entries in the full matrix.",
+      "2. Solving $Ax=b$ directly via factorization (LU/Cholesky/QR) requires fewer FLOPs and avoids the numerical precision loss of explicitly forming $A^{-1}$.",
+      "3. LoRA loses its parameter savings once $2dr \\ge d^2$, i.e., when rank $r \\ge d/2$.",
+      "4. $\\det = 2\\cdot 2 - 1\\cdot 4 = 0$: the rows are linearly dependent, collapsing the 2D plane onto a 1D line."
+    ]
+  },
+  "mod03": {
+    "mcqs": [
+      { "answer": "D", "expl": "Applying an eigenvalue of $3$ across $5$ steps multiplies the eigenvector by $3^5 = 243$." },
+      { "answer": "B", "expl": "$0.9^{100} \\approx 2.66 \\times 10^{-5}$, illustrating exponential signal vanishing across deep networks." },
+      { "answer": "A", "expl": "Residual connections yield Jacobian $I + J_f$, anchoring eigenvalues near $1$ so gradients flow cleanly through depth." },
+      { "answer": "B", "expl": "A doubly stochastic matrix has non-negative entries whose rows and columns each sum to $1$, bounding spectral norm $\\le 1$ (used in mHC/Sinkhorn)." },
+      { "answer": "A", "expl": "Repeated matrix multiplication amplifies the component along the dominant eigenvector (largest $|\\lambda|$) fastest." }
+    ],
+    "shortAnswers": [
+      "1. Eigenvalues are $\\lambda_1 = 3$ along eigenvector $(1,1)$ and $\\lambda_2 = 1$ along $(1,-1)$.",
+      "2. $1.02^{200} \\approx 52.48$, showing how even a $2\\%$ per-layer gain explodes across 200 layers.",
+      "3. Row-normalizing gives $[[0.5, 0.5], [0.25, 0.75]]$; column sums are $0.75, 1.25$, so column-normalizing gives $[[0.667, 0.4], [0.333, 0.6]]$; alternating Sinkhorn steps converge to doubly stochastic.",
+      "4. Bounding every layer’s spectral gain near $1$ prevents exponential explosion across arbitrary depth."
+    ]
+  },
+  "mod04": {
+    "mcqs": [
+      { "answer": "D", "expl": "By the Eckart–Young–Mirsky theorem, truncating to the top $r$ singular values yields the optimal rank-$r$ approximation in Frobenius and spectral norm." },
+      { "answer": "A", "expl": "The polar factor $UV^\\top$ replaces all nonzero singular values with $1$, preserving orthogonal directions while equalizing step magnitudes." },
+      { "answer": "C", "expl": "Newton–Schulz iterations rely purely on dense matrix multiplications (GEMMs), which run at peak throughput on GPUs/TPUs." },
+      { "answer": "D", "expl": "Centering features by subtracting the mean ensures the first principal component captures maximum variance rather than pointing toward the mean vector." },
+      { "answer": "B", "expl": "The Frobenius norm is $\\sqrt{1^2 + 0.1^2} = \\sqrt{1.01} \\approx 1.005 \\approx 1.0$." }
+    ],
+    "shortAnswers": [
+      "1. Truncated rank-$20$ SVD stores $20(1000 + 500 + 1) = 30{,}020$ numbers instead of $500{,}000$ ($94\\%$ compression).",
+      "2. Captured energy $= 4^2 / (4^2 + 3^2) = 16/25 = 64\\%$.",
+      "3. One Newton–Schulz step: $1.5(0.5) - 0.5(0.5)^3 = 0.75 - 0.0625 = 0.6875$ (moving smoothly toward $1$).",
+      "4. Multi-Head Latent Attention (MLA) caches a single low-rank compressed latent vector per token and expands it into keys and values on the fly."
+    ]
+  },
+  "mod05": {
+    "mcqs": [
+      { "answer": "A", "expl": "The $(i,j)$ entry of $A^3$ counts the number of directed walks of length $3$ from node $i$ to node $j$." },
+      { "answer": "B", "expl": "Causal attention masks out later (future) tokens so autoregressive training cannot peek ahead at the target token." },
+      { "answer": "D", "expl": "Dense self-attention computes $O(N^2)$ token pairs, so doubling context length $N$ quadruples attention compute and score memory." },
+      { "answer": "C", "expl": "The multiplicity of the $0$ eigenvalue of the graph Laplacian $L = D - A$ equals the exact number of connected components ($2$)." },
+      { "answer": "A", "expl": "Row-wise softmax produces non-negative weights summing to $1$, making each attention output a convex weighted average of value vectors." }
+    ],
+    "shortAnswers": [
+      "1. Causal lower-triangular pairs for $N=1000$: $1000 \\times 1001 / 2 = 500{,}500$.",
+      "2. Each sliding-window layer reaches back $255$ positions, so reaching $1{,}999$ tokens back requires $\\lceil 1999 / 255 \\rceil = 8$ layers.",
+      "3. $L = [[1,-1,0],[-1,2,-1],[0,-1,1]]$, and the Dirichlet energy $x^\\top L x = (1-2)^2 + (2-4)^2 = 1 + 4 = 5$.",
+      "4. Both aggregate neighbor messages via weighted averaging; in attention, the model dynamically computes the edge weights from token content."
+    ]
+  },
+  "mod06": {
+    "mcqs": [
+      { "answer": "C", "expl": "Dividing logits by a larger temperature $T > 1$ shrinks logit gaps, flattening the softmax distribution toward uniform." },
+      { "answer": "D", "expl": "The geometric series $\\sum_{k=0}^\\infty 0.9^k = 1/(1 - 0.9) = 10$." },
+      { "answer": "C", "expl": "Block-wise (microscaling) quantization like MXFP4/NVFP4 isolates an outlier’s large scale factor to a tiny block of 16–32 weights instead of degrading the entire tensor." },
+      { "answer": "D", "expl": "Subtracting $\\max_j z_j$ before exponentiating cancels identically in numerator and denominator while preventing float overflow." },
+      { "answer": "B", "expl": "Floating-point addition rounds after every operation and is non-associative, so different GPU thread reduction orders yield slightly different sums." }
+    ],
+    "shortAnswers": [
+      "1. $\\text{softmax}(1,0) = (e/(e+1),\\; 1/(e+1)) \\approx (0.731,\\; 0.269)$.",
+      "2. Adding $+5$ to every logit multiplies numerator and denominator by $e^5$, which cancels completely — probabilities are unchanged.",
+      "3. Exponent range / representable precision gap gives $16$ (from the module’s exponent scaling calculation).",
+      "4. At FP16 ($2$ bytes/param): $100\\text{B} \\times 2 = 200\\text{ GB}$; at INT4/FP4 ($0.5$ bytes/param): $50\\text{ GB}$ plus minor block-scale metadata."
+    ]
+  },
+  "mod07": {
+    "mcqs": [
+      { "answer": "B", "expl": "Reverse-mode autodiff (backpropagation) computes gradients with respect to millions/billions of parameters in a single backward sweep from one scalar loss." },
+      { "answer": "A", "expl": "For softmax + cross-entropy loss, the gradient with respect to the logits simplifies cleanly to $p - y$ (predicted probabilities minus one-hot target)." },
+      { "answer": "A", "expl": "By the multivariable chain rule, whenever a variable feeds multiple branches in the computational graph, incoming gradients add together." },
+      { "answer": "C", "expl": "Gradient checkpointing discards intermediate activations during the forward pass to save VRAM and recomputes them during backpropagation." },
+      { "answer": "D", "expl": "In the flat saturated tail of sigmoid/tanh, the derivative approaches $0$, causing gradient updates to stall." }
+    ],
+    "shortAnswers": [
+      "1. Chain rule: $\\frac{d}{dx}(3x-1)^2 = 2(3x-1)\\cdot 3 = 6(3x-1)$; at $x=1$ this equals $12$.",
+      "2. Softmax-CE gradient $p - y = (0.7, 0.2, 0.1) - (0, 1, 0) = (0.7, -0.8, 0.1)$.",
+      "3. For $f(x,y)=x^2 y$, $\\nabla f = (2xy, x^2)$; at $(2,3)$ this gives $(12, 4)$.",
+      "4. Materializing the full Jacobian is prohibitively large ($O(n^2)$ memory), whereas backprop only ever needs the Vector–Jacobian Product (VJP) $v^\\top J$."
+    ]
+  },
+  "mod08": {
+    "mcqs": [
+      { "answer": "A", "expl": "Gradient descent on a quadratic with maximum Hessian eigenvalue $\\lambda_{\\max}=100$ remains stable only for step size $\\eta < 2/\\lambda_{\\max} = 0.02$." },
+      { "answer": "C", "expl": "Muon orthogonalizes the momentum update matrix via Newton–Schulz so all singular directions receive equal step scale, whereas AdamW rescales entry by entry." },
+      { "answer": "B", "expl": "Muon is applied to 2D hidden weight matrices, while 1D biases, norms, embeddings, and output heads typically remain on AdamW." },
+      { "answer": "D", "expl": "Opposite-signed eigenvalues indicate positive curvature along one axis and negative curvature along another — a saddle point." },
+      { "answer": "B", "expl": "At initialization, Adam’s second-moment variance estimates are noisy; learning-rate warmup prevents destabilizing early steps." }
+    ],
+    "shortAnswers": [
+      "1. $x_1 = 3 - 0.1(2\\cdot 3) = 3 - 0.6 = 2.4$.",
+      "2. At $\\eta = 1$ ($= 2/\\lambda_{\\max}$), iterates oscillate forever between $x$ and $-x$; at $\\eta = 1.1$, iterates diverge exponentially.",
+      "3. Adaptive per-parameter scaling gives coordinates with historically small gradients larger effective steps and damps noisy large-gradient coordinates.",
+      "4. Hessian is $\\text{diag}(2, 8)$ (both eigenvalues positive $\\Rightarrow$ strict minimum) with condition number $\\kappa = 8/2 = 4$."
+    ]
+  },
+  "mod09": {
+    "mcqs": [
+      { "answer": "A", "expl": "When true event prevalence is very low, the base rate dominates Bayes’ rule so false positives outnumber true positives." },
+      { "answer": "D", "expl": "Monte Carlo standard error shrinks as $1/\\sqrt{n}$, so cutting error in half requires $2^2 = 4\\times$ as many samples." },
+      { "answer": "B", "expl": "Nucleus (top-$p$) sampling keeps the smallest set of highest-probability tokens whose cumulative probability reaches $p$." },
+      { "answer": "A", "expl": "A continuous probability density $p(x)$ can exceed $1$ locally as long as its integral (total area) over all $x$ equals $1$." },
+      { "answer": "D", "expl": "Ten independent steps each succeeding with probability $0.9$ succeed jointly with probability $0.9^{10} \\approx 0.349 \\approx 0.35$." }
+    ],
+    "shortAnswers": [
+      "1. Bayes’ rule: $0.00099 / (0.00099 + 0.01998) \\approx 4.7\\%$ posterior probability.",
+      "2. Top-$p$ keeps the first two tokens ($0.5 + 0.3 = 0.8$), renormalizing to $(0.5/0.8,\\; 0.3/0.8) = (0.625,\\; 0.375)$.",
+      "3. Per-token survival needed for $0.9$ over $100$ steps: $0.9^{1/100} \\approx 0.99895$.",
+      "4. The autoregressive chain rule is an exact identity of conditional probability; only the neural network’s estimate of each factor is approximate."
+    ]
+  },
+  "mod10": {
+    "mcqs": [
+      { "answer": "C", "expl": "Cross-entropy $H(p,q) = H(p) + D_{\\text{KL}}(p\\|q)$ differs from forward KL only by the constant data entropy $H(p)$." },
+      { "answer": "B", "expl": "A fair coin has entropy $H = -2(0.5\\log_2 0.5) = 1$ bit — settled by a single yes/no question." },
+      { "answer": "C", "expl": "Reverse KL $D_{\\text{KL}}(q\\|p)$ heavily penalizes placing mass where the teacher $p$ has near-zero density, making the student mode-seeking." },
+      { "answer": "C", "expl": "Perplexity $2^H = 2^3 = 8$ corresponds to choosing uniformly among $8$ equally likely next tokens." },
+      { "answer": "B", "expl": "Linearity of expectation $\\mathbb{E}[X+Y] = \\mathbb{E}[X] + \\mathbb{E}[Y]$ always holds, even when $X$ and $Y$ are strongly dependent." }
+    ],
+    "shortAnswers": [
+      "1. Entropy $H = -(0.5\\log_2 0.5 + 0.25\\log_2 0.25 + 2\\cdot 0.125\\log_2 0.125) = 0.5 + 0.5 + 0.375 + 0.375 = 1.75$ bits.",
+      "2. Uniform over $4$ symbols: $\\log_2 4 = 2$ bits, or $\\ln 4 \\approx 1.386$ nats.",
+      "3. Infinite cross-entropy means the model assigned zero probability to an outcome that actually occurred.",
+      "4. On-policy distillation trains on rollouts generated by the student itself, exposing and correcting compounding exposure-bias errors."
+    ]
+  },
+  "mod11": {
+    "mcqs": [
+      { "answer": "D", "expl": "Dot products of $d$-dimensional unit-variance vectors have variance $d$; dividing by $\\sqrt{d}$ keeps logit variance $O(1)$ and prevents softmax saturation." },
+      { "answer": "A", "expl": "Rotary Position Embeddings (RoPE) apply position-dependent rotations $R_m, R_n$ so $q_m^\\top k_n$ depends purely on relative offset $m - n$." },
+      { "answer": "B", "expl": "Grouped-Query Attention (GQA) shares key and value heads across multiple query heads, shrinking KV-cache memory proportionally." },
+      { "answer": "C", "expl": "Speculative decoding uses exact rejection sampling to accelerate generation while preserving the target model’s exact output distribution." },
+      { "answer": "D", "expl": "Linear attention / state-space models maintain a fixed-size recurrent state (sum of outer products) rather than an ever-growing KV cache." }
+    ],
+    "shortAnswers": [
+      "1. KV cache $= 2 \\times 32 \\times 8 \\times 128 \\times 32{,}000 \\times 2\\text{ bytes} \\approx 4.19\\text{ GB}$ ($\\approx 4.2\\text{ GB}$).",
+      "2. Chinchilla compute-optimal rule ($\\sim 20$ tokens/param): $20 \\times 7\\text{B} = 140\\text{ billion tokens}$.",
+      "3. Expected accepted tokens per draft step (geometric acceptance): $(1 - 0.9^3)/(1 - 0.9) = 2.71$.",
+      "4. Total parameters ($1\\text{T}$) dictate memory footprint/VRAM, whereas active parameters ($50\\text{B}$) dictate FLOPs per generated token."
+    ]
+  },
+  "mod12": {
+    "mcqs": [
+      { "answer": "A", "expl": "Conditional Flow Matching regresses a neural vector field $v_\\theta(x_t, t)$ directly onto the straight-line velocity target $x_1 - x_0$." },
+      { "answer": "C", "expl": "Minimizing squared error over ambiguous endpoints yields the conditional expectation (mean) of all valid trajectories passing through $x_t$." },
+      { "answer": "B", "expl": "The probability flow ODE and forward/reverse SDE share identical marginal distributions $p_t(x)$ at every time $t$, even though individual sample paths differ." },
+      { "answer": "A", "expl": "MeanFlow learns the average velocity across a finite time interval $[t, r]$ — displacement divided by elapsed time — enabling 1-to-2 step sampling." },
+      { "answer": "D", "expl": "The score function $\\nabla_x \\log p(x)$ points uphill toward regions of higher probability density." }
+    ],
+    "shortAnswers": [
+      "1. Linear interpolation $x_{0.25} = 0.75(2) + 0.25(-1) = 1.25$, with constant velocity $x_1 - x_0 = -1 - 2 = -3$.",
+      "2. Standard Gaussian score $\\nabla_x \\log \\mathcal{N}(x;0,1) = -x$; at $x=2$ the score is $-2$, pointing back toward the origin.",
+      "3. A single Euler step suffices when the velocity field is constant along straight non-crossing paths.",
+      "4. Because many straight data-noise lines cross at the same intermediate point $x_t$, the learned conditional mean velocity curves over time."
+    ]
+  },
+  "mod13": {
+    "mcqs": [
+      { "answer": "D", "expl": "Since $\\mathbb{E}[\\nabla \\log \\pi_\\theta(a|s)] = 0$, subtracting a state-dependent baseline leaves the policy gradient unbiased while sharply cutting variance." },
+      { "answer": "C", "expl": "In GRPO, group-relative advantages $(r_i - \\bar{r})/\\sigma_r$ vanish whenever all sampled rollouts in a group receive the same reward (all right or all wrong)." },
+      { "answer": "A", "expl": "Sequence-level importance ratios (e.g., GSPO/GRPO variants) normalize over the full response rather than compounding unstable per-token ratios." },
+      { "answer": "B", "expl": "Direct Preference Optimization (DPO) trains directly on $(y_w, y_l)$ preferred/rejected pairs via a closed-form Bradley–Terry objective without a separate reward model." },
+      { "answer": "A", "expl": "Under Goodhart’s law, optimizing intensely against a proxy reward exploits imperfections in the proxy and drifts away from the true objective." }
+    ],
+    "shortAnswers": [
+      "1. Group rewards $(1,1,0,0)$ have mean $0.5$ and std $0.5$, yielding normalized advantages $(+1, +1, -1, -1)$.",
+      "2. Over $500$ tokens, $1.002^{500} \\approx 2.716$ (token-level product explodes), whereas the length-normalized geometric mean stays $1.002$.",
+      "3. At zero preference margin, $-\\log \\sigma(0) = -\\log(0.5) = \\ln 2 \\approx 0.693$.",
+      "4. The KL penalty toward $\\pi_{\\text{ref}}$ preserves general language fluency and prevents reward hacking / catastrophic drift."
+    ]
+  },
+  "mod14": {
+    "mcqs": [
+      { "answer": "C", "expl": "Evaluating both models on the exact same questions pairs out question-to-question difficulty variance, dramatically tightening the confidence interval." },
+      { "answer": "B", "expl": "Standard error scales as $1/\\sqrt{n}$, so halving the margin of error requires $4\\times$ as many independent benchmark items." },
+      { "answer": "B", "expl": "Clustered or correlated items carry less independent information than naive i.i.d. formulas assume, making unadjusted standard errors artificially too small." },
+      { "answer": "A", "expl": "Split conformal prediction guarantees marginal coverage $1-\\alpha$ under exchangeability between test examples and the calibration set." },
+      { "answer": "D", "expl": "Repeated sampling on a fixed benchmark only measures decoding variance — it ignores question-sampling uncertainty and domain shift." }
+    ],
+    "shortAnswers": [
+      "1. $95\\%$ CI with $\\text{SE} = 1.5$ percentage points: $90\\% \\pm 1.96(1.5) = [87.1\\%,\\; 92.9\\%]$.",
+      "2. Paired difference $= 1.6$ pts; variance $= 0.064 - 0.016^2 = 0.0637$; $\\text{SE} \\approx 0.80$ pts $\\Rightarrow z \\approx 2.0$ (borderline significant at $p\\approx 0.05$).",
+      "3. Multiple testing across $10$ independent comparisons at $\\alpha=0.05$: $1 - 0.95^{10} \\approx 40.1\\%$ family-wise false-positive rate.",
+      "4. Small leaderboard gaps frequently vanish on fresh question sets — always demand paired confidence intervals on the difference, not raw point scores."
+    ]
+  }
+}

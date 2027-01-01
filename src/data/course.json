@@ -2,7 +2,7 @@
   "title": "The Mathematics of Modern AI",
   "subtitle": "Linear Algebra, Calculus, Optimization, Transformers, Flow Matching, Post-Training & Statistical Evaluation",
   "author": "Dr. Edward H. Ghafari",
-  "edition": "14-Module Graduate Course \u00b7 Revised Edition \u00b7 December 2026",
+  "edition": "14-Module Graduate Course · Revised Edition · January 2027",
   "parts": [
     {
       "id": "part1",
@@ -57,11 +57,6 @@
       "partId": "part1",
       "sections": [
         {
-          "id": "module-1-vectors-geometry-and-embeddings",
-          "title": "Module 1 Vectors, geometry and embeddings",
-          "level": 2
-        },
-        {
           "id": "the-mathematics",
           "title": "The mathematics",
           "level": 2
@@ -99,14 +94,9 @@
       ],
       "blocks": [
         {
-          "type": "h2",
-          "id": "module-1-vectors-geometry-and-embeddings",
-          "text": "Module 1 Vectors, geometry and embeddings"
-        },
-        {
           "type": "p",
-          "html": "Book: Chapters 1\u20133, plus embeddings and high-dimensional geometry",
-          "text": "Book: Chapters 1\u20133, plus embeddings and high-dimensional geometry"
+          "html": "Book: Chapters 1–3, plus embeddings and high-dimensional geometry",
+          "text": "Book: Chapters 1–3, plus embeddings and high-dimensional geometry"
         },
         {
           "type": "p",
@@ -140,8 +130,8 @@
         },
         {
           "type": "p",
-          "html": "Dot product x\u22a4y Multiplies matching entries and adds them up.",
-          "text": "Dot product x\u22a4y Multiplies matching entries and adds them up."
+          "html": "Dot product x⊤y Multiplies matching entries and adds them up.",
+          "text": "Dot product x⊤y Multiplies matching entries and adds them up."
         },
         {
           "type": "p",
@@ -155,13 +145,13 @@
         },
         {
           "type": "p",
-          "html": "Norm \u2225x\u2225 Measures length. Normalizing, clipping gradients, penalizing large weights.",
-          "text": "Norm \u2225x\u2225 Measures length. Normalizing, clipping gradients, penalizing large weights."
+          "html": "Norm ∥x∥ Measures length. Normalizing, clipping gradients, penalizing large weights.",
+          "text": "Norm ∥x∥ Measures length. Normalizing, clipping gradients, penalizing large weights."
         },
         {
           "type": "p",
-          "html": "Turns \u201chow big\u201d into one number.",
-          "text": "Turns \u201chow big\u201d into one number."
+          "html": "Turns “how big” into one number.",
+          "text": "Turns “how big” into one number."
         },
         {
           "type": "p",
@@ -225,18 +215,18 @@
         },
         {
           "type": "p",
-          "html": "<strong>Gram\u2013Schmidt</strong> builds an orthonormal basis one vector at a time: subtract the part already explained by earlier directions, then rescale what is left to length one. The same \u201csubtract what is explained\u201d move appears later in regression, in PCA and in removing a concept direction from a model\u2019s activations.",
-          "text": "Gram\u2013Schmidt builds an orthonormal basis one vector at a time: subtract the part already explained by earlier directions, then rescale what is left to length one. The same \u201csubtract what is explained\u201d move appears later in regression, in PCA and in removing a concept direction from a model\u2019s activations."
+          "html": "<strong>Gram–Schmidt</strong> builds an orthonormal basis one vector at a time: subtract the part already explained by earlier directions, then rescale what is left to length one. The same “subtract what is explained” move appears later in regression, in PCA and in removing a concept direction from a model’s activations.",
+          "text": "Gram–Schmidt builds an orthonormal basis one vector at a time: subtract the part already explained by earlier directions, then rescale what is left to length one. The same “subtract what is explained” move appears later in regression, in PCA and in removing a concept direction from a model’s activations."
         },
         {
           "type": "p",
-          "html": "High dimensions break intuition. Two random directions in Rd have a cosine that averages zero with spread about 1/\u221ad. In a 4,096-dimensional space almost everything is nearly perpendicular to everything else. This is good news: a model can store far more nearly independent concepts than it has dimensions. Interpretability researchers call this superposition.",
-          "text": "High dimensions break intuition. Two random directions in Rd have a cosine that averages zero with spread about 1/\u221ad. In a 4,096-dimensional space almost everything is nearly perpendicular to everything else. This is good news: a model can store far more nearly independent concepts than it has dimensions. Interpretability researchers call this superposition."
+          "html": "High dimensions break intuition. Two random directions in Rd have a cosine that averages zero with spread about 1/√d. In a 4,096-dimensional space almost everything is nearly perpendicular to everything else. This is good news: a model can store far more nearly independent concepts than it has dimensions. Interpretability researchers call this superposition.",
+          "text": "High dimensions break intuition. Two random directions in Rd have a cosine that averages zero with spread about 1/√d. In a 4,096-dimensional space almost everything is nearly perpendicular to everything else. This is good news: a model can store far more nearly independent concepts than it has dimensions. Interpretability researchers call this superposition."
         },
         {
           "type": "p",
-          "html": "\u22121.00 \u22120.75 \u22120.50 \u22120.25 0.00 0.25 0.50 0.75 1.00",
-          "text": "\u22121.00 \u22120.75 \u22120.50 \u22120.25 0.00 0.25 0.50 0.75 1.00"
+          "html": "−1.00 −0.75 −0.50 −0.25 0.00 0.25 0.50 0.75 1.00",
+          "text": "−1.00 −0.75 −0.50 −0.25 0.00 0.25 0.50 0.75 1.00"
         },
         {
           "type": "p",
@@ -276,7 +266,7 @@
         {
           "type": "figure",
           "src": "fig_01_highdim_cosine.jpg",
-          "caption": "Figure 1.1. High-dimensional geometry: cosine similarity of 4,000 random vector pairs in 3D, 100D, and 4,096D. The spread shrinks strictly as 1/\u221ad, enabling superposition."
+          "caption": "Figure 1.1. High-dimensional geometry: cosine similarity of 4,000 random vector pairs in 3D, 100D, and 4,096D. The spread shrinks strictly as 1/√d, enabling superposition."
         },
         {
           "type": "h2",
@@ -300,8 +290,8 @@
         },
         {
           "type": "p",
-          "html": "\u2022 Reading a cosine of 0.3 as \u201cweak\u201d. In 4,096 dimensions, 0.3 is about nineteen standard deviations from random. Compare against a baseline for your embedding model, whose vectors are not random. \u2022 Mixing vectors from two different embedding models. Their axes have nothing to do with each other.",
-          "text": "\u2022 Reading a cosine of 0.3 as \u201cweak\u201d. In 4,096 dimensions, 0.3 is about nineteen standard deviations from random. Compare against a baseline for your embedding model, whose vectors are not random. \u2022 Mixing vectors from two different embedding models. Their axes have nothing to do with each other."
+          "html": "• Reading a cosine of 0.3 as “weak”. In 4,096 dimensions, 0.3 is about nineteen standard deviations from random. Compare against a baseline for your embedding model, whose vectors are not random. • Mixing vectors from two different embedding models. Their axes have nothing to do with each other.",
+          "text": "• Reading a cosine of 0.3 as “weak”. In 4,096 dimensions, 0.3 is about nineteen standard deviations from random. Compare against a baseline for your embedding model, whose vectors are not random. • Mixing vectors from two different embedding models. Their axes have nothing to do with each other."
         },
         {
           "type": "h2",
@@ -310,8 +300,8 @@
         },
         {
           "type": "p",
-          "html": "1. A vendor says its embeddings are better because they have 8,192 dimensions rather than 1,024. What would you ask before believing it? 2. Similar embeddings can reflect similar writing style rather than similar meaning. How would you find out which one your system uses? 3. Where in your organization is \u201ccloseness\u201d being used to make decisions about people, and is cosine the right notion of close?",
-          "text": "1. A vendor says its embeddings are better because they have 8,192 dimensions rather than 1,024. What would you ask before believing it? 2. Similar embeddings can reflect similar writing style rather than similar meaning. How would you find out which one your system uses? 3. Where in your organization is \u201ccloseness\u201d being used to make decisions about people, and is cosine the right notion of close?"
+          "html": "1. A vendor says its embeddings are better because they have 8,192 dimensions rather than 1,024. What would you ask before believing it? 2. Similar embeddings can reflect similar writing style rather than similar meaning. How would you find out which one your system uses? 3. Where in your organization is “closeness” being used to make decisions about people, and is cosine the right notion of close?",
+          "text": "1. A vendor says its embeddings are better because they have 8,192 dimensions rather than 1,024. What would you ask before believing it? 2. Similar embeddings can reflect similar writing style rather than similar meaning. How would you find out which one your system uses? 3. Where in your organization is “closeness” being used to make decisions about people, and is cosine the right notion of close?"
         },
         {
           "type": "h2",
@@ -330,8 +320,8 @@
         },
         {
           "type": "p",
-          "html": "3. Gram\u2013Schmidt works by A. sorting vectors by their length B. choosing random perpendicular axes C. subtracting what is already explained D. averaging all vectors together",
-          "text": "3. Gram\u2013Schmidt works by A. sorting vectors by their length B. choosing random perpendicular axes C. subtracting what is already explained D. averaging all vectors together"
+          "html": "3. Gram–Schmidt works by A. sorting vectors by their length B. choosing random perpendicular axes C. subtracting what is already explained D. averaging all vectors together",
+          "text": "3. Gram–Schmidt works by A. sorting vectors by their length B. choosing random perpendicular axes C. subtracting what is already explained D. averaging all vectors together"
         },
         {
           "type": "p",
@@ -355,14 +345,14 @@
         },
         {
           "type": "p",
-          "html": "<strong>Lab 1</strong> is in the companion notebook. Predict each result before you run the cell, then complete \u201cYour turn\u201d.",
-          "text": "Lab 1 is in the companion notebook. Predict each result before you run the cell, then complete \u201cYour turn\u201d."
+          "html": "<strong>Lab 1</strong> is in the companion notebook. Predict each result before you run the cell, then complete “Your turn”.",
+          "text": "Lab 1 is in the companion notebook. Predict each result before you run the cell, then complete “Your turn”."
         },
         {
           "type": "callout",
           "id": "dec-2026-update",
           "title": "December 2026 Update: Multi-Vector Retrieval, Quantized Embeddings & SAEs",
-          "html": "<p>Because single-vector retrieval hits the dimension-bounded LIMIT ceiling, production 2026 search stacks pair dense vectors with <strong>multi-vector late interaction</strong> (ColBERT MaxSim: $$\\text{MaxSim}(Q, D) = \\sum_{i \\in Q} \\max_{j \\in D} q_i^\\top d_j$$) and <strong>binary / int8 quantized embeddings</strong> (Hamming distance / RaBitQ) to cut memory by 8\u201332\u00d7. To unpack <em>superposition</em> in neural representations, mechanistic interpretability trains <strong>Sparse Autoencoders (SAEs)</strong> that map $d$-dimensional activations into an overcomplete $m \\gg d$ sparse feature dictionary.</p>"
+          "html": "<p>Because single-vector retrieval hits the dimension-bounded LIMIT ceiling, production 2026 search stacks pair dense vectors with <strong>multi-vector late interaction</strong> (ColBERT MaxSim: $$\\text{MaxSim}(Q, D) = \\sum_{i \\in Q} \\max_{j \\in D} q_i^\\top d_j$$) and <strong>binary / int8 quantized embeddings</strong> (Hamming distance / RaBitQ) to cut memory by 8–32×. To unpack <em>superposition</em> in neural representations, mechanistic interpretability trains <strong>Sparse Autoencoders (SAEs)</strong> that map $d$-dimensional activations into an overcomplete $m \\gg d$ sparse feature dictionary.</p>"
         }
       ],
       "wordCount": 1001,
@@ -377,11 +367,6 @@
       "isAppendix": false,
       "partId": "part1",
       "sections": [
-        {
-          "id": "module-2-matrices-linear-maps-and-systems",
-          "title": "Module 2 Matrices, linear maps and systems",
-          "level": 2
-        },
         {
           "id": "the-mathematics",
           "title": "The mathematics",
@@ -420,14 +405,9 @@
       ],
       "blocks": [
         {
-          "type": "h2",
-          "id": "module-2-matrices-linear-maps-and-systems",
-          "text": "Module 2 Matrices, linear maps and systems"
-        },
-        {
           "type": "p",
-          "html": "Book: Chapters 3\u20135, plus tensors and low-rank adaptation",
-          "text": "Book: Chapters 3\u20135, plus tensors and low-rank adaptation"
+          "html": "Book: Chapters 3–5, plus tensors and low-rank adaptation",
+          "text": "Book: Chapters 3–5, plus tensors and low-rank adaptation"
         },
         {
           "type": "p",
@@ -526,8 +506,8 @@
         },
         {
           "type": "p",
-          "html": "Condition number \u03ba",
-          "text": "Condition number \u03ba"
+          "html": "Condition number κ",
+          "text": "Condition number κ"
         },
         {
           "type": "p",
@@ -551,13 +531,13 @@
         },
         {
           "type": "p",
-          "html": "A layer is h = \u03d5(Wx + b) with W \u2208Rm\u00d7n: n numbers in, m numbers out. For a batch we stack rows and write H = \u03d5(XW\u22a4+ 1b\u22a4). A tensor here is simply an array with more than two axes, such as (batch, tokens, features). Most shape errors are found by writing the axes under each symbol.",
-          "text": "A layer is h = \u03d5(Wx + b) with W \u2208Rm\u00d7n: n numbers in, m numbers out. For a batch we stack rows and write H = \u03d5(XW\u22a4+ 1b\u22a4). A tensor here is simply an array with more than two axes, such as (batch, tokens, features). Most shape errors are found by writing the axes under each symbol."
+          "html": "A layer is h = ϕ(Wx + b) with W ∈Rm×n: n numbers in, m numbers out. For a batch we stack rows and write H = ϕ(XW⊤+ 1b⊤). A tensor here is simply an array with more than two axes, such as (batch, tokens, features). Most shape errors are found by writing the axes under each symbol.",
+          "text": "A layer is h = ϕ(Wx + b) with W ∈Rm×n: n numbers in, m numbers out. For a batch we stack rows and write H = ϕ(XW⊤+ 1b⊤). A tensor here is simply an array with more than two axes, such as (batch, tokens, features). Most shape errors are found by writing the axes under each symbol."
         },
         {
           "type": "p",
-          "html": "To solve Ax = b, use elimination (LU), never the explicit inverse. It is faster and loses less precision. When \u03ba(A) is large the answer can be technically correct and practically useless.",
-          "text": "To solve Ax = b, use elimination (LU), never the explicit inverse. It is faster and loses less precision. When \u03ba(A) is large the answer can be technically correct and practically useless."
+          "html": "To solve Ax = b, use elimination (LU), never the explicit inverse. It is faster and loses less precision. When κ(A) is large the answer can be technically correct and practically useless.",
+          "text": "To solve Ax = b, use elimination (LU), never the explicit inverse. It is faster and loses less precision. When κ(A) is large the answer can be technically correct and practically useless."
         },
         {
           "type": "p",
@@ -566,8 +546,8 @@
         },
         {
           "type": "p",
-          "html": "W\u2032 = W + BA, B \u2208Rd\u00d7r, A \u2208Rr\u00d7d, r \u226ad.",
-          "text": "W\u2032 = W + BA, B \u2208Rd\u00d7r, A \u2208Rr\u00d7d, r \u226ad."
+          "html": "W′ = W + BA, B ∈Rd×r, A ∈Rr×d, r ≪d.",
+          "text": "W′ = W + BA, B ∈Rd×r, A ∈Rr×d, r ≪d."
         },
         {
           "type": "p",
@@ -581,8 +561,8 @@
         },
         {
           "type": "p",
-          "html": "<strong>LoRA savings.</strong> A 4096 \u00d7 4096 matrix has 16,777,216 entries. With r = 16, the update has 2 \u00d7 4096 \u00d7 16 = 131, 072 entries, or 0.78% of the original.",
-          "text": "LoRA savings. A 4096 \u00d7 4096 matrix has 16,777,216 entries. With r = 16, the update has 2 \u00d7 4096 \u00d7 16 = 131, 072 entries, or 0.78% of the original."
+          "html": "<strong>LoRA savings.</strong> A 4096 × 4096 matrix has 16,777,216 entries. With r = 16, the update has 2 × 4096 × 16 = 131, 072 entries, or 0.78% of the original.",
+          "text": "LoRA savings. A 4096 × 4096 matrix has 16,777,216 entries. With r = 16, the update has 2 × 4096 × 16 = 131, 072 entries, or 0.78% of the original."
         },
         {
           "type": "p",
@@ -592,7 +572,7 @@
         {
           "type": "figure",
           "src": "fig_02_lora_linear.jpg",
-          "caption": "Figure 2.1. Low-Rank Adaptation (LoRA): updating a frozen d \u00d7 d weight matrix via a rank-r bottleneck h = Wx + (\u03b1/r)BAx with only 0.78% trainable parameters."
+          "caption": "Figure 2.1. Low-Rank Adaptation (LoRA): updating a frozen d × d weight matrix via a rank-r bottleneck h = Wx + (α/r)BAx with only 0.78% trainable parameters."
         },
         {
           "type": "h2",
@@ -616,8 +596,8 @@
         },
         {
           "type": "p",
-          "html": "\u2022 Assuming AB = BA. Rotating then stretching is not the same as stretching then rotating. \u2022 Thinking a low-rank update leaves a low-rank matrix. W + BA can have full rank; only the change is low rank.",
-          "text": "\u2022 Assuming AB = BA. Rotating then stretching is not the same as stretching then rotating. \u2022 Thinking a low-rank update leaves a low-rank matrix. W + BA can have full rank; only the change is low rank."
+          "html": "• Assuming AB = BA. Rotating then stretching is not the same as stretching then rotating. • Thinking a low-rank update leaves a low-rank matrix. W + BA can have full rank; only the change is low rank.",
+          "text": "• Assuming AB = BA. Rotating then stretching is not the same as stretching then rotating. • Thinking a low-rank update leaves a low-rank matrix. W + BA can have full rank; only the change is low rank."
         },
         {
           "type": "h2",
@@ -626,8 +606,8 @@
         },
         {
           "type": "p",
-          "html": "1. Fine-tuning with LoRA changes less than 1% of the numbers. What kinds of behavior would you expect that to be enough for, and what not? 2. Give an example from your own work of an ill-conditioned problem: a tiny change in input that flips the decision. 3. If all layers were linear, depth would be pointless. What does that suggest about where a network\u2019s power comes from?",
-          "text": "1. Fine-tuning with LoRA changes less than 1% of the numbers. What kinds of behavior would you expect that to be enough for, and what not? 2. Give an example from your own work of an ill-conditioned problem: a tiny change in input that flips the decision. 3. If all layers were linear, depth would be pointless. What does that suggest about where a network\u2019s power comes from?"
+          "html": "1. Fine-tuning with LoRA changes less than 1% of the numbers. What kinds of behavior would you expect that to be enough for, and what not? 2. Give an example from your own work of an ill-conditioned problem: a tiny change in input that flips the decision. 3. If all layers were linear, depth would be pointless. What does that suggest about where a network’s power comes from?",
+          "text": "1. Fine-tuning with LoRA changes less than 1% of the numbers. What kinds of behavior would you expect that to be enough for, and what not? 2. Give an example from your own work of an ill-conditioned problem: a tiny change in input that flips the decision. 3. If all layers were linear, depth would be pointless. What does that suggest about where a network’s power comes from?"
         },
         {
           "type": "h2",
@@ -651,8 +631,8 @@
         },
         {
           "type": "p",
-          "html": "4. W \u2208R100\u00d7300 and x \u2208R300. Then Wx lives in A. R400 B. R30000 C. R100 D. R300",
-          "text": "4. W \u2208R100\u00d7300 and x \u2208R300. Then Wx lives in A. R400 B. R30000 C. R100 D. R300"
+          "html": "4. W ∈R100×300 and x ∈R300. Then Wx lives in A. R400 B. R30000 C. R100 D. R300",
+          "text": "4. W ∈R100×300 and x ∈R300. Then Wx lives in A. R400 B. R30000 C. R100 D. R300"
         },
         {
           "type": "p",
@@ -666,8 +646,8 @@
         },
         {
           "type": "p",
-          "html": "1. How many trainable numbers does LoRA with r = 8 add to a 1000 \u00d7 2000 matrix? 2. Why solve Ax = b rather than compute A\u22121? 3. For a square d \u00d7 d matrix, at what rank does LoRA stop saving parameters? 4. Compute the determinant of   2 1",
-          "text": "1. How many trainable numbers does LoRA with r = 8 add to a 1000 \u00d7 2000 matrix? 2. Why solve Ax = b rather than compute A\u22121? 3. For a square d \u00d7 d matrix, at what rank does LoRA stop saving parameters? 4. Compute the determinant of   2 1"
+          "html": "1. How many trainable numbers does LoRA with r = 8 add to a 1000 × 2000 matrix? 2. Why solve Ax = b rather than compute A−1? 3. For a square d × d matrix, at what rank does LoRA stop saving parameters? 4. Compute the determinant of   2 1",
+          "text": "1. How many trainable numbers does LoRA with r = 8 add to a 1000 × 2000 matrix? 2. Why solve Ax = b rather than compute A−1? 3. For a square d × d matrix, at what rank does LoRA stop saving parameters? 4. Compute the determinant of   2 1"
         },
         {
           "type": "p",
@@ -676,8 +656,8 @@
         },
         {
           "type": "p",
-          "html": "<strong>Lab 2</strong> is in the companion notebook. Predict each result before you run the cell, then complete \u201cYour turn\u201d.",
-          "text": "Lab 2 is in the companion notebook. Predict each result before you run the cell, then complete \u201cYour turn\u201d."
+          "html": "<strong>Lab 2</strong> is in the companion notebook. Predict each result before you run the cell, then complete “Your turn”.",
+          "text": "Lab 2 is in the companion notebook. Predict each result before you run the cell, then complete “Your turn”."
         },
         {
           "type": "callout",
@@ -698,11 +678,6 @@
       "isAppendix": false,
       "partId": "part1",
       "sections": [
-        {
-          "id": "module-3-eigenvalues-stability-and-depth",
-          "title": "Module 3 Eigenvalues, stability and depth",
-          "level": 2
-        },
         {
           "id": "the-mathematics",
           "title": "The mathematics",
@@ -741,11 +716,6 @@
       ],
       "blocks": [
         {
-          "type": "h2",
-          "id": "module-3-eigenvalues-stability-and-depth",
-          "text": "Module 3 Eigenvalues, stability and depth"
-        },
-        {
           "type": "p",
           "html": "Book: Chapter 6, plus signal propagation in deep networks",
           "text": "Book: Chapter 6, plus signal propagation in deep networks"
@@ -782,8 +752,8 @@
         },
         {
           "type": "p",
-          "html": "Eigenvalue \u03bb Stretch along a special direction.",
-          "text": "Eigenvalue \u03bb Stretch along a special direction."
+          "html": "Eigenvalue λ Stretch along a special direction.",
+          "text": "Eigenvalue λ Stretch along a special direction."
         },
         {
           "type": "p",
@@ -792,13 +762,13 @@
         },
         {
           "type": "p",
-          "html": "Akv = \u03bbkv.",
-          "text": "Akv = \u03bbkv."
+          "html": "Akv = λkv.",
+          "text": "Akv = λkv."
         },
         {
           "type": "p",
-          "html": "Spectral radius Largest |\u03bb|. Asking whether a recurrence is stable.",
-          "text": "Spectral radius Largest |\u03bb|. Asking whether a recurrence is stable."
+          "html": "Spectral radius Largest |λ|. Asking whether a recurrence is stable.",
+          "text": "Spectral radius Largest |λ|. Asking whether a recurrence is stable."
         },
         {
           "type": "p",
@@ -842,18 +812,18 @@
         },
         {
           "type": "p",
-          "html": "Av = \u03bbv, v\u0338 = 0, so Akv = \u03bbkv.",
-          "text": "Av = \u03bbv, v\u0338 = 0, so Akv = \u03bbkv."
+          "html": "Av = λv, v̸ = 0, so Akv = λkv.",
+          "text": "Av = λv, v̸ = 0, so Akv = λkv."
         },
         {
           "type": "p",
-          "html": "For a symmetric matrix the eigenvalues are real and the eigenvectors can be chosen perpendicular, so A = Q\u039bQ\u22a4. Covariance matrices and Hessians are symmetric, which is why they are pleasant to work with.",
-          "text": "For a symmetric matrix the eigenvalues are real and the eigenvectors can be chosen perpendicular, so A = Q\u039bQ\u22a4. Covariance matrices and Hessians are symmetric, which is why they are pleasant to work with."
+          "html": "For a symmetric matrix the eigenvalues are real and the eigenvectors can be chosen perpendicular, so A = QΛQ⊤. Covariance matrices and Hessians are symmetric, which is why they are pleasant to work with.",
+          "text": "For a symmetric matrix the eigenvalues are real and the eigenvectors can be chosen perpendicular, so A = QΛQ⊤. Covariance matrices and Hessians are symmetric, which is why they are pleasant to work with."
         },
         {
           "type": "p",
-          "html": "Different layers have different matrices, so we bound the product instead: \u2225WL \u00b7 \u00b7 \u00b7 W1\u2225\u2264 \u220f\u2113\u2225W\u2113\u2225. A residual layer computes x + f (x), whose Jacobian is I + Jf . If Jf is small, the eigenvalues cluster around one, and a hundred layers are survivable.",
-          "text": "Different layers have different matrices, so we bound the product instead: \u2225WL \u00b7 \u00b7 \u00b7 W1\u2225\u2264 \u220f\u2113\u2225W\u2113\u2225. A residual layer computes x + f (x), whose Jacobian is I + Jf . If Jf is small, the eigenvalues cluster around one, and a hundred layers are survivable."
+          "html": "Different layers have different matrices, so we bound the product instead: ∥WL · · · W1∥≤ ∏ℓ∥Wℓ∥. A residual layer computes x + f (x), whose Jacobian is I + Jf . If Jf is small, the eigenvalues cluster around one, and a hundred layers are survivable.",
+          "text": "Different layers have different matrices, so we bound the product instead: ∥WL · · · W1∥≤ ∏ℓ∥Wℓ∥. A residual layer computes x + f (x), whose Jacobian is I + Jf . If Jf is small, the eigenvalues cluster around one, and a hundred layers are survivable."
         },
         {
           "type": "p",
@@ -867,13 +837,13 @@
         },
         {
           "type": "p",
-          "html": "Take a gain g per layer over 100 layers. For g = 0.9 the signal shrinks to 2.66 \u00d7 10\u22125 of its size. For g = 1.1 it grows by a factor of 1.38 \u00d7 104. For g = 1 nothing happens.",
-          "text": "Take a gain g per layer over 100 layers. For g = 0.9 the signal shrinks to 2.66 \u00d7 10\u22125 of its size. For g = 1.1 it grows by a factor of 1.38 \u00d7 104. For g = 1 nothing happens."
+          "html": "Take a gain g per layer over 100 layers. For g = 0.9 the signal shrinks to 2.66 × 10−5 of its size. For g = 1.1 it grows by a factor of 1.38 × 104. For g = 1 nothing happens.",
+          "text": "Take a gain g per layer over 100 layers. For g = 0.9 the signal shrinks to 2.66 × 10−5 of its size. For g = 1.1 it grows by a factor of 1.38 × 104. For g = 1 nothing happens."
         },
         {
           "type": "p",
-          "html": "Now mix four parallel residual streams with 60 random positive matrices. Unconstrained, the gain reaches 8.2 \u00d7 1010. After 20 Sinkhorn steps on each matrix, it is 1.000.",
-          "text": "Now mix four parallel residual streams with 60 random positive matrices. Unconstrained, the gain reaches 8.2 \u00d7 1010. After 20 Sinkhorn steps on each matrix, it is 1.000."
+          "html": "Now mix four parallel residual streams with 60 random positive matrices. Unconstrained, the gain reaches 8.2 × 1010. After 20 Sinkhorn steps on each matrix, it is 1.000.",
+          "text": "Now mix four parallel residual streams with 60 random positive matrices. Unconstrained, the gain reaches 8.2 × 1010. After 20 Sinkhorn steps on each matrix, it is 1.000."
         },
         {
           "type": "p",
@@ -903,7 +873,7 @@
         {
           "type": "figure",
           "src": "fig_03_sinkhorn_mhc.jpg",
-          "caption": "Figure 3.1. Depth stability across 60 residual layers: unconstrained mixing explodes to 8.2 \u00d7 10\u00b9\u2070, whereas doubly stochastic Sinkhorn projection (mHC) holds gain at exactly 1.000."
+          "caption": "Figure 3.1. Depth stability across 60 residual layers: unconstrained mixing explodes to 8.2 × 10¹⁰, whereas doubly stochastic Sinkhorn projection (mHC) holds gain at exactly 1.000."
         },
         {
           "type": "h2",
@@ -912,8 +882,8 @@
         },
         {
           "type": "p",
-          "html": "<strong>Manifold-constrained hyper-connections (mHC).</strong> Hyper-connections replace the single residual stream with several mixed ones, which can be unstable. DeepSeek\u2019s version con- strains the mixing matrices to be doubly stochastic so that identity-like behavior survives [6]. Published reviews of model reports describe DeepSeek-V4 using exactly this projection, with 20 Sinkhorn iterations, and GLM-5.3-Flash also using mHC [2]. A 1960s matrix algorithm is now part of frontier architecture.",
-          "text": "Manifold-constrained hyper-connections (mHC). Hyper-connections replace the single residual stream with several mixed ones, which can be unstable. DeepSeek\u2019s version con- strains the mixing matrices to be doubly stochastic so that identity-like behavior survives [6]. Published reviews of model reports describe DeepSeek-V4 using exactly this projection, with 20 Sinkhorn iterations, and GLM-5.3-Flash also using mHC [2]. A 1960s matrix algorithm is now part of frontier architecture."
+          "html": "<strong>Manifold-constrained hyper-connections (mHC).</strong> Hyper-connections replace the single residual stream with several mixed ones, which can be unstable. DeepSeek’s version con- strains the mixing matrices to be doubly stochastic so that identity-like behavior survives [6]. Published reviews of model reports describe DeepSeek-V4 using exactly this projection, with 20 Sinkhorn iterations, and GLM-5.3-Flash also using mHC [2]. A 1960s matrix algorithm is now part of frontier architecture.",
+          "text": "Manifold-constrained hyper-connections (mHC). Hyper-connections replace the single residual stream with several mixed ones, which can be unstable. DeepSeek’s version con- strains the mixing matrices to be doubly stochastic so that identity-like behavior survives [6]. Published reviews of model reports describe DeepSeek-V4 using exactly this projection, with 20 Sinkhorn iterations, and GLM-5.3-Flash also using mHC [2]. A 1960s matrix algorithm is now part of frontier architecture."
         },
         {
           "type": "h2",
@@ -922,8 +892,8 @@
         },
         {
           "type": "p",
-          "html": "\u2022 Using eigenvalues to bound one-step growth of a non-symmetric matrix. Use the largest singular value (Module 4). \u2022 Treating stability as the whole goal. A network whose layers do nothing is perfectly stable.",
-          "text": "\u2022 Using eigenvalues to bound one-step growth of a non-symmetric matrix. Use the largest singular value (Module 4). \u2022 Treating stability as the whole goal. A network whose layers do nothing is perfectly stable."
+          "html": "• Using eigenvalues to bound one-step growth of a non-symmetric matrix. Use the largest singular value (Module 4). • Treating stability as the whole goal. A network whose layers do nothing is perfectly stable.",
+          "text": "• Using eigenvalues to bound one-step growth of a non-symmetric matrix. Use the largest singular value (Module 4). • Treating stability as the whole goal. A network whose layers do nothing is perfectly stable."
         },
         {
           "type": "h2",
@@ -932,8 +902,8 @@
         },
         {
           "type": "p",
-          "html": "1. Long agent loops feed their output back as input. What would an \u201ceigenvalue greater than one\u201d look like in such a system? 2. mHC restricts what the network may learn in exchange for stability. When is it wise to give up flexibility on purpose? 3. PageRank treats importance as an eigenvector. What does that definition reward, and how can it be gamed?",
-          "text": "1. Long agent loops feed their output back as input. What would an \u201ceigenvalue greater than one\u201d look like in such a system? 2. mHC restricts what the network may learn in exchange for stability. When is it wise to give up flexibility on purpose? 3. PageRank treats importance as an eigenvector. What does that definition reward, and how can it be gamed?"
+          "html": "1. Long agent loops feed their output back as input. What would an “eigenvalue greater than one” look like in such a system? 2. mHC restricts what the network may learn in exchange for stability. When is it wise to give up flexibility on purpose? 3. PageRank treats importance as an eigenvector. What does that definition reward, and how can it be gamed?",
+          "text": "1. Long agent loops feed their output back as input. What would an “eigenvalue greater than one” look like in such a system? 2. mHC restricts what the network may learn in exchange for stability. When is it wise to give up flexibility on purpose? 3. PageRank treats importance as an eigenvector. What does that definition reward, and how can it be gamed?"
         },
         {
           "type": "h2",
@@ -982,13 +952,13 @@
         },
         {
           "type": "p",
-          "html": ". 4. Why is \u2225WL \u00b7 \u00b7 \u00b7 W1\u2225\u2264\u220f\u2225W\u2113\u2225useful even though it is only a bound?",
-          "text": ". 4. Why is \u2225WL \u00b7 \u00b7 \u00b7 W1\u2225\u2264\u220f\u2225W\u2113\u2225useful even though it is only a bound?"
+          "html": ". 4. Why is ∥WL · · · W1∥≤∏∥Wℓ∥useful even though it is only a bound?",
+          "text": ". 4. Why is ∥WL · · · W1∥≤∏∥Wℓ∥useful even though it is only a bound?"
         },
         {
           "type": "p",
-          "html": "<strong>Lab 3</strong> is in the companion notebook. Predict each result before you run the cell, then complete \u201cYour turn\u201d.",
-          "text": "Lab 3 is in the companion notebook. Predict each result before you run the cell, then complete \u201cYour turn\u201d."
+          "html": "<strong>Lab 3</strong> is in the companion notebook. Predict each result before you run the cell, then complete “Your turn”.",
+          "text": "Lab 3 is in the companion notebook. Predict each result before you run the cell, then complete “Your turn”."
         },
         {
           "type": "callout",
@@ -1009,11 +979,6 @@
       "isAppendix": false,
       "partId": "part1",
       "sections": [
-        {
-          "id": "module-4-the-svd-and-matrix-factorizations",
-          "title": "Module 4 The SVD and matrix factorizations",
-          "level": 2
-        },
         {
           "id": "the-mathematics",
           "title": "The mathematics",
@@ -1057,11 +1022,6 @@
       ],
       "blocks": [
         {
-          "type": "h2",
-          "id": "module-4-the-svd-and-matrix-factorizations",
-          "text": "Module 4 The SVD and matrix factorizations"
-        },
-        {
           "type": "p",
           "html": "Book: Chapter 7, plus compression and orthogonalized updates",
           "text": "Book: Chapter 7, plus compression and orthogonalized updates"
@@ -1098,8 +1058,8 @@
         },
         {
           "type": "p",
-          "html": "SVD U\u03a3V\u22a4 Splits any matrix into ranked directions.",
-          "text": "SVD U\u03a3V\u22a4 Splits any matrix into ranked directions."
+          "html": "SVD UΣV⊤ Splits any matrix into ranked directions.",
+          "text": "SVD UΣV⊤ Splits any matrix into ranked directions."
         },
         {
           "type": "p",
@@ -1113,8 +1073,8 @@
         },
         {
           "type": "p",
-          "html": "Truncated SVD Keeps the top r directions. Shrinking data or weights. Proven optimal (Eckart\u2013Young).",
-          "text": "Truncated SVD Keeps the top r directions. Shrinking data or weights. Proven optimal (Eckart\u2013Young)."
+          "html": "Truncated SVD Keeps the top r directions. Shrinking data or weights. Proven optimal (Eckart–Young).",
+          "text": "Truncated SVD Keeps the top r directions. Shrinking data or weights. Proven optimal (Eckart–Young)."
         },
         {
           "type": "p",
@@ -1133,13 +1093,13 @@
         },
         {
           "type": "p",
-          "html": "Stable least squares. It is Gram\u2013Schmidt, organized.",
-          "text": "Stable least squares. It is Gram\u2013Schmidt, organized."
+          "html": "Stable least squares. It is Gram–Schmidt, organized.",
+          "text": "Stable least squares. It is Gram–Schmidt, organized."
         },
         {
           "type": "p",
-          "html": "Polar factor UV\u22a4 Keeps directions, sets every stretch to one.",
-          "text": "Polar factor UV\u22a4 Keeps directions, sets every stretch to one."
+          "html": "Polar factor UV⊤ Keeps directions, sets every stretch to one.",
+          "text": "Polar factor UV⊤ Keeps directions, sets every stretch to one."
         },
         {
           "type": "p",
@@ -1163,8 +1123,8 @@
         },
         {
           "type": "p",
-          "html": "<strong>The polar factor.</strong> Replace \u03a3 with the identity and you get UV\u22a4, the nearest orthogonal matrix. Computing an SVD at every training step is too slow on accelerators, so practitioners use Newton\u2013 Schulz iteration, which needs only matrix products:",
-          "text": "The polar factor. Replace \u03a3 with the identity and you get UV\u22a4, the nearest orthogonal matrix. Computing an SVD at every training step is too slow on accelerators, so practitioners use Newton\u2013 Schulz iteration, which needs only matrix products:"
+          "html": "<strong>The polar factor.</strong> Replace Σ with the identity and you get UV⊤, the nearest orthogonal matrix. Computing an SVD at every training step is too slow on accelerators, so practitioners use Newton– Schulz iteration, which needs only matrix products:",
+          "text": "The polar factor. Replace Σ with the identity and you get UV⊤, the nearest orthogonal matrix. Computing an SVD at every training step is too slow on accelerators, so practitioners use Newton– Schulz iteration, which needs only matrix products:"
         },
         {
           "type": "p",
@@ -1213,13 +1173,13 @@
         },
         {
           "type": "p",
-          "html": "A gradient has one loud direction (\u03c3 = 10) and one quiet direction (\u03c3 = 0.1). An ordinary step moves 100 times further in the loud one. The polar factor has singular values (1, 1): both directions now get the same step. Newton\u2013Schulz reaches it to three decimals in 14 iterations. The quiet direction is what takes the time.",
-          "text": "A gradient has one loud direction (\u03c3 = 10) and one quiet direction (\u03c3 = 0.1). An ordinary step moves 100 times further in the loud one. The polar factor has singular values (1, 1): both directions now get the same step. Newton\u2013Schulz reaches it to three decimals in 14 iterations. The quiet direction is what takes the time."
+          "html": "A gradient has one loud direction (σ = 10) and one quiet direction (σ = 0.1). An ordinary step moves 100 times further in the loud one. The polar factor has singular values (1, 1): both directions now get the same step. Newton–Schulz reaches it to three decimals in 14 iterations. The quiet direction is what takes the time.",
+          "text": "A gradient has one loud direction (σ = 10) and one quiet direction (σ = 0.1). An ordinary step moves 100 times further in the loud one. The polar factor has singular values (1, 1): both directions now get the same step. Newton–Schulz reaches it to three decimals in 14 iterations. The quiet direction is what takes the time."
         },
         {
           "type": "figure",
           "src": "fig_04_svd_scree.jpg",
-          "caption": "Figure 4.1. Singular Value Decomposition (SVD) scree plot: five real signal directions capture 98.7% of total energy, compressing 12,000 entries down to 1,305 (9.2\u00d7 smaller)."
+          "caption": "Figure 4.1. Singular Value Decomposition (SVD) scree plot: five real signal directions capture 98.7% of total energy, compressing 12,000 entries down to 1,305 (9.2× smaller)."
         },
         {
           "type": "h2",
@@ -1243,8 +1203,8 @@
         },
         {
           "type": "p",
-          "html": "\u2022 Running PCA without centering or scaling. The result then mostly describes the units of measurement. \u2022 Assuming small singular values are noise. Rare but critical signals, such as fraud, can live there.",
-          "text": "\u2022 Running PCA without centering or scaling. The result then mostly describes the units of measurement. \u2022 Assuming small singular values are noise. Rare but critical signals, such as fraud, can live there."
+          "html": "• Running PCA without centering or scaling. The result then mostly describes the units of measurement. • Assuming small singular values are noise. Rare but critical signals, such as fraud, can live there.",
+          "text": "• Running PCA without centering or scaling. The result then mostly describes the units of measurement. • Assuming small singular values are noise. Rare but critical signals, such as fraud, can live there."
         },
         {
           "type": "h2",
@@ -1268,13 +1228,13 @@
         },
         {
           "type": "p",
-          "html": "2. The polar factor UV\u22a4of a gradient has singular values A. all equal to one B. equal to the gradient\u2019s C. that sum to one D. all equal to zero",
-          "text": "2. The polar factor UV\u22a4of a gradient has singular values A. all equal to one B. equal to the gradient\u2019s C. that sum to one D. all equal to zero"
+          "html": "2. The polar factor UV⊤of a gradient has singular values A. all equal to one B. equal to the gradient’s C. that sum to one D. all equal to zero",
+          "text": "2. The polar factor UV⊤of a gradient has singular values A. all equal to one B. equal to the gradient’s C. that sum to one D. all equal to zero"
         },
         {
           "type": "p",
-          "html": "3. Newton\u2013Schulz is preferred over an exact SVD in training because it A. needs no scaling beforehand B. gives a more accurate answer C. uses only matrix products D. works on scalars as well",
-          "text": "3. Newton\u2013Schulz is preferred over an exact SVD in training because it A. needs no scaling beforehand B. gives a more accurate answer C. uses only matrix products D. works on scalars as well"
+          "html": "3. Newton–Schulz is preferred over an exact SVD in training because it A. needs no scaling beforehand B. gives a more accurate answer C. uses only matrix products D. works on scalars as well",
+          "text": "3. Newton–Schulz is preferred over an exact SVD in training because it A. needs no scaling beforehand B. gives a more accurate answer C. uses only matrix products D. works on scalars as well"
         },
         {
           "type": "p",
@@ -1293,24 +1253,24 @@
         },
         {
           "type": "p",
-          "html": "1. How many numbers store a rank-20 copy of a 1000 \u00d7 500 matrix, singular values included?",
-          "text": "1. How many numbers store a rank-20 copy of a 1000 \u00d7 500 matrix, singular values included?"
+          "html": "1. How many numbers store a rank-20 copy of a 1000 × 500 matrix, singular values included?",
+          "text": "1. How many numbers store a rank-20 copy of a 1000 × 500 matrix, singular values included?"
         },
         {
           "type": "p",
-          "html": "2. Singular values are 4, 3, 0. What share of the energy is in the largest? 3. Apply one Newton\u2013Schulz step to a singular value of 0.5. 4. In one sentence, how does latent attention save memory?",
-          "text": "2. Singular values are 4, 3, 0. What share of the energy is in the largest? 3. Apply one Newton\u2013Schulz step to a singular value of 0.5. 4. In one sentence, how does latent attention save memory?"
+          "html": "2. Singular values are 4, 3, 0. What share of the energy is in the largest? 3. Apply one Newton–Schulz step to a singular value of 0.5. 4. In one sentence, how does latent attention save memory?",
+          "text": "2. Singular values are 4, 3, 0. What share of the energy is in the largest? 3. Apply one Newton–Schulz step to a singular value of 0.5. 4. In one sentence, how does latent attention save memory?"
         },
         {
           "type": "p",
-          "html": "<strong>Lab 4</strong> is in the companion notebook. Predict each result before you run the cell, then complete \u201cYour turn\u201d.",
-          "text": "Lab 4 is in the companion notebook. Predict each result before you run the cell, then complete \u201cYour turn\u201d."
+          "html": "<strong>Lab 4</strong> is in the companion notebook. Predict each result before you run the cell, then complete “Your turn”.",
+          "text": "Lab 4 is in the companion notebook. Predict each result before you run the cell, then complete “Your turn”."
         },
         {
           "type": "callout",
           "id": "dec-2026-update",
-          "title": "December 2026 Update: Quintic Newton\u2013Schulz (Muon) & Activation-Aware SVD",
-          "html": "<p>For rectangular $m \\times n$ or rank-$r$ matrices, the polar factor $U_r V_r^\\top$ is <em>semi-orthogonal</em> (orthonormal rows or columns), and cubic Newton\u2013Schulz converges on $(0, \\sqrt{3})$. In practice, <strong>Muon</strong> runs <strong>5 steps of a tuned quintic polynomial</strong> $X \\leftarrow a X + b(XX^\\top)X + c(XX^\\top)^2 X$ in BF16 (with $a=3.4445, b=-4.7750, c=2.0315$). For model compression, <strong>SVD-LLM</strong> minimizes activation-weighted error $\\|WX - \\hat{W}X\\|_F$ rather than unweighted $\\|W - \\hat{W}\\|_F$, and <strong>PiSSA</strong> initializes LoRA adapters from the principal singular vectors.</p>"
+          "title": "December 2026 Update: Quintic Newton–Schulz (Muon) & Activation-Aware SVD",
+          "html": "<p>For rectangular $m \\times n$ or rank-$r$ matrices, the polar factor $U_r V_r^\\top$ is <em>semi-orthogonal</em> (orthonormal rows or columns), and cubic Newton–Schulz converges on $(0, \\sqrt{3})$. In practice, <strong>Muon</strong> runs <strong>5 steps of a tuned quintic polynomial</strong> $X \\leftarrow a X + b(XX^\\top)X + c(XX^\\top)^2 X$ in BF16 (with $a=3.4445, b=-4.7750, c=2.0315$). For model compression, <strong>SVD-LLM</strong> minimizes activation-weighted error $\\|WX - \\hat{W}X\\|_F$ rather than unweighted $\\|W - \\hat{W}\\|_F$, and <strong>PiSSA</strong> initializes LoRA adapters from the principal singular vectors.</p>"
         }
       ],
       "wordCount": 856,
@@ -1325,11 +1285,6 @@
       "isAppendix": false,
       "partId": "part1",
       "sections": [
-        {
-          "id": "module-5-graphs-and-attention-as-a-graph",
-          "title": "Module 5 Graphs, and attention as a graph",
-          "level": 2
-        },
         {
           "id": "the-mathematics",
           "title": "The mathematics",
@@ -1368,11 +1323,6 @@
       ],
       "blocks": [
         {
-          "type": "h2",
-          "id": "module-5-graphs-and-attention-as-a-graph",
-          "text": "Module 5 Graphs, and attention as a graph"
-        },
-        {
           "type": "p",
           "html": "Book: Chapter 8, plus attention masks and sparse attention",
           "text": "Book: Chapter 8, plus attention masks and sparse attention"
@@ -1389,8 +1339,8 @@
         },
         {
           "type": "p",
-          "html": "A graph is a set of things (nodes) and links between them (edges). Write the links into a table and you have a matrix, so every tool from Modules 1\u20134 now applies to networks. Multiplying by the matrix once passes a message to your neighbors; twice reaches neighbors of neighbors.",
-          "text": "A graph is a set of things (nodes) and links between them (edges). Write the links into a table and you have a matrix, so every tool from Modules 1\u20134 now applies to networks. Multiplying by the matrix once passes a message to your neighbors; twice reaches neighbors of neighbors."
+          "html": "A graph is a set of things (nodes) and links between them (edges). Write the links into a table and you have a matrix, so every tool from Modules 1–4 now applies to networks. Multiplying by the matrix once passes a message to your neighbors; twice reaches neighbors of neighbors.",
+          "text": "A graph is a set of things (nodes) and links between them (edges). Write the links into a table and you have a matrix, so every tool from Modules 1–4 now applies to networks. Multiplying by the matrix once passes a message to your neighbors; twice reaches neighbors of neighbors."
         },
         {
           "type": "p",
@@ -1424,8 +1374,8 @@
         },
         {
           "type": "p",
-          "html": "Laplacian L = D \u2212A",
-          "text": "Laplacian L = D \u2212A"
+          "html": "Laplacian L = D −A",
+          "text": "Laplacian L = D −A"
         },
         {
           "type": "p",
@@ -1439,13 +1389,13 @@
         },
         {
           "type": "p",
-          "html": "x\u22a4Lx = \u2211(i,j)(xi \u2212xj)2.",
-          "text": "x\u22a4Lx = \u2211(i,j)(xi \u2212xj)2."
+          "html": "x⊤Lx = ∑(i,j)(xi −xj)2.",
+          "text": "x⊤Lx = ∑(i,j)(xi −xj)2."
         },
         {
           "type": "p",
-          "html": "Random walk D\u22121A",
-          "text": "Random walk D\u22121A"
+          "html": "Random walk D−1A",
+          "text": "Random walk D−1A"
         },
         {
           "type": "p",
@@ -1474,8 +1424,8 @@
         },
         {
           "type": "p",
-          "html": "The attention matrix A = softmax(QK\u22a4/\u221ad) has non-negative rows that sum to one, so it is the transition matrix of a random walk on tokens. The output AV is a weighted average of neighbors, the same form as message passing in a graph neural network.",
-          "text": "The attention matrix A = softmax(QK\u22a4/\u221ad) has non-negative rows that sum to one, so it is the transition matrix of a random walk on tokens. The output AV is a weighted average of neighbors, the same form as message passing in a graph neural network."
+          "html": "The attention matrix A = softmax(QK⊤/√d) has non-negative rows that sum to one, so it is the transition matrix of a random walk on tokens. The output AV is a weighted average of neighbors, the same form as message passing in a graph neural network.",
+          "text": "The attention matrix A = softmax(QK⊤/√d) has non-negative rows that sum to one, so it is the transition matrix of a random walk on tokens. The output AV is a weighted average of neighbors, the same form as message passing in a graph neural network."
         },
         {
           "type": "p",
@@ -1489,8 +1439,8 @@
         },
         {
           "type": "p",
-          "html": "With n = 1,000,000 tokens, full causal attention has n(n + 1)/2 = 5.00 \u00d7 1011 edges per head per layer. Restrict each token to the last 4,096 and there are 4.09 \u00d7 109, about 122 times fewer.",
-          "text": "With n = 1,000,000 tokens, full causal attention has n(n + 1)/2 = 5.00 \u00d7 1011 edges per head per layer. Restrict each token to the last 4,096 and there are 4.09 \u00d7 109, about 122 times fewer."
+          "html": "With n = 1,000,000 tokens, full causal attention has n(n + 1)/2 = 5.00 × 1011 edges per head per layer. Restrict each token to the last 4,096 and there are 4.09 × 109, about 122 times fewer.",
+          "text": "With n = 1,000,000 tokens, full causal attention has n(n + 1)/2 = 5.00 × 1011 edges per head per layer. Restrict each token to the last 4,096 and there are 4.09 × 109, about 122 times fewer."
         },
         {
           "type": "p",
@@ -1500,7 +1450,7 @@
         {
           "type": "figure",
           "src": "fig_05_attention_graph.jpg",
-          "caption": "Figure 5.1. Attention as a graph across 1,000,000 tokens: dense causal attention (5.00 \u00d7 10\u00b9\u00b9 edges) vs. sliding window (4.09 \u00d7 10\u2079 edges, 122\u00d7 fewer) vs. sparse hybrid & GraphRAG."
+          "caption": "Figure 5.1. Attention as a graph across 1,000,000 tokens: dense causal attention (5.00 × 10¹¹ edges) vs. sliding window (4.09 × 10⁹ edges, 122× fewer) vs. sparse hybrid & GraphRAG."
         },
         {
           "type": "h2",
@@ -1514,8 +1464,8 @@
         },
         {
           "type": "p",
-          "html": "\u2022 Local plus global layers, about five to one: Gemma 4, Inkling. \u2022 Learned sparse selection: DeepSeek Sparse Attention, also used in GLM-5; MiniMax- M3. \u2022 Mostly linear attention with periodic full attention: Kimi K3 and Qwen3.8-Max, three to one.",
-          "text": "\u2022 Local plus global layers, about five to one: Gemma 4, Inkling. \u2022 Learned sparse selection: DeepSeek Sparse Attention, also used in GLM-5; MiniMax- M3. \u2022 Mostly linear attention with periodic full attention: Kimi K3 and Qwen3.8-Max, three to one."
+          "html": "• Local plus global layers, about five to one: Gemma 4, Inkling. • Learned sparse selection: DeepSeek Sparse Attention, also used in GLM-5; MiniMax- M3. • Mostly linear attention with periodic full attention: Kimi K3 and Qwen3.8-Max, three to one.",
+          "text": "• Local plus global layers, about five to one: Gemma 4, Inkling. • Learned sparse selection: DeepSeek Sparse Attention, also used in GLM-5; MiniMax- M3. • Mostly linear attention with periodic full attention: Kimi K3 and Qwen3.8-Max, three to one."
         },
         {
           "type": "p",
@@ -1529,8 +1479,8 @@
         },
         {
           "type": "p",
-          "html": "\u2022 Reading attention weights as an explanation. They show where information was fetched, not why the model answered as it did. \u2022 Counting edges only. Real speed also depends on memory access patterns and hardware.",
-          "text": "\u2022 Reading attention weights as an explanation. They show where information was fetched, not why the model answered as it did. \u2022 Counting edges only. Real speed also depends on memory access patterns and hardware."
+          "html": "• Reading attention weights as an explanation. They show where information was fetched, not why the model answered as it did. • Counting edges only. Real speed also depends on memory access patterns and hardware.",
+          "text": "• Reading attention weights as an explanation. They show where information was fetched, not why the model answered as it did. • Counting edges only. Real speed also depends on memory access patterns and hardware."
         },
         {
           "type": "h2",
@@ -1579,13 +1529,13 @@
         },
         {
           "type": "p",
-          "html": "1. How many edges does causal attention have for 1,000 tokens, including self-links? 2. A sliding window covers 256 tokens including the current one. How many layers connect token 1 to token 2,000 using only windows? 3. For a path of three nodes, write L and compute x\u22a4Lx for x = (1, 2, 4). 4. How is attention like a graph neural network, and how is it different?",
-          "text": "1. How many edges does causal attention have for 1,000 tokens, including self-links? 2. A sliding window covers 256 tokens including the current one. How many layers connect token 1 to token 2,000 using only windows? 3. For a path of three nodes, write L and compute x\u22a4Lx for x = (1, 2, 4). 4. How is attention like a graph neural network, and how is it different?"
+          "html": "1. How many edges does causal attention have for 1,000 tokens, including self-links? 2. A sliding window covers 256 tokens including the current one. How many layers connect token 1 to token 2,000 using only windows? 3. For a path of three nodes, write L and compute x⊤Lx for x = (1, 2, 4). 4. How is attention like a graph neural network, and how is it different?",
+          "text": "1. How many edges does causal attention have for 1,000 tokens, including self-links? 2. A sliding window covers 256 tokens including the current one. How many layers connect token 1 to token 2,000 using only windows? 3. For a path of three nodes, write L and compute x⊤Lx for x = (1, 2, 4). 4. How is attention like a graph neural network, and how is it different?"
         },
         {
           "type": "p",
-          "html": "<strong>Lab 5</strong> is in the companion notebook. Predict each result before you run the cell, then complete \u201cYour turn\u201d.",
-          "text": "Lab 5 is in the companion notebook. Predict each result before you run the cell, then complete \u201cYour turn\u201d."
+          "html": "<strong>Lab 5</strong> is in the companion notebook. Predict each result before you run the cell, then complete “Your turn”.",
+          "text": "Lab 5 is in the companion notebook. Predict each result before you run the cell, then complete “Your turn”."
         },
         {
           "type": "callout",
@@ -1606,11 +1556,6 @@
       "isAppendix": false,
       "partId": "part2",
       "sections": [
-        {
-          "id": "module-6-functions-limits-and-finite-precision",
-          "title": "Module 6 Functions, limits and finite precision",
-          "level": 2
-        },
         {
           "id": "the-mathematics",
           "title": "The mathematics",
@@ -1649,14 +1594,9 @@
       ],
       "blocks": [
         {
-          "type": "h2",
-          "id": "module-6-functions-limits-and-finite-precision",
-          "text": "Module 6 Functions, limits and finite precision"
-        },
-        {
           "type": "p",
-          "html": "Book: Chapters 9\u201311, plus floating point and quantization",
-          "text": "Book: Chapters 9\u201311, plus floating point and quantization"
+          "html": "Book: Chapters 9–11, plus floating point and quantization",
+          "text": "Book: Chapters 9–11, plus floating point and quantization"
         },
         {
           "type": "p",
@@ -1715,8 +1655,8 @@
         },
         {
           "type": "p",
-          "html": "\u2211\u03b2k = 1/(1 \u2212\u03b2) for |\u03b2| &lt; 1.",
-          "text": "\u2211\u03b2k = 1/(1 \u2212\u03b2) for |\u03b2| < 1."
+          "html": "∑βk = 1/(1 −β) for |β| &lt; 1.",
+          "text": "∑βk = 1/(1 −β) for |β| < 1."
         },
         {
           "type": "p",
@@ -1745,8 +1685,8 @@
         },
         {
           "type": "p",
-          "html": "\u2211j ezj/T , T \u21920 : always the top choice, T \u2192\u221e: uniform.",
-          "text": "\u2211j ezj/T , T \u21920 : always the top choice, T \u2192\u221e: uniform."
+          "html": "∑j ezj/T , T →0 : always the top choice, T →∞: uniform.",
+          "text": "∑j ezj/T , T →0 : always the top choice, T →∞: uniform."
         },
         {
           "type": "p",
@@ -1785,13 +1725,13 @@
         },
         {
           "type": "p",
-          "html": "An exponential moving average with \u03b2 = 0.99 remembers about 1/(1 \u2212\u03b2) = 100 steps. The same sum gives the planning horizon of a reinforcement-learning agent with discount 0.99.",
-          "text": "An exponential moving average with \u03b2 = 0.99 remembers about 1/(1 \u2212\u03b2) = 100 steps. The same sum gives the planning horizon of a reinforcement-learning agent with discount 0.99."
+          "html": "An exponential moving average with β = 0.99 remembers about 1/(1 −β) = 100 steps. The same sum gives the planning horizon of a reinforcement-learning agent with discount 0.99.",
+          "text": "An exponential moving average with β = 0.99 remembers about 1/(1 −β) = 100 steps. The same sum gives the planning horizon of a reinforcement-learning agent with discount 0.99."
         },
         {
           "type": "p",
-          "html": "<strong>Floating point</strong> stores a sign, an exponent (range) and a mantissa (precision). FP8 in its E4M3 form has 4 exponent and 3 mantissa bits. Gaps between representable numbers grow with size: in IEEE FP16 (E5M10), 2048 + 1 returns 2048\u2014and in BF16 (E8M7), which trades mantissa bits for wider exponent range, precision breaks down even earlier at 256 + 1 = 256.",
-          "text": "Floating point stores a sign, an exponent (range) and a mantissa (precision). FP8 in its E4M3 form has 4 exponent and 3 mantissa bits. Gaps between representable numbers grow with size: in IEEE FP16 (E5M10), 2048 + 1 returns 2048\u2014and in BF16 (E8M7), which trades mantissa bits for wider exponent range, precision breaks down even earlier at 256 + 1 = 256."
+          "html": "<strong>Floating point</strong> stores a sign, an exponent (range) and a mantissa (precision). FP8 in its E4M3 form has 4 exponent and 3 mantissa bits. Gaps between representable numbers grow with size: in IEEE FP16 (E5M10), 2048 + 1 returns 2048—and in BF16 (E8M7), which trades mantissa bits for wider exponent range, precision breaks down even earlier at 256 + 1 = 256.",
+          "text": "Floating point stores a sign, an exponent (range) and a mantissa (precision). FP8 in its E4M3 form has 4 exponent and 3 mantissa bits. Gaps between representable numbers grow with size: in IEEE FP16 (E5M10), 2048 + 1 returns 2048—and in BF16 (E8M7), which trades mantissa bits for wider exponent range, precision breaks down even earlier at 256 + 1 = 256."
         },
         {
           "type": "h2",
@@ -1830,8 +1770,8 @@
         },
         {
           "type": "p",
-          "html": "\u2022 Coding softmax straight from the formula. For scores of 1000 and 999 it returns \u201cnot a number\u201d. The stable version returns 0.731 and 0.269. \u2022 Expecting temperature zero to make a deployed system perfectly repeatable. Floating-point addition depends on order, and order can change with batching.",
-          "text": "\u2022 Coding softmax straight from the formula. For scores of 1000 and 999 it returns \u201cnot a number\u201d. The stable version returns 0.731 and 0.269. \u2022 Expecting temperature zero to make a deployed system perfectly repeatable. Floating-point addition depends on order, and order can change with batching."
+          "html": "• Coding softmax straight from the formula. For scores of 1000 and 999 it returns “not a number”. The stable version returns 0.731 and 0.269. • Expecting temperature zero to make a deployed system perfectly repeatable. Floating-point addition depends on order, and order can change with batching.",
+          "text": "• Coding softmax straight from the formula. For scores of 1000 and 999 it returns “not a number”. The stable version returns 0.731 and 0.269. • Expecting temperature zero to make a deployed system perfectly repeatable. Floating-point addition depends on order, and order can change with batching."
         },
         {
           "type": "h2",
@@ -1855,8 +1795,8 @@
         },
         {
           "type": "p",
-          "html": "2. An exponential average with \u03b2 = 0.9 remembers roughly how many steps? A. 100 B. 90 C. 9 D. 10",
-          "text": "2. An exponential average with \u03b2 = 0.9 remembers roughly how many steps? A. 100 B. 90 C. 9 D. 10"
+          "html": "2. An exponential average with β = 0.9 remembers roughly how many steps? A. 100 B. 90 C. 9 D. 10",
+          "text": "2. An exponential average with β = 0.9 remembers roughly how many steps? A. 100 B. 90 C. 9 D. 10"
         },
         {
           "type": "p",
@@ -1885,8 +1825,8 @@
         },
         {
           "type": "p",
-          "html": "<strong>Lab 6</strong> is in the companion notebook. Predict each result before you run the cell, then complete \u201cYour turn\u201d.",
-          "text": "Lab 6 is in the companion notebook. Predict each result before you run the cell, then complete \u201cYour turn\u201d."
+          "html": "<strong>Lab 6</strong> is in the companion notebook. Predict each result before you run the cell, then complete “Your turn”.",
+          "text": "Lab 6 is in the companion notebook. Predict each result before you run the cell, then complete “Your turn”."
         },
         {
           "type": "callout",
@@ -1907,11 +1847,6 @@
       "isAppendix": false,
       "partId": "part2",
       "sections": [
-        {
-          "id": "module-7-derivatives-and-backpropagation",
-          "title": "Module 7 Derivatives and backpropagation",
-          "level": 2
-        },
         {
           "id": "the-mathematics",
           "title": "The mathematics",
@@ -1950,11 +1885,6 @@
       ],
       "blocks": [
         {
-          "type": "h2",
-          "id": "module-7-derivatives-and-backpropagation",
-          "text": "Module 7 Derivatives and backpropagation"
-        },
-        {
           "type": "p",
           "html": "Book: Chapters 12, 15 and 16, plus automatic differentiation",
           "text": "Book: Chapters 12, 15 and 16, plus automatic differentiation"
@@ -1986,13 +1916,13 @@
         },
         {
           "type": "p",
-          "html": "Derivative f \u2032(x) Local sensitivity. One input, one output. Smooth curves look straight up close.",
-          "text": "Derivative f \u2032(x) Local sensitivity. One input, one output. Smooth curves look straight up close."
+          "html": "Derivative f ′(x) Local sensitivity. One input, one output. Smooth curves look straight up close.",
+          "text": "Derivative f ′(x) Local sensitivity. One input, one output. Smooth curves look straight up close."
         },
         {
           "type": "p",
-          "html": "Gradient \u2207f Direction of steepest increase.",
-          "text": "Gradient \u2207f Direction of steepest increase."
+          "html": "Gradient ∇f Direction of steepest increase.",
+          "text": "Gradient ∇f Direction of steepest increase."
         },
         {
           "type": "p",
@@ -2036,23 +1966,23 @@
         },
         {
           "type": "p",
-          "html": "For a chain x \u2192h1 \u2192\u00b7 \u00b7 \u00b7 \u2192hL \u2192L,",
-          "text": "For a chain x \u2192h1 \u2192\u00b7 \u00b7 \u00b7 \u2192hL \u2192L,"
+          "html": "For a chain x →h1 →· · · →hL →L,",
+          "text": "For a chain x →h1 →· · · →hL →L,"
         },
         {
           "type": "p",
-          "html": "\u2207xL = J\u22a4",
-          "text": "\u2207xL = J\u22a4"
+          "html": "∇xL = J⊤",
+          "text": "∇xL = J⊤"
         },
         {
           "type": "p",
-          "html": "1 J\u22a4 2 \u00b7 \u00b7 \u00b7 J\u22a4 L \u2207hLL.",
-          "text": "1 J\u22a4 2 \u00b7 \u00b7 \u00b7 J\u22a4 L \u2207hLL."
+          "html": "1 J⊤ 2 · · · J⊤ L ∇hLL.",
+          "text": "1 J⊤ 2 · · · J⊤ L ∇hLL."
         },
         {
           "type": "p",
-          "html": "Read right to left, every step is a matrix times a vector. The large Jacobians are never built; each operation only supplies its vector\u2013Jacobian product. For y = Wx with incoming blame \u00afy, the two rules are \u00afx = W\u22a4\u00afy and \u00afW = \u00afy x\u22a4.",
-          "text": "Read right to left, every step is a matrix times a vector. The large Jacobians are never built; each operation only supplies its vector\u2013Jacobian product. For y = Wx with incoming blame \u00afy, the two rules are \u00afx = W\u22a4\u00afy and \u00afW = \u00afy x\u22a4."
+          "html": "Read right to left, every step is a matrix times a vector. The large Jacobians are never built; each operation only supplies its vector–Jacobian product. For y = Wx with incoming blame ¯y, the two rules are ¯x = W⊤¯y and ¯W = ¯y x⊤.",
+          "text": "Read right to left, every step is a matrix times a vector. The large Jacobians are never built; each operation only supplies its vector–Jacobian product. For y = Wx with incoming blame ¯y, the two rules are ¯x = W⊤¯y and ¯W = ¯y x⊤."
         },
         {
           "type": "p",
@@ -2061,8 +1991,8 @@
         },
         {
           "type": "p",
-          "html": "\u2207zL = p \u2212y,",
-          "text": "\u2207zL = p \u2212y,"
+          "html": "∇zL = p −y,",
+          "text": "∇zL = p −y,"
         },
         {
           "type": "p",
@@ -2076,23 +2006,23 @@
         },
         {
           "type": "p",
-          "html": "Prediction \u02c6y = tanh(wx + b) with w = 0.5, x = 2, b = \u22120.5, target 1, squared error.",
-          "text": "Prediction \u02c6y = tanh(wx + b) with w = 0.5, x = 2, b = \u22120.5, target 1, squared error."
+          "html": "Prediction ˆy = tanh(wx + b) with w = 0.5, x = 2, b = −0.5, target 1, squared error.",
+          "text": "Prediction ˆy = tanh(wx + b) with w = 0.5, x = 2, b = −0.5, target 1, squared error."
         },
         {
           "type": "p",
-          "html": "Forward: wx + b = 0.5, so \u02c6y = 0.462 and the loss is 0.289. Backward:",
-          "text": "Forward: wx + b = 0.5, so \u02c6y = 0.462 and the loss is 0.289. Backward:"
+          "html": "Forward: wx + b = 0.5, so ˆy = 0.462 and the loss is 0.289. Backward:",
+          "text": "Forward: wx + b = 0.5, so ˆy = 0.462 and the loss is 0.289. Backward:"
         },
         {
           "type": "p",
-          "html": "\u2202L \u2202w = 2( \u02c6y \u22121) | {z } loss",
-          "text": "\u2202L \u2202w = 2( \u02c6y \u22121) | {z } loss"
+          "html": "∂L ∂w = 2( ˆy −1) | {z } loss",
+          "text": "∂L ∂w = 2( ˆy −1) | {z } loss"
         },
         {
           "type": "p",
-          "html": "(1 \u2212\u02c6y2) | {z } tanh",
-          "text": "(1 \u2212\u02c6y2) | {z } tanh"
+          "html": "(1 −ˆy2) | {z } tanh",
+          "text": "(1 −ˆy2) | {z } tanh"
         },
         {
           "type": "p",
@@ -2101,18 +2031,18 @@
         },
         {
           "type": "p",
-          "html": "= \u22121.692, \u2202L",
-          "text": "= \u22121.692, \u2202L"
+          "html": "= −1.692, ∂L",
+          "text": "= −1.692, ∂L"
         },
         {
           "type": "p",
-          "html": "\u2202b = \u22120.846.",
-          "text": "\u2202b = \u22120.846."
+          "html": "∂b = −0.846.",
+          "text": "∂b = −0.846."
         },
         {
           "type": "p",
-          "html": "A finite-difference check gives \u22121.692. One step of size 0.5 on w alone cuts the loss to 0.001.",
-          "text": "A finite-difference check gives \u22121.692. One step of size 0.5 on w alone cuts the loss to 0.001."
+          "html": "A finite-difference check gives −1.692. One step of size 0.5 on w alone cuts the loss to 0.001.",
+          "text": "A finite-difference check gives −1.692. One step of size 0.5 on w alone cuts the loss to 0.001."
         },
         {
           "type": "figure",
@@ -2141,8 +2071,8 @@
         },
         {
           "type": "p",
-          "html": "\u2022 Trusting a hand-written gradient without a finite-difference check. \u2022 Forgetting that when a value is used twice, its gradients add. The += in the lab is there for this reason.",
-          "text": "\u2022 Trusting a hand-written gradient without a finite-difference check. \u2022 Forgetting that when a value is used twice, its gradients add. The += in the lab is there for this reason."
+          "html": "• Trusting a hand-written gradient without a finite-difference check. • Forgetting that when a value is used twice, its gradients add. The += in the lab is there for this reason.",
+          "text": "• Trusting a hand-written gradient without a finite-difference check. • Forgetting that when a value is used twice, its gradients add. The += in the lab is there for this reason."
         },
         {
           "type": "h2",
@@ -2181,8 +2111,8 @@
         },
         {
           "type": "p",
-          "html": "5. The derivative of tanh at a large input is about A. 1 B. \u22121 C. infinity D. 0",
-          "text": "5. The derivative of tanh at a large input is about A. 1 B. \u22121 C. infinity D. 0"
+          "html": "5. The derivative of tanh at a large input is about A. 1 B. −1 C. infinity D. 0",
+          "text": "5. The derivative of tanh at a large input is about A. 1 B. −1 C. infinity D. 0"
         },
         {
           "type": "p",
@@ -2191,19 +2121,19 @@
         },
         {
           "type": "p",
-          "html": "1. Differentiate (3x \u22121)2 at x = 1. 2. For probabilities (0.7, 0.2, 0.1) and true class 2, give the score gradient. 3. Find the gradient of f (x, y) = x2y at (2, 3). 4. Why do we never build the full Jacobian of a layer?",
-          "text": "1. Differentiate (3x \u22121)2 at x = 1. 2. For probabilities (0.7, 0.2, 0.1) and true class 2, give the score gradient. 3. Find the gradient of f (x, y) = x2y at (2, 3). 4. Why do we never build the full Jacobian of a layer?"
+          "html": "1. Differentiate (3x −1)2 at x = 1. 2. For probabilities (0.7, 0.2, 0.1) and true class 2, give the score gradient. 3. Find the gradient of f (x, y) = x2y at (2, 3). 4. Why do we never build the full Jacobian of a layer?",
+          "text": "1. Differentiate (3x −1)2 at x = 1. 2. For probabilities (0.7, 0.2, 0.1) and true class 2, give the score gradient. 3. Find the gradient of f (x, y) = x2y at (2, 3). 4. Why do we never build the full Jacobian of a layer?"
         },
         {
           "type": "p",
-          "html": "<strong>Lab 7</strong> is in the companion notebook. Predict each result before you run the cell, then complete \u201cYour turn\u201d.",
-          "text": "Lab 7 is in the companion notebook. Predict each result before you run the cell, then complete \u201cYour turn\u201d."
+          "html": "<strong>Lab 7</strong> is in the companion notebook. Predict each result before you run the cell, then complete “Your turn”.",
+          "text": "Lab 7 is in the companion notebook. Predict each result before you run the cell, then complete “Your turn”."
         },
         {
           "type": "callout",
           "id": "dec-2026-update",
           "title": "December 2026 Update: Batched VJP Rules & Training Memory Accounting",
-          "html": "<p>For a batched linear layer $Y = X W^\\top + \\mathbf{1}b^\\top$, the reverse-mode Vector\u2013Jacobian Products are $$\\bar{X} = \\bar{Y} W, \\qquad \\bar{W} = \\bar{Y}^\\top X, \\qquad \\bar{b} = \\bar{Y}^\\top \\mathbf{1},$$ which require <strong>two matrix multiplications</strong>\u2014explaining why the backward pass costs $\\approx 2\\times$ the FLOPs of the forward pass (so one training step costs $\\approx 6ND$ FLOPs total). Because FP32 AdamW optimizer states ($m, v$) plus master weights consume $16\\text{ bytes/param}$ while cached activations scale with batch size and sequence length, activation checkpointing is essential at long context.</p>"
+          "html": "<p>For a batched linear layer $Y = X W^\\top + \\mathbf{1}b^\\top$, the reverse-mode Vector–Jacobian Products are $$\\bar{X} = \\bar{Y} W, \\qquad \\bar{W} = \\bar{Y}^\\top X, \\qquad \\bar{b} = \\bar{Y}^\\top \\mathbf{1},$$ which require <strong>two matrix multiplications</strong>—explaining why the backward pass costs $\\approx 2\\times$ the FLOPs of the forward pass (so one training step costs $\\approx 6ND$ FLOPs total). Because FP32 AdamW optimizer states ($m, v$) plus master weights consume $16\\text{ bytes/param}$ while cached activations scale with batch size and sequence length, activation checkpointing is essential at long context.</p>"
         }
       ],
       "wordCount": 789,
@@ -2218,11 +2148,6 @@
       "isAppendix": false,
       "partId": "part2",
       "sections": [
-        {
-          "id": "module-8-optimization-from-gradient-descent-to-muo",
-          "title": "Module 8 Optimization: from gradient descent to Muon",
-          "level": 2
-        },
         {
           "id": "the-mathematics",
           "title": "The mathematics",
@@ -2265,11 +2190,6 @@
         }
       ],
       "blocks": [
-        {
-          "type": "h2",
-          "id": "module-8-optimization-from-gradient-descent-to-muo",
-          "text": "Module 8 Optimization: from gradient descent to Muon"
-        },
         {
           "type": "p",
           "html": "Book: Chapters 13 and 17, plus AdamW, Muon and schedules",
@@ -2367,8 +2287,8 @@
         },
         {
           "type": "p",
-          "html": "Clipping Caps the gradient\u2019s length. Guarding against spikes. One bad batch cannot wreck the run.",
-          "text": "Clipping Caps the gradient\u2019s length. Guarding against spikes. One bad batch cannot wreck the run."
+          "html": "Clipping Caps the gradient’s length. Guarding against spikes. One bad batch cannot wreck the run.",
+          "text": "Clipping Caps the gradient’s length. Guarding against spikes. One bad batch cannot wreck the run."
         },
         {
           "type": "h2",
@@ -2382,8 +2302,8 @@
         },
         {
           "type": "p",
-          "html": "2x\u22a4Hx. Gradient descent x \u2190x \u2212\u03b7Hx converges only when \u03b7 &lt; 2/\u03bbmax(H), and progress along the flattest direction is slowed by the condition number \u03ba = \u03bbmax/\u03bbmin. At a point where the gradient is zero, the Hessian\u2019s eigenvalues classify it: all positive is a minimum, all negative a maximum, mixed a saddle.",
-          "text": "2x\u22a4Hx. Gradient descent x \u2190x \u2212\u03b7Hx converges only when \u03b7 < 2/\u03bbmax(H), and progress along the flattest direction is slowed by the condition number \u03ba = \u03bbmax/\u03bbmin. At a point where the gradient is zero, the Hessian\u2019s eigenvalues classify it: all positive is a minimum, all negative a maximum, mixed a saddle."
+          "html": "2x⊤Hx. Gradient descent x ←x −ηHx converges only when η &lt; 2/λmax(H), and progress along the flattest direction is slowed by the condition number κ = λmax/λmin. At a point where the gradient is zero, the Hessian’s eigenvalues classify it: all positive is a minimum, all negative a maximum, mixed a saddle.",
+          "text": "2x⊤Hx. Gradient descent x ←x −ηHx converges only when η < 2/λmax(H), and progress along the flattest direction is slowed by the condition number κ = λmax/λmin. At a point where the gradient is zero, the Hessian’s eigenvalues classify it: all positive is a minimum, all negative a maximum, mixed a saddle."
         },
         {
           "type": "p",
@@ -2397,13 +2317,13 @@
         },
         {
           "type": "p",
-          "html": "<strong>Muon</strong> treats the weights as a matrix rather than a bag of numbers. With momentum M = U\u03a3V\u22a4,",
-          "text": "Muon treats the weights as a matrix rather than a bag of numbers. With momentum M = U\u03a3V\u22a4,"
+          "html": "<strong>Muon</strong> treats the weights as a matrix rather than a bag of numbers. With momentum M = UΣV⊤,",
+          "text": "Muon treats the weights as a matrix rather than a bag of numbers. With momentum M = UΣV⊤,"
         },
         {
           "type": "p",
-          "html": "W \u2190W \u2212\u03b7 UV\u22a4 (computed approximately, plus weight decay).",
-          "text": "W \u2190W \u2212\u03b7 UV\u22a4 (computed approximately, plus weight decay)."
+          "html": "W ←W −η UV⊤ (computed approximately, plus weight decay).",
+          "text": "W ←W −η UV⊤ (computed approximately, plus weight decay)."
         },
         {
           "type": "p",
@@ -2422,13 +2342,13 @@
         },
         {
           "type": "p",
-          "html": "2(x2 1 + 50x2 2). The largest safe step is 2/50 = 0.04. At a step of 0.041, just past the limit, 60 steps take the loss to 8.7 \u00d7 103. At 0.035, plain descent reaches 0.7; adding momentum of 0.8 reaches 0.00012.",
-          "text": "2(x2 1 + 50x2 2). The largest safe step is 2/50 = 0.04. At a step of 0.041, just past the limit, 60 steps take the loss to 8.7 \u00d7 103. At 0.035, plain descent reaches 0.7; adding momentum of 0.8 reaches 0.00012."
+          "html": "2(x2 1 + 50x2 2). The largest safe step is 2/50 = 0.04. At a step of 0.041, just past the limit, 60 steps take the loss to 8.7 × 103. At 0.035, plain descent reaches 0.7; adding momentum of 0.8 reaches 0.00012.",
+          "text": "2(x2 1 + 50x2 2). The largest safe step is 2/50 = 0.04. At a step of 0.041, just past the limit, 60 steps take the loss to 8.7 × 103. At 0.035, plain descent reaches 0.7; adding momentum of 0.8 reaches 0.00012."
         },
         {
           "type": "p",
-          "html": "Momentum wins here. The dips in Adam\u2019s curve are oscillation, not convergence.",
-          "text": "Momentum wins here. The dips in Adam\u2019s curve are oscillation, not convergence."
+          "html": "Momentum wins here. The dips in Adam’s curve are oscillation, not convergence.",
+          "text": "Momentum wins here. The dips in Adam’s curve are oscillation, not convergence."
         },
         {
           "type": "h2",
@@ -2437,8 +2357,8 @@
         },
         {
           "type": "p",
-          "html": "Fit a 24 \u00d7 24 matrix from badly scaled inputs, tuning each method\u2019s step size separately. The loss starts at 2.164.",
-          "text": "Fit a 24 \u00d7 24 matrix from badly scaled inputs, tuning each method\u2019s step size separately. The loss starts at 2.164."
+          "html": "Fit a 24 × 24 matrix from badly scaled inputs, tuning each method’s step size separately. The loss starts at 2.164.",
+          "text": "Fit a 24 × 24 matrix from badly scaled inputs, tuning each method’s step size separately. The loss starts at 2.164."
         },
         {
           "type": "p",
@@ -2458,7 +2378,7 @@
         {
           "type": "figure",
           "src": "fig_08_opt_valley.jpg",
-          "caption": "Figure 8.1. Optimization in an ill-conditioned valley (\u03ba = 50, starting from x\u2080 = (10, 1)): gradient descent stalls, Adam oscillates, and momentum converges cleanly to 0.00012."
+          "caption": "Figure 8.1. Optimization in an ill-conditioned valley (κ = 50, starting from x₀ = (10, 1)): gradient descent stalls, Adam oscillates, and momentum converges cleanly to 0.00012."
         },
         {
           "type": "h2",
@@ -2467,8 +2387,8 @@
         },
         {
           "type": "p",
-          "html": "<strong>Muon</strong> has become common at the frontier. An October 2026 review of 13 labs\u2019 reports counts eight that moved from AdamW to Muon, among them Kimi, GLM, DeepSeek and Qwen. NVIDIA\u2019s Nemotron 3 is listed as still using AdamW [2]. Moonshot reported needing about 52% of the training compute to match AdamW [7].",
-          "text": "Muon has become common at the frontier. An October 2026 review of 13 labs\u2019 reports counts eight that moved from AdamW to Muon, among them Kimi, GLM, DeepSeek and Qwen. NVIDIA\u2019s Nemotron 3 is listed as still using AdamW [2]. Moonshot reported needing about 52% of the training compute to match AdamW [7]."
+          "html": "<strong>Muon</strong> has become common at the frontier. An October 2026 review of 13 labs’ reports counts eight that moved from AdamW to Muon, among them Kimi, GLM, DeepSeek and Qwen. NVIDIA’s Nemotron 3 is listed as still using AdamW [2]. Moonshot reported needing about 52% of the training compute to match AdamW [7].",
+          "text": "Muon has become common at the frontier. An October 2026 review of 13 labs’ reports counts eight that moved from AdamW to Muon, among them Kimi, GLM, DeepSeek and Qwen. NVIDIA’s Nemotron 3 is listed as still using AdamW [2]. Moonshot reported needing about 52% of the training compute to match AdamW [7]."
         },
         {
           "type": "p",
@@ -2482,8 +2402,8 @@
         },
         {
           "type": "p",
-          "html": "\u2022 Comparing optimizers at one shared step size. Tune each one, or the comparison means nothing. \u2022 Fearing local minima most. In high dimensions, saddle points and poor conditioning are usually the bigger obstacles.",
-          "text": "\u2022 Comparing optimizers at one shared step size. Tune each one, or the comparison means nothing. \u2022 Fearing local minima most. In high dimensions, saddle points and poor conditioning are usually the bigger obstacles."
+          "html": "• Comparing optimizers at one shared step size. Tune each one, or the comparison means nothing. • Fearing local minima most. In high dimensions, saddle points and poor conditioning are usually the bigger obstacles.",
+          "text": "• Comparing optimizers at one shared step size. Tune each one, or the comparison means nothing. • Fearing local minima most. In high dimensions, saddle points and poor conditioning are usually the bigger obstacles."
         },
         {
           "type": "h2",
@@ -2517,8 +2437,8 @@
         },
         {
           "type": "p",
-          "html": "4. At a critical point the Hessian has eigenvalues 3 and \u22121. It is a A. global minimum B. local minimum C. local maximum D. saddle point",
-          "text": "4. At a critical point the Hessian has eigenvalues 3 and \u22121. It is a A. global minimum B. local minimum C. local maximum D. saddle point"
+          "html": "4. At a critical point the Hessian has eigenvalues 3 and −1. It is a A. global minimum B. local minimum C. local maximum D. saddle point",
+          "text": "4. At a critical point the Hessian has eigenvalues 3 and −1. It is a A. global minimum B. local minimum C. local maximum D. saddle point"
         },
         {
           "type": "p",
@@ -2532,24 +2452,19 @@
         },
         {
           "type": "p",
-          "html": "1. Take one gradient step on f (x) = x2 from x = 3 with \u03b7 = 0.1. 2. For f (x) = x2, what happens with \u03b7 = 1? With \u03b7 = 1.1? 3. Why does Adam divide by \u221a",
-          "text": "1. Take one gradient step on f (x) = x2 from x = 3 with \u03b7 = 0.1. 2. For f (x) = x2, what happens with \u03b7 = 1? With \u03b7 = 1.1? 3. Why does Adam divide by \u221a"
+          "html": "1. Take one gradient step on f (x) = x2 from x = 3 with η = 0.1. 2. For f (x) = x2, what happens with η = 1? With η = 1.1? 3. Why does Adam divide by √ˆv? 4. Classify the critical point of x2 + 4y2 and give its condition number.",
+          "text": "1. Take one gradient step on f (x) = x2 from x = 3 with η = 0.1. 2. For f (x) = x2, what happens with η = 1? With η = 1.1? 3. Why does Adam divide by √ˆv? 4. Classify the critical point of x2 + 4y2 and give its condition number."
         },
         {
           "type": "p",
-          "html": "\u02c6v? 4. Classify the critical point of x2 + 4y2 and give its condition number.",
-          "text": "\u02c6v? 4. Classify the critical point of x2 + 4y2 and give its condition number."
-        },
-        {
-          "type": "p",
-          "html": "<strong>Lab 8</strong> is in the companion notebook. Predict each result before you run the cell, then complete \u201cYour turn\u201d.",
-          "text": "Lab 8 is in the companion notebook. Predict each result before you run the cell, then complete \u201cYour turn\u201d."
+          "html": "<strong>Lab 8</strong> is in the companion notebook. Predict each result before you run the cell, then complete “Your turn”.",
+          "text": "Lab 8 is in the companion notebook. Predict each result before you run the cell, then complete “Your turn”."
         },
         {
           "type": "callout",
           "id": "dec-2026-update",
           "title": "December 2026 Update: Bias-Corrected AdamW, Steepest-Descent Norm Duality & WSD",
-          "html": "<p>In the narrow-valley worked example above, starting from $x_0 = (10, 1)$ reproduces the exact loss trajectory ($0.70$ for GD at $\\eta=0.035$; $0.00012$ for momentum $\\beta=0.8$). In <strong>AdamW</strong>, the bias-corrected moments are explicitly $$\\hat{m}_t = \\frac{m_t}{1 - \\beta_1^t}, \\qquad \\hat{v}_t = \\frac{v_t}{1 - \\beta_2^t},$$ with elementwise $g_t^2$ and division. In practice, <strong>Muon</strong> applies Nesterov momentum and rectangular aspect-ratio scaling $\\sqrt{\\max(1, m/n)}$.</p><p><strong>Unifying Principle (Steepest Descent in Normed Spaces):</strong> <strong>SGD</strong> is steepest descent under the Euclidean $\\ell_2$ norm; <strong>SignSGD / AdamW</strong> approximates steepest descent under the $\\ell_\\infty$ (max-entry) norm; and <strong>Muon</strong> is steepest descent under the matrix <em>spectral norm</em> $\\|\\cdot\\|_2$ (with <strong>Shampoo / SOAP</strong> bridging second-order Kronecker preconditioning). Modern frontier runs increasingly pair these optimizers with <strong>WSD (Warmup\u2013Stable\u2013Decay)</strong> learning-rate schedules and <strong>$\\mu$P</strong> width scaling.</p>"
+          "html": "<p>In the narrow-valley worked example above, starting from $x_0 = (10, 1)$ reproduces the exact loss trajectory ($0.70$ for GD at $\\eta=0.035$; $0.00012$ for momentum $\\beta=0.8$). In <strong>AdamW</strong>, the bias-corrected moments are explicitly $$\\hat{m}_t = \\frac{m_t}{1 - \\beta_1^t}, \\qquad \\hat{v}_t = \\frac{v_t}{1 - \\beta_2^t},$$ with elementwise $g_t^2$ and division. In practice, <strong>Muon</strong> applies Nesterov momentum and rectangular aspect-ratio scaling $\\sqrt{\\max(1, m/n)}$.</p><p><strong>Unifying Principle (Steepest Descent in Normed Spaces):</strong> <strong>SGD</strong> is steepest descent under the Euclidean $\\ell_2$ norm; <strong>SignSGD / AdamW</strong> approximates steepest descent under the $\\ell_\\infty$ (max-entry) norm; and <strong>Muon</strong> is steepest descent under the matrix <em>spectral norm</em> $\\|\\cdot\\|_2$ (with <strong>Shampoo / SOAP</strong> bridging second-order Kronecker preconditioning). Modern frontier runs increasingly pair these optimizers with <strong>WSD (Warmup–Stable–Decay)</strong> learning-rate schedules and <strong>$\\mu$P</strong> width scaling.</p>"
         }
       ],
       "wordCount": 986,
@@ -2564,11 +2479,6 @@
       "isAppendix": false,
       "partId": "part3",
       "sections": [
-        {
-          "id": "module-9-integration-probability-and-random-variab",
-          "title": "Module 9 Integration, probability and random variables",
-          "level": 2
-        },
         {
           "id": "the-mathematics",
           "title": "The mathematics",
@@ -2611,11 +2521,6 @@
         }
       ],
       "blocks": [
-        {
-          "type": "h2",
-          "id": "module-9-integration-probability-and-random-variab",
-          "text": "Module 9 Integration, probability and random variables"
-        },
         {
           "type": "p",
           "html": "Book: Chapters 14, 18 and 19, plus sampling in language models",
@@ -2663,8 +2568,8 @@
         },
         {
           "type": "p",
-          "html": "Any \u201cgiven that\u201d question.",
-          "text": "Any \u201cgiven that\u201d question."
+          "html": "Any “given that” question.",
+          "text": "Any “given that” question."
         },
         {
           "type": "p",
@@ -2673,8 +2578,8 @@
         },
         {
           "type": "p",
-          "html": "Bayes\u2019 rule Reverses a conditional. Alarms, diagnosis, detection.",
-          "text": "Bayes\u2019 rule Reverses a conditional. Alarms, diagnosis, detection."
+          "html": "Bayes’ rule Reverses a conditional. Alarms, diagnosis, detection.",
+          "text": "Bayes’ rule Reverses a conditional. Alarms, diagnosis, detection."
         },
         {
           "type": "p",
@@ -2728,8 +2633,8 @@
         },
         {
           "type": "p",
-          "html": "Monte Carlo error shrinks like 1/\u221an whatever the dimension. That is slow, but grid methods become hopeless beyond a handful of dimensions. Estimating \u03c0 with 10,000 points gave 3.1816, with a standard error of 0.0164.",
-          "text": "Monte Carlo error shrinks like 1/\u221an whatever the dimension. That is slow, but grid methods become hopeless beyond a handful of dimensions. Estimating \u03c0 with 10,000 points gave 3.1816, with a standard error of 0.0164."
+          "html": "Monte Carlo error shrinks like 1/√n whatever the dimension. That is slow, but grid methods become hopeless beyond a handful of dimensions. Estimating π with 10,000 points gave 3.1816, with a standard error of 0.0164.",
+          "text": "Monte Carlo error shrinks like 1/√n whatever the dimension. That is slow, but grid methods become hopeless beyond a handful of dimensions. Estimating π with 10,000 points gave 3.1816, with a standard error of 0.0164."
         },
         {
           "type": "p",
@@ -2764,7 +2669,7 @@
         {
           "type": "figure",
           "src": "fig_09_bayes_mc.jpg",
-          "caption": "Figure 9.1. Bayesian updating under a 1% base rate (16.1% after one alert \u2192 78.5% after two conditionally independent alerts), Monte Carlo \u03c0 estimation, and 50-step agent reliability."
+          "caption": "Figure 9.1. Bayesian updating under a 1% base rate (16.1% after one alert → 78.5% after two conditionally independent alerts), Monte Carlo π estimation, and 50-step agent reliability."
         },
         {
           "type": "h2",
@@ -2783,8 +2688,8 @@
         },
         {
           "type": "p",
-          "html": "\u2022 Ignoring the base rate. This is behind most unusable alarm systems. \u2022 Treating a density as a probability. Densities can exceed one; areas cannot.",
-          "text": "\u2022 Ignoring the base rate. This is behind most unusable alarm systems. \u2022 Treating a density as a probability. Densities can exceed one; areas cannot."
+          "html": "• Ignoring the base rate. This is behind most unusable alarm systems. • Treating a density as a probability. Densities can exceed one; areas cannot.",
+          "text": "• Ignoring the base rate. This is behind most unusable alarm systems. • Treating a density as a probability. Densities can exceed one; areas cannot."
         },
         {
           "type": "h2",
@@ -2793,8 +2698,8 @@
         },
         {
           "type": "p",
-          "html": "1. Your security team ignores an alarm that is 95% accurate. Are they being irrational? 2. A vendor\u2019s agent has a 98% success rate per step. What questions follow? 3. Is \u201cthe model is 80% sure\u201d the same kind of statement as \u201c80% chance of rain\u201d?",
-          "text": "1. Your security team ignores an alarm that is 95% accurate. Are they being irrational? 2. A vendor\u2019s agent has a 98% success rate per step. What questions follow? 3. Is \u201cthe model is 80% sure\u201d the same kind of statement as \u201c80% chance of rain\u201d?"
+          "html": "1. Your security team ignores an alarm that is 95% accurate. Are they being irrational? 2. A vendor’s agent has a 98% success rate per step. What questions follow? 3. Is “the model is 80% sure” the same kind of statement as “80% chance of rain”?",
+          "text": "1. Your security team ignores an alarm that is 95% accurate. Are they being irrational? 2. A vendor’s agent has a 98% success rate per step. What questions follow? 3. Is “the model is 80% sure” the same kind of statement as “80% chance of rain”?"
         },
         {
           "type": "h2",
@@ -2803,8 +2708,8 @@
         },
         {
           "type": "p",
-          "html": "1. Rare events make positive alerts less trustworthy because A. false alarms outnumber real ones B. rare events are harder to define C. Bayes\u2019 rule no longer applies D. the detector becomes less sensitive",
-          "text": "1. Rare events make positive alerts less trustworthy because A. false alarms outnumber real ones B. rare events are harder to define C. Bayes\u2019 rule no longer applies D. the detector becomes less sensitive"
+          "html": "1. Rare events make positive alerts less trustworthy because A. false alarms outnumber real ones B. rare events are harder to define C. Bayes’ rule no longer applies D. the detector becomes less sensitive",
+          "text": "1. Rare events make positive alerts less trustworthy because A. false alarms outnumber real ones B. rare events are harder to define C. Bayes’ rule no longer applies D. the detector becomes less sensitive"
         },
         {
           "type": "p",
@@ -2838,8 +2743,8 @@
         },
         {
           "type": "p",
-          "html": "<strong>Lab 9</strong> is in the companion notebook. Predict each result before you run the cell, then complete \u201cYour turn\u201d.",
-          "text": "Lab 9 is in the companion notebook. Predict each result before you run the cell, then complete \u201cYour turn\u201d."
+          "html": "<strong>Lab 9</strong> is in the companion notebook. Predict each result before you run the cell, then complete “Your turn”.",
+          "text": "Lab 9 is in the companion notebook. Predict each result before you run the cell, then complete “Your turn”."
         },
         {
           "type": "callout",
@@ -2860,11 +2765,6 @@
       "isAppendix": false,
       "partId": "part3",
       "sections": [
-        {
-          "id": "module-10-expectation-information-and-loss-functio",
-          "title": "Module 10 Expectation, information and loss functions",
-          "level": 2
-        },
         {
           "id": "the-mathematics",
           "title": "The mathematics",
@@ -2897,11 +2797,6 @@
         }
       ],
       "blocks": [
-        {
-          "type": "h2",
-          "id": "module-10-expectation-information-and-loss-functio",
-          "text": "Module 10 Expectation, information and loss functions"
-        },
         {
           "type": "p",
           "html": "Book: Chapter 20, plus KL divergence and distillation",
@@ -2969,8 +2864,8 @@
         },
         {
           "type": "p",
-          "html": "Cross-entropy Surprise under the model\u2019s beliefs.",
-          "text": "Cross-entropy Surprise under the model\u2019s beliefs."
+          "html": "Cross-entropy Surprise under the model’s beliefs.",
+          "text": "Cross-entropy Surprise under the model’s beliefs."
         },
         {
           "type": "p",
@@ -3004,18 +2899,18 @@
         },
         {
           "type": "p",
-          "html": "H(p) = \u2212\u2211p log p, DKL(p \u2225q) = \u2211p log p",
-          "text": "H(p) = \u2212\u2211p log p, DKL(p \u2225q) = \u2211p log p"
+          "html": "H(p) = −∑p log p, DKL(p ∥q) = ∑p log p",
+          "text": "H(p) = −∑p log p, DKL(p ∥q) = ∑p log p"
         },
         {
           "type": "p",
-          "html": "q \u22650,",
-          "text": "q \u22650,"
+          "html": "q ≥0,",
+          "text": "q ≥0,"
         },
         {
           "type": "p",
-          "html": "H(p, q) = \u2212\u2211p log q = H(p) + DKL(p \u2225q).",
-          "text": "H(p, q) = \u2212\u2211p log q = H(p) + DKL(p \u2225q)."
+          "html": "H(p, q) = −∑p log q = H(p) + DKL(p ∥q).",
+          "text": "H(p, q) = −∑p log q = H(p) + DKL(p ∥q)."
         },
         {
           "type": "p",
@@ -3029,13 +2924,13 @@
         },
         {
           "type": "p",
-          "html": "Truth p = (0.5, 0.25, 0.25), model q = (0.8, 0.1, 0.1). The entropy is 1.50 bits and the cross- entropy 1.822 bits, so DKL(p\u2225q) = 0.322 and perplexity is 3.54. Reversed, DKL(q\u2225p) = 0.278. The order of the arguments is a design decision.",
-          "text": "Truth p = (0.5, 0.25, 0.25), model q = (0.8, 0.1, 0.1). The entropy is 1.50 bits and the cross- entropy 1.822 bits, so DKL(p\u2225q) = 0.322 and perplexity is 3.54. Reversed, DKL(q\u2225p) = 0.278. The order of the arguments is a design decision."
+          "html": "Truth p = (0.5, 0.25, 0.25), model q = (0.8, 0.1, 0.1). The entropy is 1.50 bits and the cross- entropy 1.822 bits, so DKL(p∥q) = 0.322 and perplexity is 3.54. Reversed, DKL(q∥p) = 0.278. The order of the arguments is a design decision.",
+          "text": "Truth p = (0.5, 0.25, 0.25), model q = (0.8, 0.1, 0.1). The entropy is 1.50 bits and the cross- entropy 1.822 bits, so DKL(p∥q) = 0.322 and perplexity is 3.54. Reversed, DKL(q∥p) = 0.278. The order of the arguments is a design decision."
         },
         {
           "type": "p",
-          "html": "<strong>Which direction?</strong> Forward KL, DKL(teacher \u2225student), punishes the student for missing anything",
-          "text": "Which direction? Forward KL, DKL(teacher \u2225student), punishes the student for missing anything"
+          "html": "<strong>Which direction?</strong> Forward KL, DKL(teacher ∥student), punishes the student for missing anything",
+          "text": "Which direction? Forward KL, DKL(teacher ∥student), punishes the student for missing anything"
         },
         {
           "type": "p",
@@ -3044,8 +2939,8 @@
         },
         {
           "type": "p",
-          "html": "\u22126 \u22124 \u22122 0 2 4 6",
-          "text": "\u22126 \u22124 \u22122 0 2 4 6"
+          "html": "−6 −4 −2 0 2 4 6",
+          "text": "−6 −4 −2 0 2 4 6"
         },
         {
           "type": "p",
@@ -3094,8 +2989,8 @@
         },
         {
           "type": "p",
-          "html": "<strong>On-policy distillation</strong> lets the student write its own answers while a teacher scores them [17]. Because training happens on the student\u2019s own text, it learns to recover from its own mistakes.",
-          "text": "On-policy distillation lets the student write its own answers while a teacher scores them [17]. Because training happens on the student\u2019s own text, it learns to recover from its own mistakes."
+          "html": "<strong>On-policy distillation</strong> lets the student write its own answers while a teacher scores them [17]. Because training happens on the student’s own text, it learns to recover from its own mistakes.",
+          "text": "On-policy distillation lets the student write its own answers while a teacher scores them [17]. Because training happens on the student’s own text, it learns to recover from its own mistakes."
         },
         {
           "type": "p",
@@ -3109,8 +3004,8 @@
         },
         {
           "type": "p",
-          "html": "\u2022 Comparing perplexity across models with different tokenizers. The unit of measurement has changed. \u2022 Treating low entropy as correctness. A model can be confidently wrong.",
-          "text": "\u2022 Comparing perplexity across models with different tokenizers. The unit of measurement has changed. \u2022 Treating low entropy as correctness. A model can be confidently wrong."
+          "html": "• Comparing perplexity across models with different tokenizers. The unit of measurement has changed. • Treating low entropy as correctness. A model can be confidently wrong.",
+          "text": "• Comparing perplexity across models with different tokenizers. The unit of measurement has changed. • Treating low entropy as correctness. A model can be confidently wrong."
         },
         {
           "type": "h2",
@@ -3159,13 +3054,13 @@
         },
         {
           "type": "p",
-          "html": "1. Compute the entropy of (0.5, 0.25, 0.125, 0.125). 2. The true token had probability 0.25. What is the loss in bits and in nats? 3. Why is DKL(p\u2225q) infinite if q = 0 where p &gt; 0? 4. Why can on-policy distillation beat copying teacher text?",
-          "text": "1. Compute the entropy of (0.5, 0.25, 0.125, 0.125). 2. The true token had probability 0.25. What is the loss in bits and in nats? 3. Why is DKL(p\u2225q) infinite if q = 0 where p > 0? 4. Why can on-policy distillation beat copying teacher text?"
+          "html": "1. Compute the entropy of (0.5, 0.25, 0.125, 0.125). 2. The true token had probability 0.25. What is the loss in bits and in nats? 3. Why is DKL(p∥q) infinite if q = 0 where p &gt; 0? 4. Why can on-policy distillation beat copying teacher text?",
+          "text": "1. Compute the entropy of (0.5, 0.25, 0.125, 0.125). 2. The true token had probability 0.25. What is the loss in bits and in nats? 3. Why is DKL(p∥q) infinite if q = 0 where p > 0? 4. Why can on-policy distillation beat copying teacher text?"
         },
         {
           "type": "p",
-          "html": "<strong>Lab 10</strong> is in the companion notebook. Predict each result before you run the cell, then complete \u201cYour turn\u201d.",
-          "text": "Lab 10 is in the companion notebook. Predict each result before you run the cell, then complete \u201cYour turn\u201d."
+          "html": "<strong>Lab 10</strong> is in the companion notebook. Predict each result before you run the cell, then complete “Your turn”.",
+          "text": "Lab 10 is in the companion notebook. Predict each result before you run the cell, then complete “Your turn”."
         }
       ],
       "wordCount": 727,
@@ -3180,11 +3075,6 @@
       "isAppendix": false,
       "partId": "part4",
       "sections": [
-        {
-          "id": "module-11-the-mathematics-of-the-transformer",
-          "title": "Module 11 The mathematics of the transformer",
-          "level": 2
-        },
         {
           "id": "the-mathematics",
           "title": "The mathematics",
@@ -3228,14 +3118,9 @@
       ],
       "blocks": [
         {
-          "type": "h2",
-          "id": "module-11-the-mathematics-of-the-transformer",
-          "text": "Module 11 The mathematics of the transformer"
-        },
-        {
           "type": "p",
-          "html": "Book: Not in the book; uses Modules 1\u201310",
-          "text": "Book: Not in the book; uses Modules 1\u201310"
+          "html": "Book: Not in the book; uses Modules 1–10",
+          "text": "Book: Not in the book; uses Modules 1–10"
         },
         {
           "type": "p",
@@ -3344,18 +3229,13 @@
         },
         {
           "type": "p",
-          "html": "Why divide by \u221ad? A dot product of two independent d-dimensional vectors with zero-mean, unit-variance entries has standard deviation \u221a",
-          "text": "Why divide by \u221ad? A dot product of two independent d-dimensional vectors with zero-mean, unit-variance entries has standard deviation \u221a"
+          "html": "Why divide by √d? A dot product of two independent d-dimensional vectors with zero-mean, unit-variance entries has standard deviation √d. Unscaled, softmax saturates. In a simulation with d = 1024 and eight tokens, the largest weight averages 0.97 without scaling and 0.37 with it. A saturated softmax passes back almost no gradient.",
+          "text": "Why divide by √d? A dot product of two independent d-dimensional vectors with zero-mean, unit-variance entries has standard deviation √d. Unscaled, softmax saturates. In a simulation with d = 1024 and eight tokens, the largest weight averages 0.97 without scaling and 0.37 with it. A saturated softmax passes back almost no gradient."
         },
         {
           "type": "p",
-          "html": "d. Unscaled, softmax saturates. In a simulation with d = 1024 and eight tokens, the largest weight averages 0.97 without scaling and 0.37 with it. A saturated softmax passes back almost no gradient.",
-          "text": "d. Unscaled, softmax saturates. In a simulation with d = 1024 and eight tokens, the largest weight averages 0.97 without scaling and 0.37 with it. A saturated softmax passes back almost no gradient."
-        },
-        {
-          "type": "p",
-          "html": "<strong>RoPE</strong> [13] rotates each pair of coordinates by an angle proportional to position. Since (Rax)\u22a4(Rby) = x\u22a4Rb\u2212a y, only the relative distance survives. In the lab, positions (5, 3) and (105, 103) give the same score, 5.3832.",
-          "text": "RoPE [13] rotates each pair of coordinates by an angle proportional to position. Since (Rax)\u22a4(Rby) = x\u22a4Rb\u2212a y, only the relative distance survives. In the lab, positions (5, 3) and (105, 103) give the same score, 5.3832."
+          "html": "<strong>RoPE</strong> [13] rotates each pair of coordinates by an angle proportional to position. Since (Rax)⊤(Rby) = x⊤Rb−a y, only the relative distance survives. In the lab, positions (5, 3) and (105, 103) give the same score, 5.3832.",
+          "text": "RoPE [13] rotates each pair of coordinates by an angle proportional to position. Since (Rax)⊤(Rby) = x⊤Rb−a y, only the relative distance survives. In the lab, positions (5, 3) and (105, 103) give the same score, 5.3832."
         },
         {
           "type": "h2",
@@ -3364,13 +3244,8 @@
         },
         {
           "type": "p",
-          "html": "Let queries and keys both be (1, 0), (0, 1), (1, 1) and values 1, 2, 3. The third token scores itself 2/\u221a2 and the others 1/\u221a",
-          "text": "Let queries and keys both be (1, 0), (0, 1), (1, 1) and values 1, 2, 3. The third token scores itself 2/\u221a2 and the others 1/\u221a"
-        },
-        {
-          "type": "p",
-          "html": "2. Its weights are (0.248, 0.248, 0.503) and its output is 2.255.",
-          "text": "2. Its weights are (0.248, 0.248, 0.503) and its output is 2.255."
+          "html": "Let queries and keys both be (1, 0), (0, 1), (1, 1) and values 1, 2, 3. The third token scores itself 2/√2 and the others 1/√2. Its weights are (0.248, 0.248, 0.503) and its output is 2.255.",
+          "text": "Let queries and keys both be (1, 0), (0, 1), (1, 1) and values 1, 2, 3. The third token scores itself 2/√2 and the others 1/√2. Its weights are (0.248, 0.248, 0.503) and its output is 2.255."
         },
         {
           "type": "h2",
@@ -3379,8 +3254,8 @@
         },
         {
           "type": "p",
-          "html": "The cache holds 2 \u00d7 layers \u00d7 KV heads \u00d7 head size \u00d7 tokens numbers. With 80 layers, 64 heads of size 128, 128,000 tokens and 2 bytes per number, that is 336 GB decimal (312.5 GiB in binary GPU VRAM) for one conversation. Grouped-query attention, which shares each key\u2013value head among eight query heads, needs 42 GB decimal (39.1 GiB binary). This one calculation explains most recent attention research.",
-          "text": "The cache holds 2 \u00d7 layers \u00d7 KV heads \u00d7 head size \u00d7 tokens numbers. With 80 layers, 64 heads of size 128, 128,000 tokens and 2 bytes per number, that is 336 GB decimal (312.5 GiB in binary GPU VRAM) for one conversation. Grouped-query attention, which shares each key\u2013value head among eight query heads, needs 42 GB decimal (39.1 GiB binary). This one calculation explains most recent attention research."
+          "html": "The cache holds 2 × layers × KV heads × head size × tokens numbers. With 80 layers, 64 heads of size 128, 128,000 tokens and 2 bytes per number, that is 336 GB decimal (312.5 GiB in binary GPU VRAM) for one conversation. Grouped-query attention, which shares each key–value head among eight query heads, needs 42 GB decimal (39.1 GiB binary). This one calculation explains most recent attention research.",
+          "text": "The cache holds 2 × layers × KV heads × head size × tokens numbers. With 80 layers, 64 heads of size 128, 128,000 tokens and 2 bytes per number, that is 336 GB decimal (312.5 GiB in binary GPU VRAM) for one conversation. Grouped-query attention, which shares each key–value head among eight query heads, needs 42 GB decimal (39.1 GiB binary). This one calculation explains most recent attention research."
         },
         {
           "type": "p",
@@ -3389,8 +3264,8 @@
         },
         {
           "type": "p",
-          "html": "Replace softmax with a feature map \u03d5 and the brackets can be moved [14]:",
-          "text": "Replace softmax with a feature map \u03d5 and the brackets can be moved [14]:"
+          "html": "Replace softmax with a feature map ϕ and the brackets can be moved [14]:",
+          "text": "Replace softmax with a feature map ϕ and the brackets can be moved [14]:"
         },
         {
           "type": "p",
@@ -3409,18 +3284,18 @@
         },
         {
           "type": "p",
-          "html": "Loss falls predictably as a power of model size and data. The Chinchilla rule of thumb is about 20 training tokens per parameter, with compute C \u22486ND [15]. For C = 1025 operations that gives",
-          "text": "Loss falls predictably as a power of model size and data. The Chinchilla rule of thumb is about 20 training tokens per parameter, with compute C \u22486ND [15]. For C = 1025 operations that gives"
+          "html": "Loss falls predictably as a power of model size and data. The Chinchilla rule of thumb is about 20 training tokens per parameter, with compute C ≈6ND [15]. For C = 1025 operations that gives",
+          "text": "Loss falls predictably as a power of model size and data. The Chinchilla rule of thumb is about 20 training tokens per parameter, with compute C ≈6ND [15]. For C = 1025 operations that gives"
         },
         {
           "type": "p",
-          "html": "N \u2248289 billion parameters and D \u22485.8 trillion tokens. Today\u2019s sparse models depart from this rule on purpose: they train on more data because a smaller model is cheaper to run.",
-          "text": "N \u2248289 billion parameters and D \u22485.8 trillion tokens. Today\u2019s sparse models depart from this rule on purpose: they train on more data because a smaller model is cheaper to run."
+          "html": "N ≈289 billion parameters and D ≈5.8 trillion tokens. Today’s sparse models depart from this rule on purpose: they train on more data because a smaller model is cheaper to run.",
+          "text": "N ≈289 billion parameters and D ≈5.8 trillion tokens. Today’s sparse models depart from this rule on purpose: they train on more data because a smaller model is cheaper to run."
         },
         {
           "type": "figure",
           "src": "fig_11_transformer_kv.jpg",
-          "caption": "Figure 11.1. Modern Transformer KV-cache memory across 80 layers and 128K context: MHA (336 GB / 312.5 GiB) vs. GQA (42 GB / 39.1 GiB) vs. Multi-Head Latent Attention (~4\u20138 GB)."
+          "caption": "Figure 11.1. Modern Transformer KV-cache memory across 80 layers and 128K context: MHA (336 GB / 312.5 GiB) vs. GQA (42 GB / 39.1 GiB) vs. Multi-Head Latent Attention (~4–8 GB)."
         },
         {
           "type": "h2",
@@ -3444,8 +3319,8 @@
         },
         {
           "type": "p",
-          "html": "<strong>Speculative decoding</strong> [16]: with four drafted tokens and 80% acceptance, each expensive pass yields (1 \u22120.85)/(1 \u22120.8) = 3.36 tokens on average.",
-          "text": "Speculative decoding [16]: with four drafted tokens and 80% acceptance, each expensive pass yields (1 \u22120.85)/(1 \u22120.8) = 3.36 tokens on average."
+          "html": "<strong>Speculative decoding</strong> [16]: with four drafted tokens and 80% acceptance, each expensive pass yields (1 −0.85)/(1 −0.8) = 3.36 tokens on average.",
+          "text": "Speculative decoding [16]: with four drafted tokens and 80% acceptance, each expensive pass yields (1 −0.85)/(1 −0.8) = 3.36 tokens on average."
         },
         {
           "type": "h2",
@@ -3454,8 +3329,8 @@
         },
         {
           "type": "p",
-          "html": "\u2022 Quoting total parameters as the running cost of a mixture-of-experts model. Active parame- ters drive compute; total parameters drive memory. \u2022 Assuming a million-token window means million-token understanding. Capacity and reliable use are different measurements.",
-          "text": "\u2022 Quoting total parameters as the running cost of a mixture-of-experts model. Active parame- ters drive compute; total parameters drive memory. \u2022 Assuming a million-token window means million-token understanding. Capacity and reliable use are different measurements."
+          "html": "• Quoting total parameters as the running cost of a mixture-of-experts model. Active parame- ters drive compute; total parameters drive memory. • Assuming a million-token window means million-token understanding. Capacity and reliable use are different measurements.",
+          "text": "• Quoting total parameters as the running cost of a mixture-of-experts model. Active parame- ters drive compute; total parameters drive memory. • Assuming a million-token window means million-token understanding. Capacity and reliable use are different measurements."
         },
         {
           "type": "h2",
@@ -3474,13 +3349,8 @@
         },
         {
           "type": "p",
-          "html": "1. Dividing by \u221a",
-          "text": "1. Dividing by \u221a"
-        },
-        {
-          "type": "p",
-          "html": "d in attention prevents A. token reordering B. integer overflow C. division by zero D. softmax saturation",
-          "text": "d in attention prevents A. token reordering B. integer overflow C. division by zero D. softmax saturation"
+          "html": "1. Dividing by √d in attention prevents A. token reordering B. integer overflow C. division by zero D. softmax saturation",
+          "text": "1. Dividing by √d in attention prevents A. token reordering B. integer overflow C. division by zero D. softmax saturation"
         },
         {
           "type": "p",
@@ -3514,14 +3384,14 @@
         },
         {
           "type": "p",
-          "html": "<strong>Lab 11</strong> is in the companion notebook. Predict each result before you run the cell, then complete \u201cYour turn\u201d.",
-          "text": "Lab 11 is in the companion notebook. Predict each result before you run the cell, then complete \u201cYour turn\u201d."
+          "html": "<strong>Lab 11</strong> is in the companion notebook. Predict each result before you run the cell, then complete “Your turn”.",
+          "text": "Lab 11 is in the companion notebook. Predict each result before you run the cell, then complete “Your turn”."
         },
         {
           "type": "callout",
           "id": "dec-2026-update",
           "title": "December 2026 Update: Multi-Head Latent Attention (MLA), SSMs (Mamba-2) & MoE Routing",
-          "html": "<p><strong>Complete Causal Attention:</strong> With head dimension $d_k$ and causal mask $M$ ($M_{ij} = -\\infty$ for $j > i$), $$\\text{Attention}(Q, K, V) = \\text{softmax}\\!\\left(\\frac{Q K^\\top}{\\sqrt{d_k}} + M\\right) V.$$ In Katharopoulos linear attention, the normalized form is $\\frac{\\phi(q_t)^\\top \\sum_{s \\le t} \\phi(k_s) v_s^\\top}{\\phi(q_t)^\\top \\sum_{s \\le t} \\phi(k_s)}$.</p><p><strong>Multi-Head Latent Attention (MLA):</strong> DeepSeek-V3 and Kimi K2\u2013K3 project each token into a compact low-rank latent vector $c_t^{KV} = W^{DKV} h_t$ (with decoupled RoPE keys), caching only $c_t^{KV}$ instead of full $K, V$ heads\u2014shrinking KV cache by $10\\times$\u2013$50\\times$. <strong>Hybrid SSMs (Mamba-2):</strong> Interleave linear state recurrences $h_t = \\bar{A}_t h_{t-1} + \\bar{B}_t x_t$ with full attention (often 3:1). <strong>Sparse MoE:</strong> Routes each token to the top-$k$ experts via $g(x) = \\text{TopK}(\\text{softmax}(W_g x))$ plus an auxiliary load-balancing loss, cutting training compute to $C \\approx 6 N_{\\text{active}} D$. For speculative decoding with $\\gamma$ drafted tokens and i.i.d. acceptance $\\alpha$, expected accepted tokens per step is $\\frac{1 - \\alpha^{\\gamma+1}}{1 - \\alpha}$.</p>"
+          "html": "<p><strong>Complete Causal Attention:</strong> With head dimension $d_k$ and causal mask $M$ ($M_{ij} = -\\infty$ for $j > i$), $$\\text{Attention}(Q, K, V) = \\text{softmax}\\!\\left(\\frac{Q K^\\top}{\\sqrt{d_k}} + M\\right) V.$$ In Katharopoulos linear attention, the normalized form is $\\frac{\\phi(q_t)^\\top \\sum_{s \\le t} \\phi(k_s) v_s^\\top}{\\phi(q_t)^\\top \\sum_{s \\le t} \\phi(k_s)}$.</p><p><strong>Multi-Head Latent Attention (MLA):</strong> DeepSeek-V3 and Kimi K2–K3 project each token into a compact low-rank latent vector $c_t^{KV} = W^{DKV} h_t$ (with decoupled RoPE keys), caching only $c_t^{KV}$ instead of full $K, V$ heads—shrinking KV cache by $10\\times$–$50\\times$. <strong>Hybrid SSMs (Mamba-2):</strong> Interleave linear state recurrences $h_t = \\bar{A}_t h_{t-1} + \\bar{B}_t x_t$ with full attention (often 3:1). <strong>Sparse MoE:</strong> Routes each token to the top-$k$ experts via $g(x) = \\text{TopK}(\\text{softmax}(W_g x))$ plus an auxiliary load-balancing loss, cutting training compute to $C \\approx 6 N_{\\text{active}} D$. For speculative decoding with $\\gamma$ drafted tokens and i.i.d. acceptance $\\alpha$, expected accepted tokens per step is $\\frac{1 - \\alpha^{\\gamma+1}}{1 - \\alpha}$.</p>"
         }
       ],
       "wordCount": 1045,
@@ -3536,11 +3406,6 @@
       "isAppendix": false,
       "partId": "part4",
       "sections": [
-        {
-          "id": "module-12-generative-models-diffusion-and-flow-mat",
-          "title": "Module 12 Generative models: diffusion and flow matching",
-          "level": 2
-        },
         {
           "id": "the-mathematics",
           "title": "The mathematics",
@@ -3579,11 +3444,6 @@
       ],
       "blocks": [
         {
-          "type": "h2",
-          "id": "module-12-generative-models-diffusion-and-flow-mat",
-          "text": "Module 12 Generative models: diffusion and flow matching"
-        },
-        {
           "type": "p",
           "html": "Book: Not in the book; uses Modules 6, 7, 9 and 10",
           "text": "Book: Not in the book; uses Modules 6, 7, 9 and 10"
@@ -3615,8 +3475,8 @@
         },
         {
           "type": "p",
-          "html": "Score \u2207x log p(x) Points towards more likely data.",
-          "text": "Score \u2207x log p(x) Points towards more likely data."
+          "html": "Score ∇x log p(x) Points towards more likely data.",
+          "text": "Score ∇x log p(x) Points towards more likely data."
         },
         {
           "type": "p",
@@ -3670,8 +3530,8 @@
         },
         {
           "type": "p",
-          "html": "Take noise x0 \u223cN (0, I), data x1, and the straight path xt = (1 \u2212t)x0 + t x1. Train by plain regression [18]:",
-          "text": "Take noise x0 \u223cN (0, I), data x1, and the straight path xt = (1 \u2212t)x0 + t x1. Train by plain regression [18]:"
+          "html": "Take noise x0 ∼N (0, I), data x1, and the straight path xt = (1 −t)x0 + t x1. Train by plain regression [18]:",
+          "text": "Take noise x0 ∼N (0, I), data x1, and the straight path xt = (1 −t)x0 + t x1. Train by plain regression [18]:"
         },
         {
           "type": "p",
@@ -3680,8 +3540,8 @@
         },
         {
           "type": "p",
-          "html": ", whose solution is v(x, t) = E[x1 \u2212x0 | xt = x].",
-          "text": ", whose solution is v(x, t) = E[x1 \u2212x0 | xt = x]."
+          "html": ", whose solution is v(x, t) = E[x1 −x0 | xt = x].",
+          "text": ", whose solution is v(x, t) = E[x1 −x0 | xt = x]."
         },
         {
           "type": "p",
@@ -3690,8 +3550,8 @@
         },
         {
           "type": "p",
-          "html": "dt = v\u03b8(x, t) from t = 0 to 1.",
-          "text": "dt = v\u03b8(x, t) from t = 0 to 1."
+          "html": "dt = vθ(x, t) from t = 0 to 1.",
+          "text": "dt = vθ(x, t) from t = 0 to 1."
         },
         {
           "type": "p",
@@ -3710,8 +3570,8 @@
         },
         {
           "type": "p",
-          "html": "The data has two narrow clusters at \u22122 and +2. We use the exact velocity, so there is no training error to blame.",
-          "text": "The data has two narrow clusters at \u22122 and +2. We use the exact velocity, so there is no training error to blame."
+          "html": "The data has two narrow clusters at −2 and +2. We use the exact velocity, so there is no training error to blame.",
+          "text": "The data has two narrow clusters at −2 and +2. We use the exact velocity, so there is no training error to blame."
         },
         {
           "type": "p",
@@ -3736,7 +3596,7 @@
         {
           "type": "figure",
           "src": "fig_12_flow_matching.jpg",
-          "caption": "Figure 12.1. Flow matching from Gaussian noise (t = 0) to bimodal data at \u00b12 (t = 1): 1-step Euler averages both modes to 0 (0% in cluster), while MeanFlow learns average velocity for 100% 1-step accuracy."
+          "caption": "Figure 12.1. Flow matching from Gaussian noise (t = 0) to bimodal data at ±2 (t = 1): 1-step Euler averages both modes to 0 (0% in cluster), while MeanFlow learns average velocity for 100% 1-step accuracy."
         },
         {
           "type": "h2",
@@ -3745,8 +3605,8 @@
         },
         {
           "type": "p",
-          "html": "<strong>Few-step</strong> generation is an active front. MeanFlow reports an FID of 3.43 on ImageNet 256 \u00d7 256 with a single network evaluation, trained from scratch [20]. FID measures how far generated images are from real ones as a distribution; lower is better.",
-          "text": "Few-step generation is an active front. MeanFlow reports an FID of 3.43 on ImageNet 256 \u00d7 256 with a single network evaluation, trained from scratch [20]. FID measures how far generated images are from real ones as a distribution; lower is better."
+          "html": "<strong>Few-step</strong> generation is an active front. MeanFlow reports an FID of 3.43 on ImageNet 256 × 256 with a single network evaluation, trained from scratch [20]. FID measures how far generated images are from real ones as a distribution; lower is better.",
+          "text": "Few-step generation is an active front. MeanFlow reports an FID of 3.43 on ImageNet 256 × 256 with a single network evaluation, trained from scratch [20]. FID measures how far generated images are from real ones as a distribution; lower is better."
         },
         {
           "type": "p",
@@ -3760,8 +3620,8 @@
         },
         {
           "type": "p",
-          "html": "\u2022 Believing straight training paths give straight generation paths. The figure shows that averaging bends them. \u2022 Turning guidance up for quality without checking diversity. It trades one for the other.",
-          "text": "\u2022 Believing straight training paths give straight generation paths. The figure shows that averaging bends them. \u2022 Turning guidance up for quality without checking diversity. It trades one for the other."
+          "html": "• Believing straight training paths give straight generation paths. The figure shows that averaging bends them. • Turning guidance up for quality without checking diversity. It trades one for the other.",
+          "text": "• Believing straight training paths give straight generation paths. The figure shows that averaging bends them. • Turning guidance up for quality without checking diversity. It trades one for the other."
         },
         {
           "type": "h2",
@@ -3810,13 +3670,13 @@
         },
         {
           "type": "p",
-          "html": "1. For x0 = 2 and x1 = \u22121, give xt at t = 0.25 and the target velocity. 2. Find the score of a standard normal at x = 2. 3. Velocity is constant at 4 over [0, 1]. How many Euler steps give the exact answer? 4. Why do generated paths curve when the training paths are straight?",
-          "text": "1. For x0 = 2 and x1 = \u22121, give xt at t = 0.25 and the target velocity. 2. Find the score of a standard normal at x = 2. 3. Velocity is constant at 4 over [0, 1]. How many Euler steps give the exact answer? 4. Why do generated paths curve when the training paths are straight?"
+          "html": "1. For x0 = 2 and x1 = −1, give xt at t = 0.25 and the target velocity. 2. Find the score of a standard normal at x = 2. 3. Velocity is constant at 4 over [0, 1]. How many Euler steps give the exact answer? 4. Why do generated paths curve when the training paths are straight?",
+          "text": "1. For x0 = 2 and x1 = −1, give xt at t = 0.25 and the target velocity. 2. Find the score of a standard normal at x = 2. 3. Velocity is constant at 4 over [0, 1]. How many Euler steps give the exact answer? 4. Why do generated paths curve when the training paths are straight?"
         },
         {
           "type": "p",
-          "html": "<strong>Lab 12</strong> is in the companion notebook. Predict each result before you run the cell, then complete \u201cYour turn\u201d.",
-          "text": "Lab 12 is in the companion notebook. Predict each result before you run the cell, then complete \u201cYour turn\u201d."
+          "html": "<strong>Lab 12</strong> is in the companion notebook. Predict each result before you run the cell, then complete “Your turn”.",
+          "text": "Lab 12 is in the companion notebook. Predict each result before you run the cell, then complete “Your turn”."
         },
         {
           "type": "callout",
@@ -3838,11 +3698,6 @@
       "partId": "part4",
       "sections": [
         {
-          "id": "module-13-reinforcement-learning-and-post-training",
-          "title": "Module 13 Reinforcement learning and post-training",
-          "level": 2
-        },
-        {
           "id": "the-mathematics",
           "title": "The mathematics",
           "level": 2
@@ -3854,7 +3709,7 @@
         },
         {
           "id": "worked-example-goodhart-s-law-with-numbers",
-          "title": "Worked example: Goodhart\u2019s law with numbers",
+          "title": "Worked example: Goodhart’s law with numbers",
           "level": 2
         },
         {
@@ -3884,11 +3739,6 @@
         }
       ],
       "blocks": [
-        {
-          "type": "h2",
-          "id": "module-13-reinforcement-learning-and-post-training",
-          "text": "Module 13 Reinforcement learning and post-training"
-        },
         {
           "type": "p",
           "html": "Book: Not in the book; uses Modules 6, 8, 9 and 10",
@@ -3986,13 +3836,13 @@
         },
         {
           "type": "p",
-          "html": "We want to maximize J(\u03b8) = Ey\u223c\u03c0\u03b8[r(y)], but the randomness itself depends on \u03b8. The identity",
-          "text": "We want to maximize J(\u03b8) = Ey\u223c\u03c0\u03b8[r(y)], but the randomness itself depends on \u03b8. The identity"
+          "html": "We want to maximize J(θ) = Ey∼πθ[r(y)], but the randomness itself depends on θ. The identity",
+          "text": "We want to maximize J(θ) = Ey∼πθ[r(y)], but the randomness itself depends on θ. The identity"
         },
         {
           "type": "p",
-          "html": "\u2207\u03c0 = \u03c0\u2207log \u03c0 solves this:",
-          "text": "\u2207\u03c0 = \u03c0\u2207log \u03c0 solves this:"
+          "html": "∇π = π∇log π solves this:",
+          "text": "∇π = π∇log π solves this:"
         },
         {
           "type": "p",
@@ -4001,13 +3851,13 @@
         },
         {
           "type": "p",
-          "html": "Any constant b leaves the average unchanged, because E[\u2207log \u03c0] = 0. GRPO [22] samples G answers to one question and uses the advantage",
-          "text": "Any constant b leaves the average unchanged, because E[\u2207log \u03c0] = 0. GRPO [22] samples G answers to one question and uses the advantage"
+          "html": "Any constant b leaves the average unchanged, because E[∇log π] = 0. GRPO [22] samples G answers to one question and uses the advantage",
+          "text": "Any constant b leaves the average unchanged, because E[∇log π] = 0. GRPO [22] samples G answers to one question and uses the advantage"
         },
         {
           "type": "p",
-          "html": "Ai = ri \u2212mean(r)",
-          "text": "Ai = ri \u2212mean(r)"
+          "html": "Ai = ri −mean(r)",
+          "text": "Ai = ri −mean(r)"
         },
         {
           "type": "p",
@@ -4021,8 +3871,8 @@
         },
         {
           "type": "p",
-          "html": "Eight attempts, two correct. The correct ones get an advantage of +1.73 and the others \u22120.58. If all eight succeed or all eight fail, there is no signal at all, so question difficulty must match the model.",
-          "text": "Eight attempts, two correct. The correct ones get an advantage of +1.73 and the others \u22120.58. If all eight succeed or all eight fail, there is no signal at all, so question difficulty must match the model."
+          "html": "Eight attempts, two correct. The correct ones get an advantage of +1.73 and the others −0.58. If all eight succeed or all eight fail, there is no signal at all, so question difficulty must match the model.",
+          "text": "Eight attempts, two correct. The correct ones get an advantage of +1.73 and the others −0.58. If all eight succeed or all eight fail, there is no signal at all, so question difficulty must match the model."
         },
         {
           "type": "p",
@@ -4046,18 +3896,18 @@
         },
         {
           "type": "p",
-          "html": "With \u03b2 = 0.1 the loss starts at 0.693 and falls to 0.127 once the bracket reaches 20.",
-          "text": "With \u03b2 = 0.1 the loss starts at 0.693 and falls to 0.127 once the bracket reaches 20."
+          "html": "With β = 0.1 the loss starts at 0.693 and falls to 0.127 once the bracket reaches 20.",
+          "text": "With β = 0.1 the loss starts at 0.693 and falls to 0.127 once the bracket reaches 20."
         },
         {
           "type": "h2",
           "id": "worked-example-goodhart-s-law-with-numbers",
-          "text": "Worked example: Goodhart\u2019s law with numbers"
+          "text": "Worked example: Goodhart’s law with numbers"
         },
         {
           "type": "p",
-          "html": "Score 64 candidate answers with an imperfect judge that correlates 0.5 with true quality, and keep the best. The judge reports a gain of 2.35 standard deviations. True quality improved by 1.18, about half. Here the gap is only noise. With active optimization the policy also goes looking for the judge\u2019s blind spots, and beyond some point true quality can fall [25].",
-          "text": "Score 64 candidate answers with an imperfect judge that correlates 0.5 with true quality, and keep the best. The judge reports a gain of 2.35 standard deviations. True quality improved by 1.18, about half. Here the gap is only noise. With active optimization the policy also goes looking for the judge\u2019s blind spots, and beyond some point true quality can fall [25]."
+          "html": "Score 64 candidate answers with an imperfect judge that correlates 0.5 with true quality, and keep the best. The judge reports a gain of 2.35 standard deviations. True quality improved by 1.18, about half. Here the gap is only noise. With active optimization the policy also goes looking for the judge’s blind spots, and beyond some point true quality can fall [25].",
+          "text": "Score 64 candidate answers with an imperfect judge that correlates 0.5 with true quality, and keep the best. The judge reports a gain of 2.35 standard deviations. True quality improved by 1.18, about half. Here the gap is only noise. With active optimization the policy also goes looking for the judge’s blind spots, and beyond some point true quality can fall [25]."
         },
         {
           "type": "figure",
@@ -4071,8 +3921,8 @@
         },
         {
           "type": "p",
-          "html": "<strong>GRPO and its descendants</strong> remain common. Labs mostly differ in how they treat the ratio between rollout and training probabilities: MiniMax\u2019s CISPO, Qwen\u2019s GSPO, Ant\u2019s IcePop [2].",
-          "text": "GRPO and its descendants remain common. Labs mostly differ in how they treat the ratio between rollout and training probabilities: MiniMax\u2019s CISPO, Qwen\u2019s GSPO, Ant\u2019s IcePop [2]."
+          "html": "<strong>GRPO and its descendants</strong> remain common. Labs mostly differ in how they treat the ratio between rollout and training probabilities: MiniMax’s CISPO, Qwen’s GSPO, Ant’s IcePop [2].",
+          "text": "GRPO and its descendants remain common. Labs mostly differ in how they treat the ratio between rollout and training probabilities: MiniMax’s CISPO, Qwen’s GSPO, Ant’s IcePop [2]."
         },
         {
           "type": "p",
@@ -4091,8 +3941,8 @@
         },
         {
           "type": "p",
-          "html": "\u2022 Watching only the reward curve. It rises during reward hacking too. Read samples and hold out an independent measure. \u2022 Assuming a verifier checks what you meant. It checks what you wrote.",
-          "text": "\u2022 Watching only the reward curve. It rises during reward hacking too. Read samples and hold out an independent measure. \u2022 Assuming a verifier checks what you meant. It checks what you wrote."
+          "html": "• Watching only the reward curve. It rises during reward hacking too. Read samples and hold out an independent measure. • Assuming a verifier checks what you meant. It checks what you wrote.",
+          "text": "• Watching only the reward curve. It rises during reward hacking too. Read samples and hold out an independent measure. • Assuming a verifier checks what you meant. It checks what you wrote."
         },
         {
           "type": "h2",
@@ -4116,8 +3966,8 @@
         },
         {
           "type": "p",
-          "html": "2. All eight answers in a GRPO group are correct. The group\u2019s signal is A. very strong B. random C. zero D. negative",
-          "text": "2. All eight answers in a GRPO group are correct. The group\u2019s signal is A. very strong B. random C. zero D. negative"
+          "html": "2. All eight answers in a GRPO group are correct. The group’s signal is A. very strong B. random C. zero D. negative",
+          "text": "2. All eight answers in a GRPO group are correct. The group’s signal is A. very strong B. random C. zero D. negative"
         },
         {
           "type": "p",
@@ -4131,8 +3981,8 @@
         },
         {
           "type": "p",
-          "html": "5. Goodhart\u2019s law warns that an optimized proxy A. drifts from the real goal B. becomes more accurate C. cannot be measured again D. is always deliberately faked",
-          "text": "5. Goodhart\u2019s law warns that an optimized proxy A. drifts from the real goal B. becomes more accurate C. cannot be measured again D. is always deliberately faked"
+          "html": "5. Goodhart’s law warns that an optimized proxy A. drifts from the real goal B. becomes more accurate C. cannot be measured again D. is always deliberately faked",
+          "text": "5. Goodhart’s law warns that an optimized proxy A. drifts from the real goal B. becomes more accurate C. cannot be measured again D. is always deliberately faked"
         },
         {
           "type": "p",
@@ -4141,13 +3991,13 @@
         },
         {
           "type": "p",
-          "html": "1. A group\u2019s rewards are 1, 1, 0, 0. Give the advantages. 2. A 500-token answer has a ratio of 1.002 per token. Give the product and the GSPO ratio. 3. What is the DPO loss when the model equals the reference? 4. Why penalize KL from a reference during post-training?",
-          "text": "1. A group\u2019s rewards are 1, 1, 0, 0. Give the advantages. 2. A 500-token answer has a ratio of 1.002 per token. Give the product and the GSPO ratio. 3. What is the DPO loss when the model equals the reference? 4. Why penalize KL from a reference during post-training?"
+          "html": "1. A group’s rewards are 1, 1, 0, 0. Give the advantages. 2. A 500-token answer has a ratio of 1.002 per token. Give the product and the GSPO ratio. 3. What is the DPO loss when the model equals the reference? 4. Why penalize KL from a reference during post-training?",
+          "text": "1. A group’s rewards are 1, 1, 0, 0. Give the advantages. 2. A 500-token answer has a ratio of 1.002 per token. Give the product and the GSPO ratio. 3. What is the DPO loss when the model equals the reference? 4. Why penalize KL from a reference during post-training?"
         },
         {
           "type": "p",
-          "html": "<strong>Lab 13</strong> is in the companion notebook. Predict each result before you run the cell, then complete \u201cYour turn\u201d.",
-          "text": "Lab 13 is in the companion notebook. Predict each result before you run the cell, then complete \u201cYour turn\u201d."
+          "html": "<strong>Lab 13</strong> is in the companion notebook. Predict each result before you run the cell, then complete “Your turn”.",
+          "text": "Lab 13 is in the companion notebook. Predict each result before you run the cell, then complete “Your turn”."
         },
         {
           "type": "callout",
@@ -4168,11 +4018,6 @@
       "isAppendix": false,
       "partId": "part4",
       "sections": [
-        {
-          "id": "module-14-evaluation-and-uncertainty",
-          "title": "Module 14 Evaluation and uncertainty",
-          "level": 2
-        },
         {
           "id": "the-mathematics",
           "title": "The mathematics",
@@ -4211,11 +4056,6 @@
       ],
       "blocks": [
         {
-          "type": "h2",
-          "id": "module-14-evaluation-and-uncertainty",
-          "text": "Module 14 Evaluation and uncertainty"
-        },
-        {
           "type": "p",
           "html": "Book: Not in the book; uses Modules 9 and 10",
           "text": "Book: Not in the book; uses Modules 9 and 10"
@@ -4252,8 +4092,8 @@
         },
         {
           "type": "p",
-          "html": "Every reported score. Averages settle at rate 1/\u221an.",
-          "text": "Every reported score. Averages settle at rate 1/\u221an."
+          "html": "Every reported score. Averages settle at rate 1/√n.",
+          "text": "Every reported score. Averages settle at rate 1/√n."
         },
         {
           "type": "p",
@@ -4327,8 +4167,8 @@
         },
         {
           "type": "p",
-          "html": "For accuracy \u02c6p on n questions,",
-          "text": "For accuracy \u02c6p on n questions,"
+          "html": "For accuracy ˆp on n questions,",
+          "text": "For accuracy ˆp on n questions,"
         },
         {
           "type": "p",
@@ -4337,8 +4177,8 @@
         },
         {
           "type": "p",
-          "html": "For two models on the same questions, compute the difference di on each question first, and use SE = sd(d)/\u221an. To detect a gap \u03b4 with 80% power at the 5% level,",
-          "text": "For two models on the same questions, compute the difference di on each question first, and use SE = sd(d)/\u221an. To detect a gap \u03b4 with 80% power at the 5% level,"
+          "html": "For two models on the same questions, compute the difference di on each question first, and use SE = sd(d)/√n. To detect a gap δ with 80% power at the 5% level,",
+          "text": "For two models on the same questions, compute the difference di on each question first, and use SE = sd(d)/√n. To detect a gap δ with 80% power at the 5% level,"
         },
         {
           "type": "p",
@@ -4352,8 +4192,8 @@
         },
         {
           "type": "p",
-          "html": "Two models answer the same 500 questions. Model A\u2019s interval alone runs from 78.6% to 85.4%, which contains 79%. Treating the tests as separate gives a standard error of 2.50 points and z = 1.20: inconclusive.",
-          "text": "Two models answer the same 500 questions. Model A\u2019s interval alone runs from 78.6% to 85.4%, which contains 79%. Treating the tests as separate gives a standard error of 2.50 points and z = 1.20: inconclusive."
+          "html": "Two models answer the same 500 questions. Model A’s interval alone runs from 78.6% to 85.4%, which contains 79%. Treating the tests as separate gives a standard error of 2.50 points and z = 1.20: inconclusive.",
+          "text": "Two models answer the same 500 questions. Model A’s interval alone runs from 78.6% to 85.4%, which contains 79%. Treating the tests as separate gives a standard error of 2.50 points and z = 1.20: inconclusive."
         },
         {
           "type": "p",
@@ -4402,8 +4242,8 @@
         },
         {
           "type": "p",
-          "html": "<strong>Conformal prediction</strong> [26]. Hold out calibration data, measure the model\u2019s errors, and take a slightly adjusted 90th percentile as the margin. New predictions then fall inside at least 90% of",
-          "text": "Conformal prediction [26]. Hold out calibration data, measure the model\u2019s errors, and take a slightly adjusted 90th percentile as the margin. New predictions then fall inside at least 90% of"
+          "html": "<strong>Conformal prediction</strong> [26]. Hold out calibration data, measure the model’s errors, and take a slightly adjusted 90th percentile as the margin. New predictions then fall inside at least 90% of",
+          "text": "Conformal prediction [26]. Hold out calibration data, measure the model’s errors, and take a slightly adjusted 90th percentile as the margin. New predictions then fall inside at least 90% of"
         },
         {
           "type": "p",
@@ -4413,7 +4253,7 @@
         {
           "type": "figure",
           "src": "fig_14_paired_eval.jpg",
-          "caption": "Figure 14.1. Statistical power in AI evaluation: pairing models on the same questions cuts the sample size needed to detect a 3-point gap by 3.5\u00d7 (778 paired vs. 2,731 unpaired)."
+          "caption": "Figure 14.1. Statistical power in AI evaluation: pairing models on the same questions cuts the sample size needed to detect a 3-point gap by 3.5× (778 paired vs. 2,731 unpaired)."
         },
         {
           "type": "h2",
@@ -4437,8 +4277,8 @@
         },
         {
           "type": "p",
-          "html": "\u2022 Testing twenty benchmarks and announcing the best one. With twenty independent tests at the 5% level, the chance of at least one false alarm is 1 \u22120.9520 = 64%. \u2022 Treating repeated runs of one question as new questions. They reduce sampling noise, not uncertainty about which questions you chose.",
-          "text": "\u2022 Testing twenty benchmarks and announcing the best one. With twenty independent tests at the 5% level, the chance of at least one false alarm is 1 \u22120.9520 = 64%. \u2022 Treating repeated runs of one question as new questions. They reduce sampling noise, not uncertainty about which questions you chose."
+          "html": "• Testing twenty benchmarks and announcing the best one. With twenty independent tests at the 5% level, the chance of at least one false alarm is 1 −0.9520 = 64%. • Treating repeated runs of one question as new questions. They reduce sampling noise, not uncertainty about which questions you chose.",
+          "text": "• Testing twenty benchmarks and announcing the best one. With twenty independent tests at the 5% level, the chance of at least one false alarm is 1 −0.9520 = 64%. • Treating repeated runs of one question as new questions. They reduce sampling noise, not uncertainty about which questions you chose."
         },
         {
           "type": "h2",
@@ -4484,7 +4324,7 @@
           "type": "callout",
           "id": "dec-2026-update",
           "title": "December 2026 Update: Wilson CI, Unbiased pass@k, Calibration (ECE) & LLM-as-a-Judge Bias",
-          "html": "<p>On saturated AI benchmarks ($\\hat{p} > 0.95$), the Wald interval $\\hat{p} \\pm 1.96\\,\\text{SE}$ can exceed $100\\%$ or under-cover; prefer the <strong>Wilson score interval</strong>. For split conformal prediction on $n_{\\text{cal}}$ calibration points, the finite-sample threshold is the $\\lceil(n_{\\text{cal}}+1)(1-\\alpha)\\rceil / n_{\\text{cal}}$ empirical quantile of nonconformity scores.</p><p><strong>Coding/Reasoning Evals &amp; Calibration:</strong> With $c$ correct solutions out of $n$ samples, the unbiased estimator is $$\\widehat{\\text{pass}@k} = 1 - \\frac{\\binom{n - c}{k}}{\\binom{n}{k}}.$$ Measure probability calibration via <strong>Expected Calibration Error (ECE)</strong> and <strong>Brier score</strong> $\\frac{1}{n}\\sum_i (p_i - y_i)^2$. When using an <strong>LLM-as-a-judge</strong>, audit for position and verbosity bias and apply Rogan\u2013Gladen sensitivity/specificity correction using human-labeled calibration subsets.</p>"
+          "html": "<p>On saturated AI benchmarks ($\\hat{p} > 0.95$), the Wald interval $\\hat{p} \\pm 1.96\\,\\text{SE}$ can exceed $100\\%$ or under-cover; prefer the <strong>Wilson score interval</strong>. For split conformal prediction on $n_{\\text{cal}}$ calibration points, the finite-sample threshold is the $\\lceil(n_{\\text{cal}}+1)(1-\\alpha)\\rceil / n_{\\text{cal}}$ empirical quantile of nonconformity scores.</p><p><strong>Coding/Reasoning Evals &amp; Calibration:</strong> With $c$ correct solutions out of $n$ samples, the unbiased estimator is $$\\widehat{\\text{pass}@k} = 1 - \\frac{\\binom{n - c}{k}}{\\binom{n}{k}}.$$ Measure probability calibration via <strong>Expected Calibration Error (ECE)</strong> and <strong>Brier score</strong> $\\frac{1}{n}\\sum_i (p_i - y_i)^2$. When using an <strong>LLM-as-a-judge</strong>, audit for position and verbosity bias and apply Rogan–Gladen sensitivity/specificity correction using human-labeled calibration subsets.</p>"
         }
       ],
       "wordCount": 852,
@@ -4518,13 +4358,13 @@
         },
         {
           "type": "p",
-          "html": "1. A model scores 90% on 400 questions. Give the 95% interval. 2. A wins 40 of the questions where the models disagree and B wins 24. There are 1,000 questions. Find z. 3. You test 10 metrics at the 5% level. What is the chance of at least one false alarm if they are independent? 4. Explain to a non-technical executive why \u201c82% beats 79%\u201d may be meaningless.",
-          "text": "1. A model scores 90% on 400 questions. Give the 95% interval. 2. A wins 40 of the questions where the models disagree and B wins 24. There are 1,000 questions. Find z. 3. You test 10 metrics at the 5% level. What is the chance of at least one false alarm if they are independent? 4. Explain to a non-technical executive why \u201c82% beats 79%\u201d may be meaningless."
+          "html": "1. A model scores 90% on 400 questions. Give the 95% interval. 2. A wins 40 of the questions where the models disagree and B wins 24. There are 1,000 questions. Find z. 3. You test 10 metrics at the 5% level. What is the chance of at least one false alarm if they are independent? 4. Explain to a non-technical executive why “82% beats 79%” may be meaningless.",
+          "text": "1. A model scores 90% on 400 questions. Give the 95% interval. 2. A wins 40 of the questions where the models disagree and B wins 24. There are 1,000 questions. Find z. 3. You test 10 metrics at the 5% level. What is the chance of at least one false alarm if they are independent? 4. Explain to a non-technical executive why “82% beats 79%” may be meaningless."
         },
         {
           "type": "p",
-          "html": "<strong>Lab 14</strong> is in the companion notebook. Predict each result before you run the cell, then complete \u201cYour turn\u201d.",
-          "text": "Lab 14 is in the companion notebook. Predict each result before you run the cell, then complete \u201cYour turn\u201d."
+          "html": "<strong>Lab 14</strong> is in the companion notebook. Predict each result before you run the cell, then complete “Your turn”.",
+          "text": "Lab 14 is in the companion notebook. Predict each result before you run the cell, then complete “Your turn”."
         },
         {
           "type": "figure",
@@ -4535,7 +4375,7 @@
           "type": "callout",
           "id": "dec-2026-update",
           "title": "December 2026 Elective Addition: Mechanistic Interpretability & Sparse Autoencoders",
-          "html": "<p><strong>Recommended Elective \u2014 Mechanistic Interpretability:</strong> Connecting Module 1 (superposition), Module 4 (SVD), and Module 11 (Transformers), Sparse Autoencoders (SAEs), transcoders, and circuit attribution graphs decompose polysemantic neurons into monosemantic features\u2014turning linear algebra into an empirical microscope for AI safety and alignment.</p>"
+          "html": "<p><strong>Recommended Elective — Mechanistic Interpretability:</strong> Connecting Module 1 (superposition), Module 4 (SVD), and Module 11 (Transformers), Sparse Autoencoders (SAEs), transcoders, and circuit attribution graphs decompose polysemantic neurons into monosemantic features—turning linear algebra into an empirical microscope for AI safety and alignment.</p>"
         }
       ],
       "wordCount": 134,
@@ -4614,13 +4454,13 @@
         },
         {
           "type": "p",
-          "html": "[1] T. Danka, Mathematics of Machine Learning, Packt, 2025. Publisher\u2019s page. Companion text.",
-          "text": "[1] T. Danka, Mathematics of Machine Learning, Packt, 2025. Publisher\u2019s page. Companion text."
+          "html": "[1] T. Danka, Mathematics of Machine Learning, Packt, 2025. Publisher’s page. Companion text.",
+          "text": "[1] T. Danka, Mathematics of Machine Learning, Packt, 2025. Publisher’s page. Companion text."
         },
         {
           "type": "p",
-          "html": "[2] \u201cReading Open-Weight Recipes: A Lab-by-Lab Atlas of 2025\u201326 Model Reports\u201d, updated Oct. 25,",
-          "text": "[2] \u201cReading Open-Weight Recipes: A Lab-by-Lab Atlas of 2025\u201326 Model Reports\u201d, updated Oct. 25,"
+          "html": "[2] “Reading Open-Weight Recipes: A Lab-by-Lab Atlas of 2025–26 Model Reports”, updated Oct. 25,",
+          "text": "[2] “Reading Open-Weight Recipes: A Lab-by-Lab Atlas of 2025–26 Model Reports”, updated Oct. 25,"
         },
         {
           "type": "p",
@@ -4629,33 +4469,33 @@
         },
         {
           "type": "p",
-          "html": "[3] M. Labonne, \u201cThe State of the Open Frontier\u201d, July 2026, modified Sept. 2026. Substack",
-          "text": "[3] M. Labonne, \u201cThe State of the Open Frontier\u201d, July 2026, modified Sept. 2026. Substack"
+          "html": "[3] M. Labonne, “The State of the Open Frontier”, July 2026, modified Sept. 2026. Substack",
+          "text": "[3] M. Labonne, “The State of the Open Frontier”, July 2026, modified Sept. 2026. Substack"
         },
         {
           "type": "p",
-          "html": "[4] J. Zhang, \u201cHow Frontier Labs Train Large Language Models\u201d, June 27, 2026. jxzhangjhu.github.io",
-          "text": "[4] J. Zhang, \u201cHow Frontier Labs Train Large Language Models\u201d, June 27, 2026. jxzhangjhu.github.io"
+          "html": "[4] J. Zhang, “How Frontier Labs Train Large Language Models”, June 27, 2026. jxzhangjhu.github.io",
+          "text": "[4] J. Zhang, “How Frontier Labs Train Large Language Models”, June 27, 2026. jxzhangjhu.github.io"
         },
         {
           "type": "p",
-          "html": "[5] Z. Tan et al., \u201cThe Evolution of Attention in Large Language Models\u201d, Sept. 2026. arXiv:2609.39661",
-          "text": "[5] Z. Tan et al., \u201cThe Evolution of Attention in Large Language Models\u201d, Sept. 2026. arXiv:2609.39661"
+          "html": "[5] Z. Tan et al., “The Evolution of Attention in Large Language Models”, Sept. 2026. arXiv:2609.39661",
+          "text": "[5] Z. Tan et al., “The Evolution of Attention in Large Language Models”, Sept. 2026. arXiv:2609.39661"
         },
         {
           "type": "p",
-          "html": "[6] Z. Xie et al., \u201cmHC: Manifold-Constrained Hyper-Connections\u201d, 2025. arXiv:2512.24880",
-          "text": "[6] Z. Xie et al., \u201cmHC: Manifold-Constrained Hyper-Connections\u201d, 2025. arXiv:2512.24880"
+          "html": "[6] Z. Xie et al., “mHC: Manifold-Constrained Hyper-Connections”, 2025. arXiv:2512.24880",
+          "text": "[6] Z. Xie et al., “mHC: Manifold-Constrained Hyper-Connections”, 2025. arXiv:2512.24880"
         },
         {
           "type": "p",
-          "html": "[7] \u201cMuon is Scalable for LLM Training\u201d, Moonshot AI, 2025. arXiv:2502.16982",
-          "text": "[7] \u201cMuon is Scalable for LLM Training\u201d, Moonshot AI, 2025. arXiv:2502.16982"
+          "html": "[7] “Muon is Scalable for LLM Training”, Moonshot AI, 2025. arXiv:2502.16982",
+          "text": "[7] “Muon is Scalable for LLM Training”, Moonshot AI, 2025. arXiv:2502.16982"
         },
         {
           "type": "p",
-          "html": "[8] \u201cTowards Understanding the Power and Limits of the Muon Optimizer: A River-Valley Perspective\u201d,",
-          "text": "[8] \u201cTowards Understanding the Power and Limits of the Muon Optimizer: A River-Valley Perspective\u201d,"
+          "html": "[8] “Towards Understanding the Power and Limits of the Muon Optimizer: A River-Valley Perspective”,",
+          "text": "[8] “Towards Understanding the Power and Limits of the Muon Optimizer: A River-Valley Perspective”,"
         },
         {
           "type": "p",
@@ -4664,43 +4504,43 @@
         },
         {
           "type": "p",
-          "html": "[9] O. Weller et al., \u201cOn the Theoretical Limitations of Embedding-Based Retrieval\u201d, 2025. arXiv:2508.21038",
-          "text": "[9] O. Weller et al., \u201cOn the Theoretical Limitations of Embedding-Based Retrieval\u201d, 2025. arXiv:2508.21038"
+          "html": "[9] O. Weller et al., “On the Theoretical Limitations of Embedding-Based Retrieval”, 2025. arXiv:2508.21038",
+          "text": "[9] O. Weller et al., “On the Theoretical Limitations of Embedding-Based Retrieval”, 2025. arXiv:2508.21038"
         },
         {
           "type": "p",
-          "html": "[10] A. Kusupati et al., \u201cMatryoshka Representation Learning\u201d, 2022. arXiv:2205.13147",
-          "text": "[10] A. Kusupati et al., \u201cMatryoshka Representation Learning\u201d, 2022. arXiv:2205.13147"
+          "html": "[10] A. Kusupati et al., “Matryoshka Representation Learning”, 2022. arXiv:2205.13147",
+          "text": "[10] A. Kusupati et al., “Matryoshka Representation Learning”, 2022. arXiv:2205.13147"
         },
         {
           "type": "p",
-          "html": "[11] E. Hu et al., \u201cLoRA: Low-Rank Adaptation of Large Language Models\u201d, 2021. arXiv:2106.09685",
-          "text": "[11] E. Hu et al., \u201cLoRA: Low-Rank Adaptation of Large Language Models\u201d, 2021. arXiv:2106.09685"
+          "html": "[11] E. Hu et al., “LoRA: Low-Rank Adaptation of Large Language Models”, 2021. arXiv:2106.09685",
+          "text": "[11] E. Hu et al., “LoRA: Low-Rank Adaptation of Large Language Models”, 2021. arXiv:2106.09685"
         },
         {
           "type": "p",
-          "html": "[12] DeepSeek-AI, \u201cDeepSeek-V2\u201d, 2024. arXiv:2405.04434",
-          "text": "[12] DeepSeek-AI, \u201cDeepSeek-V2\u201d, 2024. arXiv:2405.04434"
+          "html": "[12] DeepSeek-AI, “DeepSeek-V2”, 2024. arXiv:2405.04434",
+          "text": "[12] DeepSeek-AI, “DeepSeek-V2”, 2024. arXiv:2405.04434"
         },
         {
           "type": "p",
-          "html": "[13] J. Su et al., \u201cRoFormer: Enhanced Transformer with Rotary Position Embedding\u201d, 2021. arXiv:2104.09864",
-          "text": "[13] J. Su et al., \u201cRoFormer: Enhanced Transformer with Rotary Position Embedding\u201d, 2021. arXiv:2104.09864"
+          "html": "[13] J. Su et al., “RoFormer: Enhanced Transformer with Rotary Position Embedding”, 2021. arXiv:2104.09864",
+          "text": "[13] J. Su et al., “RoFormer: Enhanced Transformer with Rotary Position Embedding”, 2021. arXiv:2104.09864"
         },
         {
           "type": "p",
-          "html": "[14] A. Katharopoulos et al., \u201cTransformers are RNNs\u201d, 2020. arXiv:2006.16236",
-          "text": "[14] A. Katharopoulos et al., \u201cTransformers are RNNs\u201d, 2020. arXiv:2006.16236"
+          "html": "[14] A. Katharopoulos et al., “Transformers are RNNs”, 2020. arXiv:2006.16236",
+          "text": "[14] A. Katharopoulos et al., “Transformers are RNNs”, 2020. arXiv:2006.16236"
         },
         {
           "type": "p",
-          "html": "[15] J. Hoffmann et al., \u201cTraining Compute-Optimal Large Language Models\u201d, 2022. arXiv:2203.15556",
-          "text": "[15] J. Hoffmann et al., \u201cTraining Compute-Optimal Large Language Models\u201d, 2022. arXiv:2203.15556"
+          "html": "[15] J. Hoffmann et al., “Training Compute-Optimal Large Language Models”, 2022. arXiv:2203.15556",
+          "text": "[15] J. Hoffmann et al., “Training Compute-Optimal Large Language Models”, 2022. arXiv:2203.15556"
         },
         {
           "type": "p",
-          "html": "[16] Y. Leviathan et al., \u201cFast Inference from Transformers via Speculative Decoding\u201d, 2022.",
-          "text": "[16] Y. Leviathan et al., \u201cFast Inference from Transformers via Speculative Decoding\u201d, 2022."
+          "html": "[16] Y. Leviathan et al., “Fast Inference from Transformers via Speculative Decoding”, 2022.",
+          "text": "[16] Y. Leviathan et al., “Fast Inference from Transformers via Speculative Decoding”, 2022."
         },
         {
           "type": "p",
@@ -4709,18 +4549,18 @@
         },
         {
           "type": "p",
-          "html": "[17] R. Agarwal et al., \u201cOn-Policy Distillation of Language Models\u201d, 2023. arXiv:2306.13649",
-          "text": "[17] R. Agarwal et al., \u201cOn-Policy Distillation of Language Models\u201d, 2023. arXiv:2306.13649"
+          "html": "[17] R. Agarwal et al., “On-Policy Distillation of Language Models”, 2023. arXiv:2306.13649",
+          "text": "[17] R. Agarwal et al., “On-Policy Distillation of Language Models”, 2023. arXiv:2306.13649"
         },
         {
           "type": "p",
-          "html": "[18] Y. Lipman et al., \u201cFlow Matching for Generative Modeling\u201d, 2022. arXiv:2210.02747",
-          "text": "[18] Y. Lipman et al., \u201cFlow Matching for Generative Modeling\u201d, 2022. arXiv:2210.02747"
+          "html": "[18] Y. Lipman et al., “Flow Matching for Generative Modeling”, 2022. arXiv:2210.02747",
+          "text": "[18] Y. Lipman et al., “Flow Matching for Generative Modeling”, 2022. arXiv:2210.02747"
         },
         {
           "type": "p",
-          "html": "[19] Y. Song et al., \u201cScore-Based Generative Modeling through Stochastic Differential Equations\u201d, 2020.",
-          "text": "[19] Y. Song et al., \u201cScore-Based Generative Modeling through Stochastic Differential Equations\u201d, 2020."
+          "html": "[19] Y. Song et al., “Score-Based Generative Modeling through Stochastic Differential Equations”, 2020.",
+          "text": "[19] Y. Song et al., “Score-Based Generative Modeling through Stochastic Differential Equations”, 2020."
         },
         {
           "type": "p",
@@ -4729,53 +4569,53 @@
         },
         {
           "type": "p",
-          "html": "[20] Z. Geng et al., \u201cMean Flows for One-step Generative Modeling\u201d, 2025. arXiv:2505.13447",
-          "text": "[20] Z. Geng et al., \u201cMean Flows for One-step Generative Modeling\u201d, 2025. arXiv:2505.13447"
+          "html": "[20] Z. Geng et al., “Mean Flows for One-step Generative Modeling”, 2025. arXiv:2505.13447",
+          "text": "[20] Z. Geng et al., “Mean Flows for One-step Generative Modeling”, 2025. arXiv:2505.13447"
         },
         {
           "type": "p",
-          "html": "[21] E. Mirafzali and R. Marinescu, \u201cGeometry and Stochastic Analysis of Flow and Diffusion Models: A",
-          "text": "[21] E. Mirafzali and R. Marinescu, \u201cGeometry and Stochastic Analysis of Flow and Diffusion Models: A"
+          "html": "[21] E. Mirafzali and R. Marinescu, “Geometry and Stochastic Analysis of Flow and Diffusion Models: A",
+          "text": "[21] E. Mirafzali and R. Marinescu, “Geometry and Stochastic Analysis of Flow and Diffusion Models: A"
         },
         {
           "type": "p",
-          "html": "Survey\u201d, Nov. 2026. arXiv:2611.12107",
-          "text": "Survey\u201d, Nov. 2026. arXiv:2611.12107"
+          "html": "Survey”, Nov. 2026. arXiv:2611.12107",
+          "text": "Survey”, Nov. 2026. arXiv:2611.12107"
         },
         {
           "type": "p",
-          "html": "[22] Z. Shao et al., \u201cDeepSeekMath\u201d, 2024 (introduces GRPO). arXiv:2402.03300",
-          "text": "[22] Z. Shao et al., \u201cDeepSeekMath\u201d, 2024 (introduces GRPO). arXiv:2402.03300"
+          "html": "[22] Z. Shao et al., “DeepSeekMath”, 2024 (introduces GRPO). arXiv:2402.03300",
+          "text": "[22] Z. Shao et al., “DeepSeekMath”, 2024 (introduces GRPO). arXiv:2402.03300"
         },
         {
           "type": "p",
-          "html": "[23] C. Zheng et al., \u201cGroup Sequence Policy Optimization\u201d, 2025. arXiv:2507.18071",
-          "text": "[23] C. Zheng et al., \u201cGroup Sequence Policy Optimization\u201d, 2025. arXiv:2507.18071"
+          "html": "[23] C. Zheng et al., “Group Sequence Policy Optimization”, 2025. arXiv:2507.18071",
+          "text": "[23] C. Zheng et al., “Group Sequence Policy Optimization”, 2025. arXiv:2507.18071"
         },
         {
           "type": "p",
-          "html": "[24] R. Rafailov et al., \u201cDirect Preference Optimization\u201d, 2023. arXiv:2305.18290",
-          "text": "[24] R. Rafailov et al., \u201cDirect Preference Optimization\u201d, 2023. arXiv:2305.18290"
+          "html": "[24] R. Rafailov et al., “Direct Preference Optimization”, 2023. arXiv:2305.18290",
+          "text": "[24] R. Rafailov et al., “Direct Preference Optimization”, 2023. arXiv:2305.18290"
         },
         {
           "type": "p",
-          "html": "[25] L. Gao et al., \u201cScaling Laws for Reward Model Overoptimization\u201d, 2022. arXiv:2210.10760",
-          "text": "[25] L. Gao et al., \u201cScaling Laws for Reward Model Overoptimization\u201d, 2022. arXiv:2210.10760"
+          "html": "[25] L. Gao et al., “Scaling Laws for Reward Model Overoptimization”, 2022. arXiv:2210.10760",
+          "text": "[25] L. Gao et al., “Scaling Laws for Reward Model Overoptimization”, 2022. arXiv:2210.10760"
         },
         {
           "type": "p",
-          "html": "[26] A. Angelopoulos and S. Bates, \u201cA Gentle Introduction to Conformal Prediction\u201d, 2021. arXiv:2107.07511",
-          "text": "[26] A. Angelopoulos and S. Bates, \u201cA Gentle Introduction to Conformal Prediction\u201d, 2021. arXiv:2107.07511"
+          "html": "[26] A. Angelopoulos and S. Bates, “A Gentle Introduction to Conformal Prediction”, 2021. arXiv:2107.07511",
+          "text": "[26] A. Angelopoulos and S. Bates, “A Gentle Introduction to Conformal Prediction”, 2021. arXiv:2107.07511"
         },
         {
           "type": "p",
-          "html": "[27] E. Miller, \u201cAdding Error Bars to Evals\u201d, 2024. arXiv:2411.00640",
-          "text": "[27] E. Miller, \u201cAdding Error Bars to Evals\u201d, 2024. arXiv:2411.00640"
+          "html": "[27] E. Miller, “Adding Error Bars to Evals”, 2024. arXiv:2411.00640",
+          "text": "[27] E. Miller, “Adding Error Bars to Evals”, 2024. arXiv:2411.00640"
         },
         {
           "type": "p",
-          "html": "[28] D. Keller et al., \u201cExpanding the AI Evaluation Toolbox with Statistical Models\u201d, NIST AI 800-3, Feb.",
-          "text": "[28] D. Keller et al., \u201cExpanding the AI Evaluation Toolbox with Statistical Models\u201d, NIST AI 800-3, Feb."
+          "html": "[28] D. Keller et al., “Expanding the AI Evaluation Toolbox with Statistical Models”, NIST AI 800-3, Feb.",
+          "text": "[28] D. Keller et al., “Expanding the AI Evaluation Toolbox with Statistical Models”, NIST AI 800-3, Feb."
         },
         {
           "type": "p",
@@ -4785,7 +4625,7 @@
         {
           "type": "callout",
           "id": "foundational-refs",
-          "title": "Added Foundational & 2025\u20132026 References (December 2026 Review)",
+          "title": "Added Foundational & 2025–2026 References (December 2026 Review)",
           "html": "<ul><li><strong>Vaswani et al. (2017):</strong> Attention Is All You Need, <em>NeurIPS</em>.</li><li><strong>Schulman et al. (2017):</strong> Proximal Policy Optimization Algorithms (PPO), <em>arXiv:1707.06347</em>.</li><li><strong>Dao et al. (2022):</strong> FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness, <em>NeurIPS</em>.</li><li><strong>Gu &amp; Dao (2024):</strong> Transformers are SSMs: Generalized Models and Efficient Algorithms Through Structured State Space Duality (Mamba-2), <em>ICML</em>.</li><li><strong>Snell et al. (2024):</strong> Scaling LLM Test-Time Compute Optimally Can Be More Effective Than Scaling Model Parameters, <em>arXiv:2408.03314</em>.</li><li><strong>DeepSeek-AI (2025):</strong> DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (GRPO / RLVR), <em>arXiv:2501.12948</em>.</li></ul>"
         }
       ],

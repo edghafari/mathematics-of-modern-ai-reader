@@ -1,0 +1,18 @@
+{
+  "name": "The Mathematics of Modern AI — Graduate Course Reader",
+  "short_name": "Math of AI",
+  "description": "14-Module Graduate Course Reader with KaTeX math, 70 interactive MCQs, 14 Colab labs, 5 interactive AI-math tools, and 15 Nano Banana figures.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FAF8F3",
+  "theme_color": "#033C5A",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
