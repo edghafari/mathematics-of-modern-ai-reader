@@ -335,6 +335,10 @@ function buildSidebar(course, activeSlug, rootPrefix) {
     .join('\n');
 
   return `<aside class="sidebar" id="site-sidebar" aria-label="Course navigation">
+  <a class="nav-item-link" href="https://edghafari.github.io/">
+    <span class="nav-item-num">←</span>
+    <span class="nav-item-title">All Courses (Front Page)</span>
+  </a>
   <a class="nav-item-link${activeSlug === 'home' ? ' is-current' : ''}" href="${rootPrefix}index.html">
     <span class="nav-item-num">⌂</span>
     <span class="nav-item-title">Course Overview &amp; Syllabus</span>
